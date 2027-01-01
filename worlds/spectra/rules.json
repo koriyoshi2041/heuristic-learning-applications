@@ -1,0 +1,42 @@
+{
+  "igneous": {
+    "fixed": "700+740",
+    "below": "700+740",
+    "above": "700+750",
+    "feature": "ndvi",
+    "cut": 0.2309881957538807,
+    "dev_n": 7653,
+    "dev_best": 4103,
+    "dev_fixed": 4056
+  },
+  "intermediate": {
+    "fixed": "700+750",
+    "below": "700+740",
+    "above": "700+750",
+    "feature": "ndvi",
+    "cut": 0.2144295686405825,
+    "dev_n": 14549,
+    "dev_best": 8126,
+    "dev_fixed": 8061
+  },
+  "metamorphic": {
+    "fixed": "700+750",
+    "below": "700+740",
+    "above": "700+750",
+    "feature": "ndvi",
+    "cut": 0.21445599985632754,
+    "dev_n": 10911,
+    "dev_best": 6217,
+    "dev_fixed": 6173
+  },
+  "sedimentary": {
+    "fixed": "700+750",
+    "below": "700+740",
+    "above": "700+750",
+    "feature": "ndvi",
+    "cut": 0.20226889562368183,
+    "dev_n": 11014,
+    "dev_best": 6194,
+    "dev_fixed": 6148
+  }
+}

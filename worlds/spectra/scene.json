@@ -1,0 +1,323 @@
+{
+  "rock_pair": {
+    "centers": [
+      670,
+      850,
+      690,
+      720
+    ],
+    "distance": 0.003022140292328017,
+    "mix": {
+      "ER|rock.igneous.mafic.solid.all.ba14c2f.usgs.perknic.spectrum.txt": 0.7706414132884133,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.19592757574408148,
+      "ER|rock.metamorphic.quartzite.coarse.all.qtzite2.jhu.becknic.spectrum.txt": 0.03343101096750484
+    },
+    "target": [
+      0.10176789380653482,
+      0.16585402946868558,
+      0.10434848265378183,
+      0.13053340129717136
+    ],
+    "copy": [
+      0.09978288861070768,
+      0.16887616976101333,
+      0.10737062294610966,
+      0.12751126100484317
+    ]
+  },
+  "rock_edge": {
+    "centers": [
+      670,
+      710,
+      740,
+      850
+    ],
+    "distance": 0.00732982551009216,
+    "mix": {
+      "ER|rock.igneous.mafic.solid.all.ba2b1c.usgs.perknic.spectrum.txt": 0.7436983630123247,
+      "ER|rock.intermediate.felsic.solid.all.ap-937-161.usgs.perknic.spectrum.txt": 0.04614291708330356,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.21015871990488347
+    },
+    "target": [
+      0.10176789380653482,
+      0.11891525917949186,
+      0.15347362242199575,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.10551672202441971,
+      0.12624508468958606,
+      0.1461437969119053,
+      0.17318385497877933
+    ]
+  },
+  "rock_refit": {
+    "centers": [
+      670,
+      850,
+      750,
+      640
+    ],
+    "distance": 0.006478573614208616,
+    "mix": {
+      "ER|rock.igneous.mafic.solid.all.ba9c1f.usgs.perknic.spectrum.txt": 0.737420244975895,
+      "ER|rock.intermediate.felsic.solid.all.ap-937-161.usgs.perknic.spectrum.txt": 0.06416655796530427,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.19841319705880467
+    },
+    "target": [
+      0.10176789380653482,
+      0.16585402946868558,
+      0.16052480878440295,
+      0.10026733246274347
+    ],
+    "copy": [
+      0.10824646742074343,
+      0.17233260308289416,
+      0.1540462351701943,
+      0.09960083290811275
+    ]
+  },
+  "rock_RGB-NIR": {
+    "centers": [
+      470,
+      550,
+      670,
+      850
+    ],
+    "distance": 0.0,
+    "mix": {
+      "ER|rock.igneous.felsic.solid.all.ap-938-93.usgs.perknic.spectrum.txt": 0.017272361213571744,
+      "ER|rock.igneous.mafic.solid.all.ba9a1f.usgs.perknic.spectrum.txt": 0.45864370795009085,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.07195691441641983,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss7.jhu.becknic.spectrum.txt": 0.27333630978483264,
+      "ER|rock.sedimentary.shale.solid.all.phop009.usgs.perknic.spectrum.txt": 0.17879070663508467
+    },
+    "target": [
+      0.07550538437314049,
+      0.0916189338984135,
+      0.10176789380653482,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.07550538437314037,
+      0.09161893389841333,
+      0.10176789380653477,
+      0.16585402946868555
+    ]
+  },
+  "rock_GB": {
+    "centers": [
+      670,
+      700,
+      740,
+      780
+    ],
+    "distance": 0.007162244203820153,
+    "mix": {
+      "ER|rock.igneous.mafic.solid.all.ba9c1f.usgs.perknic.spectrum.txt": 0.749722479417529,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.2502775205815594
+    },
+    "target": [
+      0.10176789380653482,
+      0.10961646984190584,
+      0.15347362242199575,
+      0.16684773832556912
+    ],
+    "copy": [
+      0.10206865277354536,
+      0.11677871404572668,
+      0.14631137821817625,
+      0.17060078383855798
+    ]
+  },
+  "rock_M+": {
+    "centers": [
+      680,
+      710,
+      750,
+      850
+    ],
+    "distance": 0.00776594619059925,
+    "mix": {
+      "ER|rock.igneous.mafic.solid.all.ba9c1f.usgs.perknic.spectrum.txt": 0.7424457439962098,
+      "ER|rock.intermediate.felsic.solid.all.ap-937-161.usgs.perknic.spectrum.txt": 0.04731076260182042,
+      "ER|rock.metamorphic.gneis.coarse.all.gneiss1.jhu.becknic.spectrum.txt": 0.2102434934017493
+    },
+    "target": [
+      0.1024616210337048,
+      0.11891525917949186,
+      0.16052480878440295,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.10894170143379371,
+      0.12668120537009142,
+      0.15275886259380342,
+      0.17361997565928458
+    ]
+  },
+  "all_pair": {
+    "centers": [
+      670,
+      850,
+      690,
+      720
+    ],
+    "distance": 0.0003814728620532204,
+    "mix": {
+      "UM|Hematite_GDS69.g_lt10um_BECKb": 0.09730949452114,
+      "EM|mineral.carbonate.none.medium.vswir.c-12a.jpl.beckman.spectrum.txt": 0.6504477840812452,
+      "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.perkin.spectrum.txt": 0.20832022678726397,
+      "ER|rock.igneous.mafic.solid.all.ba9a3f.usgs.perknic.spectrum.txt": 0.043922494610356945
+    },
+    "target": [
+      0.10176789380653482,
+      0.16585402946868558,
+      0.10434848265378183,
+      0.13053340129717136
+    ],
+    "copy": [
+      0.10138642094448268,
+      0.16623550233074075,
+      0.10472995551583633,
+      0.13015192843511994
+    ]
+  },
+  "all_edge": {
+    "centers": [
+      670,
+      710,
+      740,
+      850
+    ],
+    "distance": 0.002795380987557931,
+    "mix": {
+      "UM|Lazurite_HS418.4B_ASDFRb": 0.40992820248805917,
+      "EM|mineral.carbonate.none.medium.vswir.c-12a.jpl.beckman.spectrum.txt": 0.036432308040182285,
+      "EM|mineral.phosphate.none.coarse.vswir.p-4a.jpl.beckman.spectrum.txt": 0.0917872109379949,
+      "ER|rock.igneous.mafic.solid.all.ba2b1c.usgs.perknic.spectrum.txt": 0.46185227853376704
+    },
+    "target": [
+      0.10176789380653482,
+      0.11891525917949186,
+      0.15347362242199575,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.09897251281897682,
+      0.12171064016704967,
+      0.15067824143443767,
+      0.16864941045624313
+    ]
+  },
+  "all_refit": {
+    "centers": [
+      670,
+      850,
+      750,
+      640
+    ],
+    "distance": 0.0,
+    "mix": {
+      "UM|Axinite_HS342.4B_ASDFRb": 0.06172489375160446,
+      "UM|Lazurite_HS418.2B_ASDFRb": 0.017009945055265863,
+      "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.beckman.spectrum.txt": 0.18337838402773066,
+      "EM|mineral.sulfate.none.fine.vswir.so-11a.jpl.perkin.spectrum.txt": 0.1965476435617586,
+      "ER|rock.igneous.mafic.solid.all.ba9a1f.usgs.perknic.spectrum.txt": 0.5413391336036405
+    },
+    "target": [
+      0.10176789380653482,
+      0.16585402946868558,
+      0.16052480878440295,
+      0.10026733246274347
+    ],
+    "copy": [
+      0.10176789380653482,
+      0.16585402946868555,
+      0.16052480878440292,
+      0.10026733246274347
+    ]
+  },
+  "all_RGB-NIR": {
+    "centers": [
+      470,
+      550,
+      670,
+      850
+    ],
+    "distance": 0.0,
+    "mix": {
+      "UM|Quartz_HS117.3B_Aventurin_BECKb": 0.06576225160787398,
+      "EM|mineral.arsenate.none.coarse.vswir.a-1a.jpl.beckman.spectrum.txt": 0.07646052309991469,
+      "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-1e.jpl.beckman.spectrum.txt": 0.013848982036831383,
+      "EM|mineral.sulfide.none.fine.vswir.s-6a.jpl.beckman.spectrum.txt": 0.05788975948769087,
+      "ER|rock.igneous.mafic.solid.all.ba9a1f.usgs.perknic.spectrum.txt": 0.7860384837676891
+    },
+    "target": [
+      0.07550538437314049,
+      0.0916189338984135,
+      0.10176789380653482,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.07550538437314047,
+      0.09161893389841347,
+      0.10176789380653495,
+      0.16585402946868572
+    ]
+  },
+  "all_GB": {
+    "centers": [
+      670,
+      700,
+      740,
+      780
+    ],
+    "distance": 0.00203681899796203,
+    "mix": {
+      "UM|Lazurite_HS418.3B_BECKb": 0.20367447607814176,
+      "EM|mineral.carbonate.none.medium.vswir.c-12a.jpl.beckman.spectrum.txt": 0.7182222739255419,
+      "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.perkin.spectrum.txt": 0.0698049763635111,
+      "EM|mineral.sulfide.none.fine.vswir.s-6a.jpl.beckman.spectrum.txt": 0.008298273632807718
+    },
+    "target": [
+      0.10176789380653482,
+      0.10961646984190584,
+      0.15347362242199575,
+      0.16684773832556912
+    ],
+    "copy": [
+      0.09973107480857218,
+      0.11165328883986758,
+      0.15143680342403404,
+      0.1688845573235317
+    ]
+  },
+  "all_M+": {
+    "centers": [
+      680,
+      710,
+      750,
+      850
+    ],
+    "distance": 0.002135091498076319,
+    "mix": {
+      "UM|Axinite_HS342.4B_ASDFRb": 0.013094593229041376,
+      "UM|Lazurite_HS418.4B_ASDFRb": 0.4085854305947275,
+      "EM|mineral.phosphate.none.coarse.vswir.p-4a.jpl.beckman.spectrum.txt": 0.0830422135883666,
+      "ER|rock.igneous.mafic.solid.all.ba9c1f.usgs.perknic.spectrum.txt": 0.4952777625878371
+    },
+    "target": [
+      0.1024616210337048,
+      0.11891525917949186,
+      0.16052480878440295,
+      0.16585402946868558
+    ],
+    "copy": [
+      0.10032652953562844,
+      0.12105035067756813,
+      0.15838971728632656,
+      0.1679891209667618
+    ]
+  }
+}

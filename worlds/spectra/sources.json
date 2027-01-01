@@ -1,0 +1,10 @@
+{
+  "urls": {
+    "usgs.zip": "https://codeload.github.com/Skylar-TyZhang/EX-spec/zip/06598564cd6cb19cfd3663cb732f759c821bd83c",
+    "ecostress_spectra.json": "https://raw.githubusercontent.com/vclab/spectrum-text-data/637d6eede67afac6518e14ac9b244dd539ba06d3/data/ecostress_spectra.json"
+  },
+  "sha256": {
+    "usgs.zip": "d2dc708f71af7dc660bb2f1b79fbac0de3ae5f549efffd1799cad34eefa600c7",
+    "ecostress_spectra.json": "03f0bb1e3666ff464cf8ce95696eddc4bc7e0000233720cf2f1d633766efa677"
+  }
+}

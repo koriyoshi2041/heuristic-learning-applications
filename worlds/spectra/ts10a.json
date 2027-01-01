@@ -1,0 +1,114 @@
+{
+  "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.beckman.spectrum.txt": {
+    "bands": [
+      670,
+      850,
+      700,
+      730
+    ],
+    "geology": 0.009046972071565,
+    "with_maple": 0.0,
+    "exact": [
+      [
+        0.11497582997505165,
+        {
+          "UM|Alunite_HS295.6_ASDFRb": 0.1387404944072205,
+          "UM|Axinite_HS342.4B_ASDFRb": 0.03242906437776639,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.2954731372332004,
+          "UM|Lazurite_HS418.3B_BECKb": 0.418381474006761,
+          "maple": 0.11497582997505165
+        }
+      ],
+      [
+        0.37806450171333966,
+        {
+          "UM|Andradite_NMNH113829_Garnet_BECKb": 0.06729707788768913,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.23273372704722553,
+          "UM|Monazite_HS255.3B_BECKb": 0.24674375837197207,
+          "ER|rock.metamorphic.quartzite.coarse.all.qtzite2.jhu.becknic.spectrum.txt": 0.07516093497977369,
+          "maple": 0.37806450171333966
+        }
+      ]
+    ],
+    "at_005": [
+      [
+        0.0440053694123212,
+        {
+          "UM|Alunite_HS295.6_ASDFRb": 0.00442045554751457,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.41650120382955097,
+          "UM|Lazurite_HS418.3B_BECKb": 0.5004486487420748,
+          "UM|Spessartine_NMNH14143_Garnet_BECKc": 0.03462432246853839,
+          "maple": 0.0440053694123212
+        }
+      ],
+      [
+        0.4653736654293723,
+        {
+          "UM|Alunite_HS295_ASDFRa": 0.006433208437513473,
+          "UM|Andradite_NMNH113829_Garnet_BECKb": 0.12537569009346844,
+          "UM|Monazite_HS255.3B_BECKb": 0.24446265796768388,
+          "ER|rock.metamorphic.quartzite.coarse.all.qtzite2.jhu.becknic.spectrum.txt": 0.15835477807196185,
+          "maple": 0.4653736654293723
+        }
+      ]
+    ],
+    "full": 0.011191150655469606,
+    "restored": 0.0
+  },
+  "EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.perkin.spectrum.txt": {
+    "bands": [
+      670,
+      850,
+      700,
+      730
+    ],
+    "geology": 0.008802111109161667,
+    "with_maple": 0.0,
+    "exact": [
+      [
+        0.11757003371529431,
+        {
+          "UM|Alunite_HS295.6_ASDFRb": 0.1283761328876229,
+          "UM|Axinite_HS342.4B_ASDFRb": 0.059230758514867414,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.2681890652793472,
+          "UM|Lazurite_HS418.3B_BECKb": 0.42663400960286824,
+          "maple": 0.11757003371529431
+        }
+      ],
+      [
+        0.3953531205228565,
+        {
+          "UM|Andradite_NMNH113829_Garnet_BECKb": 0.08929018437033058,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.2134331603743359,
+          "UM|Monazite_HS255.3B_BECKb": 0.26293535861833656,
+          "ER|rock.metamorphic.quartzite.coarse.all.qtzite2.jhu.becknic.spectrum.txt": 0.03898817611414046,
+          "maple": 0.3953531205228565
+        }
+      ]
+    ],
+    "at_005": [
+      [
+        0.044048654920846086,
+        {
+          "UM|Alunite_HS295.6_ASDFRb": 0.04605132875106179,
+          "UM|Axinite_HS342.4B_ASDFRb": 0.003364439305103541,
+          "UM|Lazurite_HS418.2B_ASDFRb": 0.37042277960154235,
+          "UM|Lazurite_HS418.3B_BECKb": 0.5361127974214461,
+          "maple": 0.044048654920846086
+        }
+      ],
+      [
+        0.4819884213447912,
+        {
+          "UM|Alunite_HS295_ASDFRa": 0.01602691445980828,
+          "UM|Andradite_NMNH113829_Garnet_BECKb": 0.14766427219000672,
+          "UM|Monazite_HS255.3B_BECKb": 0.26073920505633486,
+          "ER|rock.metamorphic.quartzite.coarse.all.qtzite2.jhu.becknic.spectrum.txt": 0.09358118694905881,
+          "maple": 0.4819884213447912
+        }
+      ]
+    ],
+    "full": 0.010020970648946382,
+    "restored": 0.0
+  }
+}

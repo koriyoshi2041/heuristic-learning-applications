@@ -1,0 +1,5 @@
+sample,tolerance,minimum_plant_fraction
+EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.beckman.spectrum.txt,0.0,0.08086309655703004
+EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.beckman.spectrum.txt,0.005,0.032206943981208304
+EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.perkin.spectrum.txt,0.0,0.08247798231406474
+EM|mineral.silicate.tectosilicate.coarse.vswir.ts-10a.jpl.perkin.spectrum.txt,0.005,0.03169509926541341
