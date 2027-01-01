@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画一笔，造一对凸轮</title>
+<style>
+:root{--fg:#122c3c;--blue:#155f8c;--sea:#00675D;--sec:#425e6e;--line:#cad9e2;--rust:#bc4c1f}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);font:15px/1.6 Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:21px 26px}
+header,.row,.opts,.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.5px;line-height:1.35;margin-bottom:4px}
+h2{font-size:18px}small,p{font-size:14px;color:var(--sec)}.opts{justify-content:start;gap:8px}
+button,select{font:inherit;background:white;border:1px solid #9fb6c4;border-radius:4px;padding:5px 10px;color:var(--fg);cursor:pointer}
+button:hover{background:#f1f6fa;border-color:var(--blue)}button:focus-visible,select:focus-visible{outline:3px solid #f2ad8a;outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}#play{background:var(--fg);color:white;min-width:84px}
+input{accent-color:var(--blue)}label{white-space:nowrap}section{display:grid;grid-template-columns:minmax(270px,39%) 1fr;gap:22px;margin:17px 0 10px;border-block:1px solid var(--line);padding:14px 0}
+canvas{display:block;width:100%}#pad{aspect-ratio:1;touch-action:none;cursor:crosshair;background:#fafcfd;border:1px solid var(--line);margin:10px 0}
+figure{margin:0;min-width:0}#device{aspect-ratio:680/295}#curve{aspect-ratio:680/119}.row{margin:7px 0}#theta{flex:1;min-width:85px}
+#deg{text-align:right;min-width:55px}strong{color:var(--sea)}.stats{gap:18px;padding-block:12px;border-top:1px solid var(--line)}.stats span{font-size:13px;color:var(--sec)}.stats b{font-size:18px;color:var(--fg);margin-left:8px}
+#status{flex:1;color:var(--blue);text-align:right}#tip{padding-block:3px 8px}
+#bar{margin-top:13px}.warn{color:#9b3b16}
+@media(max-width:810px){section{display:block;margin-top:10px;padding-block:8px}figure+figure{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}main{padding:14px}#pad{max-width:420px;margin:12px auto}#bar{margin-top:6px}.stats{gap:9px}.stats b{margin-left:3px}small,p,button,select,label{font-size:13px}button,select{padding:5px 8px}h2{font-size:16px}}
+</style>
+<main>
+<header><div><h1>画一笔，造一对凸轮</h1><p>在方格纸上画图。程序会算出两片轮廓，再让滚轮沿着它们走一圈，看看笔尖能还原多少。</p></div>
+<div class="opts"><button id="svg">导出 1∶1 图纸</button><button id="csv">导出轨迹 CSV</button></div></header>
+<section><figure>
+<div class="row"><h2>你的笔迹</h2><div class="opts"><button id="undo">撤销</button><button id="clear">清空</button></div></div>
+<canvas width="1000" height="1000" id="pad" aria-label="手绘区域，画线后自动生成凸轮。也可选择下方例图。"></canvas>
+<div class="row"><div class="opts"><button data-ex="月">月</button><button data-ex="心">心形</button><button data-ex="花">五瓣花</button><button data-ex="星">九角星</button></div><small>灰线原稿 · 绿线回放</small></div>
+<p id="note">在例图上起笔就能换成自己的画。松开抬笔，可以接着画下一笔。</p>
+</figure><figure>
+<div class="row"><h2>两片盘共用一根转轴</h2><small id="status" aria-live="polite"></small></div>
+<canvas id="device" width="1360" height="590" aria-label="两片凸轮及实际接触的滚轮，正向转动"></canvas>
+<canvas id="curve" width="1360" height="238" aria-label="全周期估算压力角与30度参考线"></canvas>
+<div class="row" id="bar"><button id="play">写一遍</button><input type="range" id="theta" min="0" max="1440" value="1440" aria-label="主轴角度"><output id="deg">360°</output></div>
+<div class="stats"><span>落笔均方根误差<b id="rms">—</b></span><span>最大压力角<b id="press">—</b></span><span>空走距离<b id="dry">—</b></span></div>
+<div class="opts">
+<label>长边 <select id="span"><option>40</option><option>35</option><option>30</option><option>25</option><option>20</option><option>15</option><option>10</option></select> mm</label>
+<select id="pick" aria-label="设计方法"><option value="auto">自动选速度</option><option value="new">转角减速</option><option value="roll">匀速走笔</option><option value="precise">保留尖角 · 低速</option><option value="base">直接减半径</option></select>
+<label><input type="checkbox" id="short" checked>允许反向写单笔</label>
+</div></figure></section>
+<p id="tip"></p>
+<p>蓝盘控制左右，绿盘控制上下。两只滚轮半径4 mm，中心基距90 mm。压力角越大，导轨承受的侧向力通常越大。这里用30°作选型参考。图纸给出凸轮和相位线，CSV中的down为抬落笔信号。导轨、预紧、抬笔与传动部件需另行设计。全部计算在本地进行。</p>
+</main>
+<script>
+/* Inverse design for a two-roller plotter. Clockwise drive, counterclockwise material indexing.
+ * Coordinates in the drawing plane are Cartesian mm. Each input stroke is a polyline.
+ * Compare against machine.py with check_pencil.py. */
+'use strict';
+const Pencil=(()=>{
+const N=1440, S=8, M=N*S, tau=Math.PI*2, d=tau/N, R=4, H=90;
+const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const dry=lines=>lines.reduce((u,p,i)=>u+gap(p.at(-1),lines[(i+1)%lines.length][0]),0);
+// The order of strokes is fixed. Dynamic programming picks either end as start of each stroke.
+function route(lines) {
+ let best=lines,score=dry(lines);
+ for(let f=0;f<2;f++){
+  let last=[{sum:0,flags:[f],tail:lines[0].at(f?0:-1)}];
+  const first=lines[0].at(f?-1:0);
+  for(let i=1;i<lines.length;i++){
+   let p=lines[i];
+   last=[0,1].map(a=>last.map(z=>({sum:z.sum+gap(z.tail,p.at(a?-1:0)),flags:[...z.flags,a],tail:p.at(a?0:-1)})).sort((x,y)=>x.sum-y.sum)[0]);
+  }
+  for(let z of last)if(z.sum+gap(z.tail,first)<score-1e-9){
+    best=lines.map((p,i)=>z.flags[i]?[...p].reverse():p);score=dry(best);
+  }
+ }
+ return best;
+}
+function gaussian(arr,sd) {
+ const k=Math.min(Math.round(4*sd),M/2),w=new Float64Array(2*k+1);let z=0;
+ for(let i=-k;i<=k;i++)z+=w[k+i]=Math.exp(-.5*i*i/sd**2);
+ const out=new Float64Array(M);
+ for(let j=0;j<M;j++)if(arr[j]!==0)for(let i=-k;i<=k;i++)out[(j+i+M)%M]+=arr[j]*w[i+k]/z;
+ return out;
+}
+function makeClock(lines,slow){
+ const parts=[];let L=0;
+ function add(a,b,ink){
+  const r=gap(a,b);if(r<1e-8)return;
+  parts.push({a,ink,u:(b[0]-a[0])/r,v:(b[1]-a[1])/r,start:L,end:L+r});L+=r;
+ }
+ lines.forEach((p,j)=>{for(let i=1;i<p.length;i++)add(p[i-1],p[i],1);add(p.at(-1),lines[(j+1)%lines.length][0],0)});
+ if(L<1e-5)throw Error('再画长一点就可以计算。');
+ const ds=L/M,w=new Float64Array(M+1);
+ if(slow){
+  let a=new Float64Array(M);
+  parts.forEach(({u,v,start},i)=>{let q=parts.at(i-1);a[Math.round(start/ds)%M]+=Math.max(0,Math.hypot(u-q.u,v-q.v)-.075)});
+  let g=gaussian(a,.85/ds);
+  for(let i=0;i<M;i++)w[i+1]=w[i]+1+Math.min(2,2.4*g[i]/ds);
+ }
+ let pos=0,j=0;
+ const x=new Float64Array(M),y=new Float64Array(M),down=new Uint8Array(N);
+ for(let i=0;i<M;i++){
+  let s=i*ds;
+  if(slow){let t=i*w[M]/M;while(w[pos+1]<=t)pos++;s=(pos+(t-w[pos])/(w[pos+1]-w[pos]))*ds}
+  while(j<parts.length-1&&s>=parts[j].end)j++;
+  const {a,u,v,start,ink}=parts[j];
+  x[i]=a[0]+u*(s-start);y[i]=a[1]+v*(s-start);
+  if(i%S===0)down[i/S]=ink;
+ }
+ return {x,y,down,L};
+}
+function profile(y,correct,filter){
+ const p=filter?gaussian(y,1.9*S):y;
+ const a=new Float64Array(N);
+ let k=correct?Math.ceil(Math.asin(R/(H+Math.min(...p)))*M/tau):0;
+ for(let j=-k;j<=k;j++){
+  let c=Math.cos(j*tau/M),s=Math.sin(j*tau/M);
+  for(let i=0;i<N;i++){
+   let pitch=H+p[(i*S+j+M)%M],q=R*R-(pitch*s)**2;
+   if(q>=0){let t=pitch*c-Math.sqrt(q);if(!a[i]||t<a[i])a[i]=t}
+  }
+ }
+ return a.map(t=>Math.round(t*1e5)/1e5)
+}
+function roller(a,sub=1,offset=0) {
+ const k=Math.ceil(Math.asin(R/(Math.min(...a)*Math.cos(d/2)))/d)+2;
+ let v=new Float64Array(N*sub);
+ for(let i=0;i<sub;i++){
+  let frac=i/sub+offset;
+  for(let j=-k;j<=k;j++){
+   const h=(j-frac)*d,C=Math.cos(h),B=Math.sin(h),C1=Math.cos(h+d),B1=Math.sin(h+d);
+   for(let t=0;t<N;t++){
+    let m=(t+j+N)%N,x=a[m]*C,y=a[m]*B,dx=a[(m+1)%N]*C1-x,dy=a[(m+1)%N]*B1-y;
+    let high=v[t*sub+i];
+    if(Math.abs(y)<=R)high=Math.max(high,x+Math.sqrt(R*R-y*y));
+    if(dy>0){
+     let len=Math.sqrt(dx*dx+dy*dy),u=(R*dx/len-y)/dy;
+     if(u>=0&&u<=1)high=Math.max(high,x+u*dx+R*dy/len);
+    }
+    v[t*sub+i]=high;
+   }
+  }
+ }
+ return v.map(v=>v-H)
+}
+function solve(lines,correct=true,shorten=true,slow=correct,filter=correct) {
+ const pp=shorten?route(lines):lines, {x,y,down,L}=makeClock(pp,slow);
+ const rx=profile(x,correct,filter),ry=profile(y,correct,filter),X=roller(rx),Y=roller(ry);
+ let peak=0,sum=0,count=0,angle=0;
+ const err=Array.from(down,(b,j)=>{
+  for(let p of [X,Y])angle=Math.max(angle,Math.atan2(Math.abs(p[(j+1)%N]-p[(j+N-1)%N]),2*d*(H+p[j]))*360/tau);
+  const e=Math.hypot(x[j*S]-X[j],y[j*S]-Y[j]);
+  if(b){peak=Math.max(peak,e);sum+=e*e;count++}
+  return e
+ });
+ if(!count)throw Error('这次的落笔段太短，请再多画一笔。');
+ return {x,y,rx,ry,X,Y,L,peak,err,down,rms:Math.sqrt(sum/count),angle,old:dry(lines),dry:dry(pp),lines:pp};
+}
+function plan(z){
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="470mm" height="260mm" viewBox="0 0 470 260"><g font-family="Arial" font-size="4" fill="#122c3c"><text x="10" y="15" font-size="6">XY  /  Cam profiles at 1:1   ·   4 mm roller radius   ·   90 mm nominal centre distance</text>';
+ for(let [x,r,u] of [[117,z.rx,'X'],[350,z.ry,'Y']]){
+  svg+='<g transform="translate('+x+',132)"><polygon fill="none" stroke="#155f8c" stroke-width=".10" points="'+Array.from(r,(v,i)=>(v*Math.cos(-d*i)).toFixed(5)+','+(v*Math.sin(-d*i)).toFixed(5)).join(' ')+'"/><circle r="3" fill="none" stroke="#122c3c" stroke-width=".12"/><path d="M0 0h27" stroke="#bc4c1f" stroke-width=".15"/><text x="3" y="8">'+u+'   0°</text></g>';
+ }
+ return svg+'<text x="10" y="252">Clockwise rotation. Followers on right. Registration holes only. Pen lift angles in CSV.</text><path d="M400 245v4h50v-4" fill="none" stroke="#122c3c" stroke-width=".2"/><text x="419" y="246">50 mm</text></g></svg>'
+}
+function table(z){
+ return 'degree,down,rX_mm,rY_mm,targetX_mm,targetY_mm,rollerX_mm,rollerY_mm,error_mm\n'+Array.from(z.down,(v,i)=>[i*360/N,v,z.rx[i],z.ry[i],z.x[S*i],z.y[S*i],z.X[i],z.Y[i],z.err[i]].join(',')).join('\n')
+}
+return {solve,roller,plan,table,N,S,route};
+})();
+if(typeof module!=='undefined')module.exports=Pencil;
+
+const $=k=>document.getElementById(k), ink='#122c3c',teal='#00675d',blue='#155f8c',rust='#bc4c1f',grid='#cad9e2',soft='#5d7988';
+const N=Pencil.N, tau=2*Math.PI,pen=$('pad').getContext('2d'),cam=$('device').getContext('2d'),plot=$('curve').getContext('2d');
+let raw=[],sample=false,writing=false,z=null,phase=N,task=0,last,kind,base;
+function line(c,pts,col,width=1,fill=null){
+ c.beginPath();for(let i=0;i<pts.length;i++)c[i?'lineTo':'moveTo'](...pts[i]);c.lineWidth=width;c.strokeStyle=col;c.stroke();if(fill){c.fillStyle=fill;c.fill()}
+}
+function dot(c,x,y,r,col,border=null){
+ c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill();if(border){c.strokeStyle=border;c.lineWidth=1.4;c.stroke()}
+}
+function label(c,t,x,y,col=ink,sz=14,align='left'){
+ c.fillStyle=col;c.textAlign=align;c.font=sz+'px Arial,"PingFang SC",sans-serif';c.fillText(t,x,y)
+}
+function format(c,w,h,scale=2){c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);c.lineCap='round';c.lineJoin='round'}
+function drawPad(){
+ format(pen,500,500);for(let i=25;i<500;i+=25){for(let v of [0,1])line(pen,v?[[0,i],[500,i]]:[[i,0],[i,500]],i===250?grid:'#e6eef2',i===250?1:.65)}
+ for(let a of raw)line(pen,a,'#9bafbb',4.5);
+ if(!raw.length)label(pen,'从这里开始画',250,244,soft,20,'center');
+ if(!z||writing)return;
+ const m=Math.min(phase,N-1),screen=i=>[z.cx+z.X[i]/z.scale,z.cy-z.Y[i]/z.scale];
+ pen.beginPath();
+ for(let i=0;i<=phase;i++)pen[i&&z.down[i-1]?'lineTo':'moveTo'](...screen(i%N));
+ pen.lineWidth=2.25;pen.strokeStyle=teal;pen.stroke();
+ let [x,y]=screen(phase%N);dot(pen,x,y,6,z.down[phase%N]?rust:'white',rust);
+ label(pen,z.down[phase%N]?'落笔':'抬笔',14,25,rust,15);
+ let len=5/z.scale;
+ if(len<260){line(pen,[[481-len,469],[481-len,476],[481,476],[481,469]],ink,1.5);label(pen,'5 mm',481-len/2,463,ink,14,'center')}
+}
+function drawMachine(){
+ format(cam,680,295);format(plot,680,119);
+ if(!z){label(cam,'画好第一笔，这里会出现两片凸轮',340,158,soft,17,'center');return}
+ const q=phase%N;
+ for(let [labelText,r,m,c,x] of [['X',z.rx,z.X,blue,134],['Y',z.ry,z.Y,teal,473]]){
+  const y=136,k=1.17,t=q*tau/N;
+  line(cam,[[x-126,y],[x+179,y]],grid,1);line(cam,[[x,8],[x,262]],grid,1);
+  cam.save();cam.translate(x,y);cam.rotate(t);
+  cam.beginPath();for(let i=0;i<=N;i++){let a=-i*tau/N,h=k*r[i%N];cam[i?'lineTo':'moveTo'](h*Math.cos(a),h*Math.sin(a))}
+  cam.closePath();cam.fillStyle=c+'10';cam.fill();cam.strokeStyle=c;cam.lineWidth=1.9;cam.stroke();
+  line(cam,[[0,0],[k*r[0],0]],c,1.4);dot(cam,0,0,5,'white',c);dot(cam,k*r[0],0,3,c);cam.restore();
+  let u=x+k*(90+m[q]);line(cam,[[u,y],[u+78,y]],ink,3.8);dot(cam,u,y,k*4,'white',rust);
+  line(cam,[[x+137,y-8],[x+151,y-8]],soft,2);line(cam,[[x+137,y+8],[x+151,y+8]],soft,2);
+  label(cam,labelText+'   '+m[q].toFixed(2)+' mm',x,286,c,17,'center');
+ }
+ let top=Math.max(40,Math.ceil(z.angle/10)*10),f=i=>44+i/N*618,g=h=>95-h*77/top;
+ for(let i=0;i<=360;i+=90){line(plot,[[f(i*4),15],[f(i*4),95]],grid,.7);label(plot,i+'°',f(i*4),114,soft,13,'center')}
+ line(plot,[[44,95],[662,95]],soft,.8);plot.setLineDash([5,4]);line(plot,[[44,g(30)],[662,g(30)]],rust,1);plot.setLineDash([]);
+ label(plot,'30°',36,g(30)+5,rust,14,'right');label(plot,'0°',36,96,soft,14,'right');label(plot,'压力角',44,13,ink,14);
+ line(plot,Array.from(z.pressure,(v,i)=>[f(i),g(v)]),blue,1.5);line(plot,[[f(phase),16],[f(phase),95]],ink,1.1);
+ dot(plot,f(phase),g(z.pressure[q]),3.8,rust);
+}
+function paint(){drawPad();drawMachine();$('theta').value=phase;$('deg').textContent=(phase/4).toFixed(1)+'°'}
+function pause(){cancelAnimationFrame(task);task=0;$('play').textContent=phase===N?'写一遍':'继续'}
+function play(){
+ if(!z)return;if(task){pause();return}
+ if(phase===N)phase=0;
+ const t=performance.now(),p=phase;
+ function tick(now){phase=Math.min(N,p+Math.max(0,Math.floor((now-t)*N/6100)));paint();if(phase<N)task=requestAnimationFrame(tick);else pause()}
+ $('play').textContent='暂停';task=requestAnimationFrame(tick)
+}
+function compute(){
+ pause();phase=N;z=null;
+ for(let id of ['csv','svg','play','theta','undo','clear'])$(id).disabled=!raw.length;
+ if(!raw.length){$('tip').textContent='可以试试画一条折线，也可以选择例图。';for(let id of ['status','rms','press','dry'])$(id).textContent='—';paint();return}
+ let X=raw.flat().map(p=>p[0]),Y=raw.flat().map(p=>p[1]),cx=(Math.max(...X)+Math.min(...X))/2,cy=(Math.max(...Y)+Math.min(...Y))/2,
+ scale=+$('span').value/Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y));
+ let paths=raw.map(p=>p.map(([x,y])=>[(x-cx)*scale,(cy-y)*scale])),short=$('short').checked,mode=$('pick').value;
+ try{
+  const versions={base:Pencil.solve(paths,false,short,false),roll:Pencil.solve(paths,true,short,false),new:Pencil.solve(paths,true,short,true)};
+  if(mode==='precise')versions.precise=Pencil.solve(paths,true,short,true,false);
+  let limit=a=>Math.max(a.angle-30,0);
+  kind=mode==='auto'?['roll','new'].sort((a,b)=>limit(versions[a])-limit(versions[b])||versions[a].rms-versions[b].rms)[0]:mode;
+  z=versions[kind];Object.assign(z,{cx,cy,scale});base=versions.base;
+  z.pressure=Array.from(z.down,(_,i)=>Math.max(...[z.X,z.Y].map(p=>Math.atan2(Math.abs(p[(i+1)%N]-p[(i+N-1)%N]),2*tau/N*(90+p[i]))*360/tau)));
+  $('rms').textContent=(1000*z.rms).toFixed(1)+' μm';$('press').textContent=z.angle.toFixed(1)+'°';$('dry').textContent=z.dry.toFixed(1)+' mm';
+  $('status').textContent=({precise:'保留尖角',base:'直接减半径',roll:'匀速包络',new:'转角减速'})[kind]+' · '+raw.length+' 笔';
+  const high=z.angle>30;
+  $('tip').className=high?'warn':'';
+  $('tip').textContent=(kind==='precise'?'保留尖角时，滚轮换向更急。请对照低速几何效果。':'')+(high?'压力角超过30°。可缩小长边，或拆成两组凸轮分开写。':'')+'这幅图按原笔顺空走 '+z.old.toFixed(1)+' mm，当前空走 '+z.dry.toFixed(1)+' mm。直接减半径、匀速包络和转角减速的落笔误差分别为 '+[base,versions.roll,versions.new].map(v=>(v.rms*1e3).toFixed(1)).join('、')+' μm。自动模式先按超出30°的幅度，再按误差选择两种包络设计。';
+ }catch(e){$('tip').textContent=e.message;for(let k of ['csv','svg','play','theta'])$(k).disabled=true}
+ paint();pause()
+}
+function demo(f){
+ const curve=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(tau*i/n));
+ let p=f==='心'?[curve(360,t=>[250+11.6*16*Math.sin(t)**3,219-11.6*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])]:
+ f==='星'?[curve(18,t=>{let r=Math.round(18*t/tau)%2?68.95:197;return [250+r*Math.cos(t),250-r*Math.sin(t)]})]:
+ f==='花'?[curve(450,t=>[250+(137+57*Math.cos(5*t))*Math.sin(t),250-(137+57*Math.cos(5*t))*Math.cos(t)])]:
+ [[[135,66],[135,205],[133,254],[129,303],[120,342],[104,383],[80,423]],[[135,66],[381,66],[381,406],[373,424],[314,415]],[[135,177],[381,177]],[[129,297],[381,297]]];
+ raw=p;sample=true;compute()
+}
+for(let b of document.querySelectorAll('[data-ex]'))b.onclick=()=>demo(b.dataset.ex);
+for(let k of ['pick','span','short'])$(k).onchange=compute;
+function point(e){const b=$('pad').getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top].map(v=>Math.max(8,Math.min(492,500*v/b.width)))}
+$('pad').onpointerdown=e=>{if(writing||!e.isPrimary)return;pause();writing=true;$('pad').setPointerCapture(e.pointerId);if(sample)raw=[];sample=false;raw.push([point(e)]);drawPad()};
+$('pad').onpointermove=e=>{if(!writing||!e.isPrimary)return;let a=point(e),b=raw.at(-1).at(-1);if(Math.hypot(a[0]-b[0],a[1]-b[1])>1.2){raw.at(-1).push(a);drawPad()}};
+$('pad').onpointercancel=$('pad').onpointerup=e=>{if(!writing||!e.isPrimary)return;writing=false;if(raw.at(-1).length<2)raw.pop();compute()};
+$('clear').onclick=()=>{raw=[];sample=false;compute()};$('undo').onclick=()=>{raw.pop();sample=false;compute()};$('play').onclick=play;
+$('theta').oninput=()=>{phase=+$('theta').value;pause();paint()};
+for(let k of ['csv','svg'])$(k).onclick=()=>{
+ const b=new Blob([k==='svg'?Pencil.plan(z):Pencil.table(z)],{type:k==='svg'?'image/svg+xml':'text/csv'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='cam-'+kind+'.'+k;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+};
+demo('月');
+</script></html>
