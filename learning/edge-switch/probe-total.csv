@@ -1,0 +1,10 @@
+model,set,questions,all_nonEOS,all_name,second_nonEOS,second_name,eight_nonEOS,eight_total
+atomic-given,long,96,20,22,31,38,1,48
+atomic-given,uniform8,64,0,2,13,18,0,64
+atomic-given,fresh,64,13,17,18,29,0,32
+halt-given,long,96,79,82,94,95,31,48
+halt-given,uniform8,64,48,48,60,60,48,64
+halt-given,fresh,64,58,58,62,62,26,32
+zero-given,long,96,41,62,72,85,3,48
+zero-given,uniform8,64,3,17,41,54,3,64
+zero-given,fresh,64,27,42,45,54,4,32
