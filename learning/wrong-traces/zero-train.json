@@ -1,0 +1,2133 @@
+[
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 28\n Laura 76\nLinks:\n Martin -> Philip\n Laura -> Jake\n Henry -> Joy\n Susan -> Connor\n Joy -> Martin\n Greg -> Henry\n Daniel -> Susan\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   57180,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Roger 44\n Angel 82\nLinks:\n Elizabeth -> Emily\n Kay -> Joy\n Angel -> Dean\n Tyler -> Brian\n Roger -> Kay\n Joy -> Ted\n Brian -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23080,
+   23115,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Brian 34\n Hope 36\nLinks:\n Sean -> Jason\n Charlie -> Cole\n Jason -> Tyler\n Brian -> Sean\n Cole -> Greg\n Hope -> Gary\n Jake -> Charlie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17083,
+   31220,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 82\n Richard 10\nLinks:\n Phil -> Robin\n Rachel -> Marcus\n Robin -> Jon\n Richard -> Phil\n Rob -> Ryan\n Ryan -> Rachel\n Leo -> Kay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11867,
+   13646,
+   17143,
+   13646,
+   17143,
+   31432,
+   7155,
+   30145,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 82\n Richard 10\nLinks:\n Phil -> Robin\n Rachel -> Marcus\n Robin -> Jon\n Richard -> Phil\n Rob -> Ryan\n Ryan -> Rachel\n Leo -> Kay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11867,
+   13646,
+   7155,
+   13646,
+   17143,
+   30145,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 42\n Connor 72\nLinks:\n Roger -> Arthur\n Connor -> Danny\n Cole -> Leo\n Richard -> Roger\n Taylor -> Jimmy\n Jimmy -> Richard\n Leo -> Dean\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   57180,
+   11867,
+   36748,
+   27833,
+   36748,
+   27833,
+   36748,
+   32599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 42\n Connor 72\nLinks:\n Roger -> Arthur\n Connor -> Danny\n Cole -> Leo\n Richard -> Roger\n Taylor -> Jimmy\n Jimmy -> Richard\n Leo -> Dean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   57180,
+   27586,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Aaron 68\n Bruce 54\nLinks:\n Gary -> Crystal\n Aaron -> Lewis\n Bruce -> Brian\n Brian -> Gary\n Crystal -> Pat\n Lewis -> Patrick\n Patrick -> Kevin\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25673,
+   23826,
+   20607,
+   23826,
+   19626,
+   20607,
+   23826,
+   16364,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Aaron 68\n Bruce 54\nLinks:\n Gary -> Crystal\n Aaron -> Lewis\n Bruce -> Brian\n Brian -> Gary\n Crystal -> Pat\n Lewis -> Patrick\n Patrick -> Kevin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25673,
+   19626,
+   20607,
+   23826,
+   20607,
+   7135,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jennifer 84\n Aaron 50\nLinks:\n Kim -> Robin\n Jake -> Daniel\n Jennifer -> Philip\n Aaron -> Simon\n Robin -> Rob\n Simon -> Kim\n Philip -> Jake\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29650,
+   32072,
+   21315,
+   15118,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Pat 30\n Josh 22\nLinks:\n Pat -> Edward\n Edward -> Jean\n Josh -> Michael\n Tyler -> Cole\n Michael -> George\n Ryan -> Tyler\n Austin -> Ryan\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   7937,
+   19685,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 24\n Emily 96\nLinks:\n Jon -> Lewis\n Ted -> Jon\n Emily -> Jennifer\n Jerry -> Leo\n Edward -> Jerry\n Jennifer -> Charlie\n Leo -> Danny\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21891,
+   36748,
+   20607,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kevin 96\n Crystal 38\nLinks:\n Crystal -> Richard\n Josh -> Charles\n Leo -> Philip\n Kevin -> Leo\n Richard -> Brian\n Philip -> Dean\n Charles -> Tyler\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27916,
+   14927,
+   24061,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kevin 96\n Crystal 38\nLinks:\n Crystal -> Richard\n Josh -> Charles\n Leo -> Philip\n Kevin -> Leo\n Richard -> Brian\n Philip -> Dean\n Charles -> Tyler\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27916,
+   25179,
+   36748,
+   14927,
+   17083,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Pat 92\n Angel 24\nLinks:\n Robin -> Ted\n Pat -> Crystal\n Lin -> Josh\n Angel -> Jimmy\n Philip -> Lin\n Kim -> Philip\n Ted -> Kim\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Pat 92\n Angel 24\nLinks:\n Robin -> Ted\n Pat -> Crystal\n Lin -> Josh\n Angel -> Jimmy\n Philip -> Lin\n Kim -> Philip\n Ted -> Kim\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   27833,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Arthur 50\n Charlie 62\nLinks:\n Charlie -> Brian\n Arthur -> Robin\n Emily -> Aaron\n Ted -> William\n William -> Jerry\n Brian -> Ted\n Robin -> Connor\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27586,
+   17083,
+   25673,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Greg 44\n Angel 82\nLinks:\n Angel -> Leo\n Brian -> Hope\n Greg -> Sean\n Hope -> Robert\n Edward -> Ryan\n Leo -> Edward\n Ryan -> Charlie\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16046,
+   8397,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Greg 44\n Angel 82\nLinks:\n Angel -> Leo\n Brian -> Hope\n Greg -> Sean\n Hope -> Robert\n Edward -> Ryan\n Leo -> Edward\n Ryan -> Charlie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16046,
+   17758,
+   21891,
+   36748,
+   24995,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Michael 78\n Dean 94\nLinks:\n Jon -> Jake\n Michael -> Hope\n Hope -> Emily\n Leo -> Ken\n Jennifer -> Danny\n Emily -> Leo\n Dean -> Jennifer\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7937,
+   36748,
+   34166,
+   17758,
+   32072,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 12\n Michael 42\nLinks:\n Jon -> Jean\n Bruce -> Sarah\n Charlie -> Robin\n Michael -> Simon\n Simon -> Richard\n Robin -> Bruce\n Richard -> Jamie\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7937,
+   11867,
+   17143,
+   19685,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 12\n Michael 42\nLinks:\n Jon -> Jean\n Bruce -> Sarah\n Charlie -> Robin\n Michael -> Simon\n Simon -> Richard\n Robin -> Bruce\n Richard -> Jamie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24927,
+   23845,
+   11867,
+   21315,
+   20445,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 94\n Sean 76\nLinks:\n Sean -> Edward\n George -> Justin\n Edward -> Kim\n Kyle -> Jimmy\n Charlie -> Jay\n Kim -> Kyle\n Jay -> George\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24995,
+   18919,
+   30259,
+   13509,
+   22467,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 94\n Sean 76\nLinks:\n Sean -> Edward\n George -> Justin\n Edward -> Kim\n Kyle -> Jimmy\n Charlie -> Jay\n Kim -> Kyle\n Jay -> George\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24927,
+   9857,
+   21891,
+   9857,
+   21891,
+   18919,
+   27833,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Crystal 38\n Pat 50\nLinks:\n Crystal -> Edward\n Simon -> Larry\n Edward -> Kim\n Kim -> Donald\n Larry -> Austin\n Pat -> Ken\n Donald -> Daniel\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27916,
+   13509,
+   29290,
+   13509,
+   21891,
+   19260,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Crystal 38\n Pat 50\nLinks:\n Crystal -> Edward\n Simon -> Larry\n Edward -> Kim\n Kim -> Donald\n Larry -> Austin\n Pat -> Ken\n Donald -> Daniel\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   19260,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Sean 34\n Joy 58\nLinks:\n Leo -> Connor\n Arthur -> Josh\n Sean -> Leo\n Joy -> Lewis\n Larry -> Edward\n Lewis -> Rob\n Josh -> Larry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24995,
+   29290,
+   36748,
+   18246,
+   57180,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kim 78\n Jennifer 24\nLinks:\n Austin -> Michael\n Kim -> May\n Simon -> Justin\n Dean -> Beth\n Justin -> Andrew\n Andrew -> Austin\n Jennifer -> Dean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29650,
+   7937,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Brian 44\n Jay 90\nLinks:\n Jimmy -> Roger\n Leo -> Kyle\n Brian -> Jake\n Jay -> Kay\n Kay -> Leo\n Lin -> Crystal\n Crystal -> Jimmy\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18919,
+   28507,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Roger 40\n Pat 54\nLinks:\n Philip -> Andy\n Roger -> Bruce\n Andrew -> Marcus\n Emily -> Connor\n Andy -> Jeff\n Pat -> Philip\n Connor -> Andrew\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Grant 66\n Kyle 10\nLinks:\n Roger -> Michael\n Grant -> Bruce\n Kyle -> Austin\n Austin -> Robert\n Edward -> Andrew\n Bruce -> Edward\n Robert -> William\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23736,
+   8397,
+   19260,
+   23845,
+   7937,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Grant 66\n Kyle 10\nLinks:\n Roger -> Michael\n Grant -> Bruce\n Kyle -> Austin\n Austin -> Robert\n Edward -> Andrew\n Bruce -> Edward\n Robert -> William\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23736,
+   19260,
+   21891,
+   19260,
+   23845,
+   8397,
+   7937,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Donald 30\n Angel 60\nLinks:\n Donald -> Rob\n Angel -> Jean\n Rachel -> Martin\n Rob -> Rachel\n Daniel -> Susan\n Tyler -> Daniel\n Jean -> Arthur\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23080,
+   31432,
+   29933,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Grant 90\n Austin 16\nLinks:\n Phil -> Thomas\n Austin -> Kim\n Ken -> George\n Grant -> Laura\n George -> Carol\n Laura -> Phil\n Justin -> Ken\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23736,
+   11108,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Angel 64\n Kay 20\nLinks:\n Angel -> Gary\n Robert -> Brian\n Brian -> Marcus\n Jamie -> Connor\n Connor -> Robert\n Kay -> Richard\n George -> Jamie\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   30145,
+   35683,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Angel 64\n Kay 20\nLinks:\n Angel -> Gary\n Robert -> Brian\n Brian -> Marcus\n Jamie -> Connor\n Connor -> Robert\n Kay -> Richard\n George -> Jamie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   30145,
+   35683,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Sean 88\n Aaron 66\nLinks:\n Aaron -> Larry\n Jason -> Edward\n Lewis -> Susan\n Sean -> Gary\n Gary -> Robin\n Susan -> Rachel\n Edward -> Lewis\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25673,
+   17143,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Sean 88\n Aaron 66\nLinks:\n Aaron -> Larry\n Jason -> Edward\n Lewis -> Susan\n Sean -> Gary\n Gary -> Robin\n Susan -> Rachel\n Edward -> Lewis\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24995,
+   20607,
+   31432,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n May 70\n Danny 26\nLinks:\n Danny -> Connor\n Susan -> Aaron\n May -> Donald\n Larry -> Susan\n Robin -> Henry\n Henry -> Charlie\n Charlie -> Larry\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32599,
+   9453,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n May 70\n Danny 26\nLinks:\n Danny -> Connor\n Susan -> Aaron\n May -> Donald\n Larry -> Susan\n Robin -> Henry\n Henry -> Charlie\n Charlie -> Larry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   3217,
+   57180,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jeff 42\n Sarah 64\nLinks:\n Sarah -> Jason\n Tyler -> Greg\n Greg -> May\n Jimmy -> Larry\n Jeff -> Andy\n May -> Jimmy\n Jason -> William\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11885,
+   12375,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n May 16\n William 46\nLinks:\n May -> Jerry\n William -> Jennifer\n Dean -> Simon\n Jennifer -> Andy\n Tyler -> Dean\n Simon -> Rachel\n Patrick -> Tyler\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12375,
+   24832,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n May 16\n William 46\nLinks:\n May -> Jerry\n William -> Jennifer\n Dean -> Simon\n Jennifer -> Andy\n Tyler -> Dean\n Simon -> Rachel\n Patrick -> Tyler\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   3217,
+   31220,
+   28708,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Philip 80\n Jimmy 42\nLinks:\n Sarah -> Angel\n Jeff -> Robert\n Jimmy -> Ted\n Robert -> Rachel\n Angel -> Dean\n Philip -> Crystal\n Crystal -> Jeff\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   31432,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Philip 80\n Jimmy 42\nLinks:\n Sarah -> Angel\n Jeff -> Robert\n Jimmy -> Ted\n Robert -> Rachel\n Angel -> Dean\n Philip -> Crystal\n Crystal -> Jeff\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25179,
+   8397,
+   23080,
+   27916,
+   24061,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Donald 82\n Jeff 70\nLinks:\n Jon -> George\n George -> Greg\n Pat -> Jon\n Greg -> Ryan\n Ryan -> Andrew\n Jeff -> Philip\n Donald -> Hope\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11885,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Donald 82\n Jeff 70\nLinks:\n Jon -> George\n George -> Greg\n Pat -> Jon\n Greg -> Ryan\n Ryan -> Andrew\n Jeff -> Philip\n Donald -> Hope\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11885,
+   13615,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Greg 98\n Laura 86\nLinks:\n Laura -> Aaron\n Bruce -> Susan\n Larry -> Crystal\n Roger -> Larry\n Andrew -> Bruce\n Greg -> Andrew\n Susan -> Jerry\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29828,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Martin 82\n Dean 42\nLinks:\n Martin -> Angel\n Carol -> Sarah\n Dean -> Carol\n Angel -> Justin\n Justin -> Charles\n Tyler -> Jeff\n Sarah -> Marcus\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11565,
+   20445,
+   10252,
+   22467,
+   20445,
+   22467,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Susan 10\n Robert 48\nLinks:\n Robert -> Joy\n Susan -> Angel\n Marcus -> Dean\n Dean -> Jennifer\n Joy -> Elizabeth\n Elizabeth -> Phil\n Angel -> Patrick\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   20731,
+   29650,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Susan 10\n Robert 48\nLinks:\n Robert -> Joy\n Susan -> Angel\n Marcus -> Dean\n Dean -> Jennifer\n Joy -> Elizabeth\n Elizabeth -> Phil\n Angel -> Patrick\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29933,
+   24061,
+   27138,
+   19626,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 30\n Grant 90\nLinks:\n Emily -> Phil\n George -> Henry\n Grant -> Elizabeth\n Phil -> Lewis\n Lewis -> Arthur\n Henry -> Kay\n Kay -> Crystal\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23736,
+   30145,
+   20607,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 30\n Grant 90\nLinks:\n Emily -> Phil\n George -> Henry\n Grant -> Elizabeth\n Phil -> Lewis\n Lewis -> Arthur\n Henry -> Kay\n Kay -> Crystal\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23736,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Justin 86\n Ken 52\nLinks:\n Ken -> Edward\n Danny -> Rob\n Justin -> Leo\n Daniel -> Elizabeth\n Edward -> Andrew\n Andrew -> Danny\n Leo -> Jean\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   22467,
+   32599,
+   21891,
+   36748,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Justin 86\n Ken 52\nLinks:\n Ken -> Edward\n Danny -> Rob\n Justin -> Leo\n Daniel -> Elizabeth\n Edward -> Andrew\n Andrew -> Danny\n Leo -> Jean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   22467,
+   21891,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Lin 66\n Danny 22\nLinks:\n Laura -> Grant\n Elizabeth -> Kevin\n Danny -> Greg\n Kevin -> Kim\n Greg -> Josh\n Lin -> Laura\n Simon -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8564,
+   20731,
+   13509,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Lin 66\n Danny 22\nLinks:\n Laura -> Grant\n Elizabeth -> Kevin\n Danny -> Greg\n Kevin -> Kim\n Greg -> Josh\n Lin -> Laura\n Simon -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8564,
+   16046,
+   20731,
+   16046,
+   29828,
+   16046,
+   16364,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 42\n Connor 50\nLinks:\n Kay -> Jeff\n Donald -> Justin\n Jeff -> Jerry\n Jimmy -> Richard\n Connor -> Kay\n Justin -> Angel\n Richard -> Donald\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   22467,
+   11867,
+   11885,
+   22467,
+   11885,
+   22467,
+   28708,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jerry 22\n William 48\nLinks:\n Justin -> Thomas\n Emily -> Hope\n Jerry -> Kay\n William -> Andy\n Hope -> Richard\n Arthur -> Emily\n Kay -> Justin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12375,
+   11867,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 92\n Kim 34\nLinks:\n Greg -> Simon\n Roger -> Elizabeth\n Lewis -> Taylor\n Daniel -> Greg\n Simon -> Roger\n Taylor -> Henry\n Kim -> Ted\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   13509,
+   17599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Dean 54\n Henry 80\nLinks:\n Larry -> Crystal\n Brian -> Larry\n Henry -> Hope\n Robin -> Brian\n Crystal -> Kevin\n Kevin -> Phil\n Dean -> Kim\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17599,
+   17083,
+   16364,
+   29290,
+   16364,
+   29290,
+   17083,
+   7155,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Dean 54\n Henry 80\nLinks:\n Larry -> Crystal\n Brian -> Larry\n Henry -> Hope\n Robin -> Brian\n Crystal -> Kevin\n Kevin -> Phil\n Dean -> Kim\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24061,
+   7155,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 50\n Taylor 68\nLinks:\n Austin -> Angel\n Marcus -> Austin\n Rob -> Kim\n Jean -> Susan\n Susan -> Greg\n Taylor -> Jeff\n Jeff -> Marcus\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   4892,
+   23080,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robin 24\n Aaron 30\nLinks:\n Danny -> Philip\n Martin -> Patrick\n Robin -> Danny\n Aaron -> Bruce\n Bruce -> Beth\n Philip -> Larry\n Beth -> Angel\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17143,
+   25179,
+   28003,
+   29290,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 70\n May 92\nLinks:\n Connor -> Larry\n George -> Jon\n Jimmy -> Marcus\n Marcus -> Kevin\n Andrew -> Robert\n May -> George\n Kevin -> Connor\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   57180,
+   35683,
+   9857,
+   35683,
+   29290,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 98\n Joy 74\nLinks:\n Elizabeth -> May\n Beth -> Hope\n May -> Jay\n Charlie -> Austin\n Jennifer -> Beth\n Joy -> Elizabeth\n Kyle -> Jennifer\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24927,
+   29650,
+   3217,
+   28003,
+   3217,
+   28003,
+   19260,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charlie 98\n Joy 74\nLinks:\n Elizabeth -> May\n Beth -> Hope\n May -> Jay\n Charlie -> Austin\n Jennifer -> Beth\n Joy -> Elizabeth\n Kyle -> Jennifer\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27138,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Connor 66\n Ted 78\nLinks:\n Ted -> Jeff\n Connor -> Jason\n Jeff -> Beth\n George -> Charles\n Carol -> George\n Jason -> Elizabeth\n Elizabeth -> Cole\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23115,
+   9857,
+   11885,
+   14927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Emily 70\n Angel 14\nLinks:\n Ted -> Lin\n Emily -> Rachel\n Thomas -> Greg\n Rachel -> Cole\n Angel -> Ted\n Lin -> Thomas\n Justin -> Rob\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   34166,
+   11108,
+   4892,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Angel 70\n Robert 82\nLinks:\n Robert -> Crystal\n Jon -> Ryan\n William -> Charles\n Angel -> William\n Crystal -> Ted\n Brian -> Philip\n Charles -> Jon\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23080,
+   12285,
+   25179,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charles 62\n Lewis 16\nLinks:\n Angel -> Jon\n Crystal -> Charlie\n Charles -> Taylor\n Charlie -> Angel\n Jon -> Brian\n Lewis -> Philip\n Brian -> Danny\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   20607,
+   32599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charles 62\n Lewis 16\nLinks:\n Angel -> Jon\n Crystal -> Charlie\n Charles -> Taylor\n Charlie -> Angel\n Jon -> Brian\n Lewis -> Philip\n Brian -> Danny\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   20607,
+   17083,
+   12285,
+   23080,
+   32599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Austin 96\n Jake 20\nLinks:\n Carol -> Josh\n Bruce -> Arthur\n Thomas -> Daniel\n Austin -> Bruce\n Arthur -> Edward\n Daniel -> Carol\n Jake -> Philip\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32072,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Arthur 92\n Austin 28\nLinks:\n Charles -> Jamie\n Arthur -> Grant\n Grant -> Jay\n Jay -> Thomas\n Austin -> Charles\n Thomas -> Lewis\n Jamie -> Ken\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27586,
+   35757,
+   18919,
+   14927,
+   14259,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Josh 78\n Leo 42\nLinks:\n Roger -> Ken\n Josh -> Jimmy\n Lin -> May\n Ken -> Jeff\n Jimmy -> Joy\n Leo -> Lin\n Jennifer -> Roger\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18246,
+   8564,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Susan 16\n Henry 62\nLinks:\n Bruce -> Phil\n Crystal -> Jennifer\n Susan -> Bruce\n Taylor -> Pat\n Jennifer -> May\n Martin -> Taylor\n Henry -> Martin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29933,
+   29650,
+   11565,
+   29650,
+   16439,
+   29650,
+   7155,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Larry 56\n Henry 58\nLinks:\n Daniel -> Susan\n Henry -> Daniel\n Joy -> Jerry\n Susan -> Joy\n Larry -> Beth\n Beth -> William\n Andy -> Cole\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17599,
+   27138,
+   23407,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jason 38\n William 22\nLinks:\n Ted -> Justin\n Jason -> Kevin\n Cole -> Ted\n Justin -> Elizabeth\n William -> Austin\n Jay -> Patrick\n Patrick -> Cole\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12375,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jason 38\n William 22\nLinks:\n Ted -> Justin\n Jason -> Kevin\n Cole -> Ted\n Justin -> Elizabeth\n William -> Austin\n Jay -> Patrick\n Patrick -> Cole\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18477,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Cole 84\n Charlie 12\nLinks:\n Philip -> Daniel\n Sarah -> Kay\n Gary -> Larry\n Connor -> Philip\n Cole -> Austin\n Charlie -> Connor\n Kay -> Gary\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23407,
+   15118,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 66\n Hope 82\nLinks:\n Robin -> Marcus\n Daniel -> Carol\n Lin -> Pat\n Hope -> Cole\n Pat -> Robin\n Cole -> Jerry\n Jerry -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 66\n Hope 82\nLinks:\n Robin -> Marcus\n Daniel -> Carol\n Lin -> Pat\n Hope -> Cole\n Pat -> Robin\n Cole -> Jerry\n Jerry -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17758,
+   28708,
+   7135,
+   35683,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 36\n Jennifer 34\nLinks:\n Richard -> Patrick\n Edward -> Rob\n Patrick -> Aaron\n Rob -> Cole\n Alan -> Leo\n Jennifer -> Alan\n Leo -> William\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21891,
+   19626,
+   12375,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Angel 46\n Phil 54\nLinks:\n Jake -> Bruce\n Greg -> Grant\n Angel -> Patrick\n Phil -> Connor\n Bruce -> Greg\n Patrick -> Jay\n Connor -> Joy\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23080,
+   23845,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Ken 34\n Simon 84\nLinks:\n Carol -> Grant\n Edward -> Robin\n Grant -> Ryan\n Simon -> Carol\n Ken -> Roger\n Roger -> Sarah\n Sarah -> Edward\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   14259,
+   20445,
+   10252,
+   20445,
+   28507,
+   21891,
+   20445,
+   17143,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Andy 58\n Aaron 90\nLinks:\n Aaron -> Kim\n Rachel -> Greg\n Elizabeth -> Rachel\n Andy -> Roger\n Kim -> George\n Patrick -> Danny\n Danny -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24832,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Andy 58\n Aaron 90\nLinks:\n Aaron -> Kim\n Rachel -> Greg\n Elizabeth -> Rachel\n Andy -> Roger\n Kim -> George\n Patrick -> Danny\n Danny -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24832,
+   13509,
+   28507,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Cole 92\n Philip 18\nLinks:\n Cole -> Hope\n Jay -> Emily\n Ryan -> Laura\n Justin -> Jeff\n Hope -> Brian\n Philip -> Justin\n Laura -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25179,
+   18919,
+   17758,
+   29828,
+   17083,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Cole 92\n Philip 18\nLinks:\n Cole -> Hope\n Jay -> Emily\n Ryan -> Laura\n Justin -> Jeff\n Hope -> Brian\n Philip -> Justin\n Laura -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23407,
+   29828,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jennifer 12\n Susan 14\nLinks:\n Jennifer -> Phil\n Rachel -> Kyle\n Susan -> Patrick\n Patrick -> Jimmy\n Jimmy -> Rachel\n Richard -> Emily\n Phil -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29650,
+   31432,
+   34166,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jennifer 12\n Susan 14\nLinks:\n Jennifer -> Phil\n Rachel -> Kyle\n Susan -> Patrick\n Patrick -> Jimmy\n Jimmy -> Rachel\n Richard -> Emily\n Phil -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29933,
+   31432,
+   7155,
+   19626,
+   31432,
+   34166,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Michael 56\n May 68\nLinks:\n Michael -> Beth\n Elizabeth -> Larry\n Beth -> Kevin\n Brian -> Susan\n Ryan -> Tyler\n Kevin -> Ryan\n May -> Brian\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7937,
+   17083,
+   16364,
+   28003,
+   13646,
+   28003,
+   31220,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Martin 78\n Gary 44\nLinks:\n Martin -> Jeff\n Andy -> Cole\n Cole -> Kevin\n Edward -> Andy\n Kim -> Jay\n Jeff -> Crystal\n Gary -> Kim\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11565,
+   13509,
+   16364,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 54\n Jake 40\nLinks:\n Daniel -> Charlie\n Jake -> Sarah\n Crystal -> Kyle\n Sarah -> Phil\n Charlie -> Carol\n Carol -> Gary\n Jamie -> Crystal\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   20445,
+   23826,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 54\n Jake 40\nLinks:\n Daniel -> Charlie\n Jake -> Sarah\n Crystal -> Kyle\n Sarah -> Phil\n Charlie -> Carol\n Carol -> Gary\n Jamie -> Crystal\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32072,
+   27916,
+   20445,
+   24927,
+   7155,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jay 66\n Greg 82\nLinks:\n Andrew -> Joy\n Joy -> Dean\n Edward -> Grant\n Beth -> Emily\n Grant -> Andrew\n Jay -> Alan\n Greg -> Beth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18919,
+   24061,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jay 66\n Greg 82\nLinks:\n Andrew -> Joy\n Joy -> Dean\n Edward -> Grant\n Beth -> Emily\n Grant -> Andrew\n Jay -> Alan\n Greg -> Beth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16046,
+   23736,
+   27138,
+   28003,
+   25282,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jon 26\n Cole 68\nLinks:\n Josh -> Leo\n Leo -> Beth\n Beth -> Charlie\n Tyler -> Arthur\n Cole -> Phil\n Jon -> Tyler\n Phil -> Greg\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12285,
+   36748,
+   27586,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 12\n Jimmy 88\nLinks:\n Daniel -> Hope\n Jimmy -> Andy\n Kyle -> Daniel\n Marcus -> Kevin\n George -> Phil\n Phil -> Kyle\n Andy -> Marcus\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   7155,
+   24832,
+   30259,
+   35683,
+   7155,
+   16364,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 12\n Jimmy 88\nLinks:\n Daniel -> Hope\n Jimmy -> Andy\n Kyle -> Daniel\n Marcus -> Kevin\n George -> Phil\n Phil -> Kyle\n Andy -> Marcus\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   15118,
+   35683,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Donald 36\n Thomas 58\nLinks:\n George -> Greg\n Donald -> Aaron\n Kim -> Jamie\n Greg -> Kim\n Thomas -> Jean\n Jean -> Hope\n Jamie -> Laura\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11108,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Donald 36\n Thomas 58\nLinks:\n George -> Greg\n Donald -> Aaron\n Kim -> Jamie\n Greg -> Kim\n Thomas -> Jean\n Jean -> Hope\n Jamie -> Laura\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   11108,
+   16046,
+   25673,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Daniel 82\n Laura 18\nLinks:\n Michael -> Carol\n Sean -> Pat\n Phil -> Michael\n Jake -> Sean\n Carol -> Richard\n Daniel -> Jake\n Laura -> George\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   11867,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Tyler 62\n Cole 70\nLinks:\n Laura -> Grant\n Jake -> Jerry\n Cole -> Jimmy\n Elizabeth -> Gary\n Grant -> Elizabeth\n Tyler -> Charles\n Jerry -> Laura\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23407,
+   23826,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Tyler 62\n Cole 70\nLinks:\n Laura -> Grant\n Jake -> Jerry\n Cole -> Jimmy\n Elizabeth -> Gary\n Grant -> Elizabeth\n Tyler -> Charles\n Jerry -> Laura\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   31220,
+   23826,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Carol 18\n Edward 94\nLinks:\n Alan -> Pat\n Pat -> Donald\n Jean -> Taylor\n Kyle -> Jean\n Carol -> Kyle\n Edward -> Sarah\n Andrew -> Alan\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   10252,
+   16439,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Brian 12\n Taylor 32\nLinks:\n Andy -> May\n Marcus -> Kevin\n Brian -> Jake\n Taylor -> Cole\n May -> Charles\n Kevin -> Andy\n Jake -> Jean\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17083,
+   16364,
+   23407,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Brian 12\n Taylor 32\nLinks:\n Andy -> May\n Marcus -> Kevin\n Brian -> Jake\n Taylor -> Cole\n May -> Charles\n Kevin -> Andy\n Jake -> Jean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16439,
+   14927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jon 64\n Charles 12\nLinks:\n Lewis -> Phil\n Greg -> Henry\n Gary -> Donald\n Henry -> Gary\n Phil -> Jerry\n Jon -> Lewis\n Charles -> Lin\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   14927,
+   28708,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Danny 56\n Larry 74\nLinks:\n Larry -> Rachel\n Danny -> Jon\n Tyler -> Carol\n Crystal -> Jeff\n Joy -> Tyler\n Rachel -> Crystal\n Jon -> Joy\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32599,
+   27916,
+   31432,
+   12285,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Danny 56\n Larry 74\nLinks:\n Larry -> Rachel\n Danny -> Jon\n Tyler -> Carol\n Crystal -> Jeff\n Joy -> Tyler\n Rachel -> Crystal\n Jon -> Joy\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32599,
+   27138,
+   12285,
+   10252,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Carol 64\n Kevin 28\nLinks:\n May -> Donald\n Carol -> Jennifer\n Edward -> May\n Daniel -> Josh\n Gary -> Edward\n Donald -> Daniel\n Kevin -> Dean\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   10252,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Carol 64\n Kevin 28\nLinks:\n May -> Donald\n Carol -> Jennifer\n Edward -> May\n Daniel -> Josh\n Gary -> Edward\n Donald -> Daniel\n Kevin -> Dean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16364,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n William 92\n Robin 94\nLinks:\n Sean -> Crystal\n William -> Jay\n Robin -> Patrick\n Elizabeth -> Kyle\n Kyle -> Sean\n Patrick -> Lin\n Susan -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17143,
+   24995,
+   20731,
+   19626,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n William 92\n Robin 94\nLinks:\n Sean -> Crystal\n William -> Jay\n Robin -> Patrick\n Elizabeth -> Kyle\n Kyle -> Sean\n Patrick -> Lin\n Susan -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17143,
+   20731,
+   24995,
+   30259,
+   20731,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robert 92\n Arthur 90\nLinks:\n Daniel -> Gary\n Arthur -> Jason\n Phil -> Daniel\n Pat -> Jimmy\n Robert -> Taylor\n Roger -> Pat\n Taylor -> Roger\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   27833,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robert 92\n Arthur 90\nLinks:\n Daniel -> Gary\n Arthur -> Jason\n Phil -> Daniel\n Pat -> Jimmy\n Robert -> Taylor\n Roger -> Pat\n Taylor -> Roger\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   28507,
+   16439,
+   15118,
+   18477,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kyle 48\n Phil 34\nLinks:\n Kyle -> Kevin\n Bruce -> Andrew\n Phil -> Andy\n Andy -> Daniel\n Martin -> May\n Daniel -> Martin\n Kevin -> Bruce\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   30259,
+   11565,
+   15118,
+   23845,
+   11565,
+   24832,
+   16364,
+   13615,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Beth 12\n Connor 62\nLinks:\n Pat -> Jeff\n Angel -> Joy\n Gary -> Pat\n Beth -> Larry\n Robert -> Angel\n Connor -> Robert\n Joy -> Hope\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28003,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Richard 14\n Laura 82\nLinks:\n Richard -> Angel\n Angel -> Andy\n Lewis -> Arthur\n Laura -> Lewis\n Andy -> Rob\n Jay -> Ted\n Arthur -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29828,
+   27586,
+   23080,
+   23115,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Richard 14\n Laura 82\nLinks:\n Richard -> Angel\n Angel -> Andy\n Lewis -> Arthur\n Laura -> Lewis\n Andy -> Rob\n Jay -> Ted\n Arthur -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29828,
+   27586,
+   24832,
+   27586,
+   20607,
+   4892,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kay 10\n Robert 56\nLinks:\n Angel -> Thomas\n Jean -> Sean\n Jennifer -> Edward\n Thomas -> George\n Robert -> Daniel\n Kay -> Jean\n George -> Jennifer\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   24995,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 52\n Rachel 54\nLinks:\n Tyler -> George\n Jon -> Philip\n Jamie -> Phil\n Jimmy -> Jon\n Phil -> Austin\n Philip -> Tyler\n Rachel -> Kevin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   31432,
+   19260,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robert 84\n Gary 70\nLinks:\n Robert -> Angel\n Jimmy -> Beth\n Beth -> Rachel\n Carol -> Jerry\n Jeff -> Carol\n Henry -> Jeff\n Gary -> Henry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   28708,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Roger 38\n May 46\nLinks:\n May -> Donald\n Grant -> Rachel\n Danny -> Jean\n Donald -> George\n Robert -> Emily\n Rachel -> Robert\n Roger -> Danny\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28507,
+   31432,
+   9453,
+   8397,
+   9453,
+   34166,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Roger 38\n May 46\nLinks:\n May -> Donald\n Grant -> Rachel\n Danny -> Jean\n Donald -> George\n Robert -> Emily\n Rachel -> Robert\n Roger -> Danny\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   3217,
+   31432,
+   34166,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robert 68\n Robin 18\nLinks:\n Robert -> Sean\n Bruce -> Emily\n Sean -> Jason\n Jason -> Bruce\n Robin -> Susan\n Kevin -> Jay\n Susan -> Kevin\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   18477,
+   16364,
+   34166,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robert 68\n Robin 18\nLinks:\n Robert -> Sean\n Bruce -> Emily\n Sean -> Jason\n Jason -> Bruce\n Robin -> Susan\n Kevin -> Jay\n Susan -> Kevin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   29933,
+   18477,
+   24995,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Justin 34\n Austin 18\nLinks:\n Simon -> Kay\n Austin -> Simon\n Kyle -> Donald\n Donald -> Andy\n Jamie -> Robin\n Justin -> Brian\n Andy -> Jamie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   19260,
+   30145,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Josh 80\n Connor 20\nLinks:\n Phil -> Austin\n Josh -> Bruce\n Bruce -> Sarah\n Connor -> Gary\n Daniel -> Emily\n Gary -> Jerry\n Jerry -> Phil\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18246,
+   23826,
+   19260,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 56\n Arthur 32\nLinks:\n Sean -> William\n Pat -> Ken\n Aaron -> Jon\n Taylor -> Aaron\n Ken -> Sean\n Carol -> Charles\n Arthur -> Carol\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27586,
+   24995,
+   10252,
+   24995,
+   12285,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 56\n Arthur 32\nLinks:\n Sean -> William\n Pat -> Ken\n Aaron -> Jon\n Taylor -> Aaron\n Ken -> Sean\n Carol -> Charles\n Arthur -> Carol\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16439,
+   14259,
+   14927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jamie 14\n Robert 96\nLinks:\n Robert -> Henry\n Andy -> Hope\n Justin -> Jay\n Susan -> Richard\n Jamie -> Andy\n Jay -> Susan\n Richard -> Thomas\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Ted 36\n Kim 16\nLinks:\n Ted -> Kevin\n Danny -> Jamie\n Kim -> Danny\n Bruce -> Charles\n Charles -> Roger\n Roger -> Jay\n Jamie -> Larry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23115,
+   14927,
+   32599,
+   28507,
+   29290,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Josh 46\n William 32\nLinks:\n Brian -> Rob\n Jeff -> Jamie\n Alan -> Charles\n Josh -> Roger\n Jamie -> Brian\n Beth -> Jeff\n William -> Alan\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12375,
+   4892,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Patrick 26\n Kim 20\nLinks:\n Phil -> Robin\n Lin -> Ken\n Michael -> Lin\n Kim -> Rob\n Sean -> Michael\n Robin -> Sean\n Patrick -> Jason\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   13509,
+   18477,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Patrick 26\n Kim 20\nLinks:\n Phil -> Robin\n Lin -> Ken\n Michael -> Lin\n Kim -> Rob\n Sean -> Michael\n Robin -> Sean\n Patrick -> Jason\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   13509,
+   14259,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Ryan 46\n Larry 32\nLinks:\n Thomas -> Jennifer\n Larry -> Henry\n Ryan -> Robert\n Richard -> Connor\n Henry -> Rob\n Rob -> Thomas\n Robert -> Richard\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29290,
+   11867,
+   4892,
+   29650,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Danny 72\n Patrick 94\nLinks:\n Jay -> Angel\n Patrick -> Tyler\n Crystal -> Brian\n Danny -> Lin\n Lin -> Grant\n Tyler -> Crystal\n Charlie -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32599,
+   31220,
+   17083,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Danny 72\n Patrick 94\nLinks:\n Jay -> Angel\n Patrick -> Tyler\n Crystal -> Brian\n Danny -> Lin\n Lin -> Grant\n Tyler -> Crystal\n Charlie -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   19626,
+   27916,
+   8564,
+   23080,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Gary 56\n Phil 76\nLinks:\n May -> Greg\n Greg -> Pat\n Larry -> May\n Phil -> Taylor\n Taylor -> Jason\n Elizabeth -> Robert\n Gary -> Larry\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23826,
+   3217,
+   16439,
+   8397,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Gary 56\n Phil 76\nLinks:\n May -> Greg\n Greg -> Pat\n Larry -> May\n Phil -> Taylor\n Taylor -> Jason\n Elizabeth -> Robert\n Gary -> Larry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7155,
+   16046,
+   8397,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Lin 40\n Kim 94\nLinks:\n Lin -> Susan\n Emily -> Andy\n Susan -> Emily\n Marcus -> Jay\n Rob -> Marcus\n Kim -> Andrew\n Andrew -> Rob\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   13509,
+   34166,
+   13615,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Lin 40\n Kim 94\nLinks:\n Lin -> Susan\n Emily -> Andy\n Susan -> Emily\n Marcus -> Jay\n Rob -> Marcus\n Kim -> Andrew\n Andrew -> Rob\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8564,
+   4892,
+   34166,
+   4892,
+   34166,
+   4892,
+   24832,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kay 98\n Daniel 42\nLinks:\n Daniel -> Jason\n Carol -> Dean\n Jason -> Susan\n Grant -> Carol\n Jamie -> Kyle\n Kay -> Grant\n Dean -> Crystal\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   30145,
+   24061,
+   30259,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kay 98\n Daniel 42\nLinks:\n Daniel -> Jason\n Carol -> Dean\n Jason -> Susan\n Grant -> Carol\n Jamie -> Kyle\n Kay -> Grant\n Dean -> Crystal\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   24061,
+   10252,
+   18477,
+   24061,
+   29933,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Martin 40\n Phil 86\nLinks:\n Larry -> Kim\n Charles -> Richard\n Martin -> Carol\n Phil -> Robin\n Carol -> Charles\n Hope -> Taylor\n Robin -> Larry\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7155,
+   10252,
+   17143,
+   10252,
+   13509,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Martin 40\n Phil 86\nLinks:\n Larry -> Kim\n Charles -> Richard\n Martin -> Carol\n Phil -> Robin\n Carol -> Charles\n Hope -> Taylor\n Robin -> Larry\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7155,
+   14927,
+   29290,
+   10252,
+   29290,
+   17143,
+   16439,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Beth 88\n Robert 26\nLinks:\n Sarah -> Robin\n Robert -> Ryan\n Kyle -> Elizabeth\n Angel -> Donald\n Robin -> Angel\n Beth -> Kyle\n Charlie -> Sarah\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8397,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Lewis 98\n Dean 50\nLinks:\n Elizabeth -> Kevin\n Daniel -> Justin\n Justin -> George\n Lewis -> Jean\n Dean -> Daniel\n Brian -> May\n Kevin -> Brian\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24061,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 82\n Elizabeth 94\nLinks:\n Marcus -> Josh\n Andy -> Phil\n Josh -> George\n Martin -> Andy\n Rob -> Laura\n Laura -> Martin\n Elizabeth -> Jimmy\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   4892,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Patrick 78\n Beth 80\nLinks:\n Sean -> Alan\n Michael -> Sean\n Patrick -> Donald\n Larry -> Philip\n Beth -> Gary\n Joy -> Larry\n Philip -> Michael\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28003,
+   25282,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Patrick 78\n Beth 80\nLinks:\n Sean -> Alan\n Michael -> Sean\n Patrick -> Donald\n Larry -> Philip\n Beth -> Gary\n Joy -> Larry\n Philip -> Michael\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   19626,
+   25282,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Robin 54\n Larry 66\nLinks:\n Michael -> Jason\n Elizabeth -> Simon\n Simon -> Philip\n Cole -> Richard\n Robin -> Cole\n Philip -> Michael\n Larry -> Jean\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17143,
+   11867,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n William 26\n Bruce 46\nLinks:\n Bruce -> Richard\n Richard -> Hope\n Kim -> Sean\n Crystal -> Joy\n Joy -> Robin\n Sean -> Danny\n William -> Kim\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   12375,
+   27138,
+   32599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Laura 72\n Donald 78\nLinks:\n Sarah -> Roger\n Laura -> Kay\n Jeff -> Sarah\n Kay -> Robin\n Lewis -> Jeff\n Pat -> Rob\n Donald -> Pat\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   9453,
+   20445,
+   4892,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Simon 52\n Danny 50\nLinks:\n Simon -> Kevin\n Connor -> Charles\n Sarah -> Greg\n Greg -> Jeff\n Danny -> Connor\n Philip -> Elizabeth\n Elizabeth -> Sarah\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21315,
+   20445,
+   57180,
+   20731,
+   57180,
+   16046,
+   14927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Justin 86\n Jennifer 38\nLinks:\n Greg -> Kay\n Rob -> Kevin\n Jennifer -> Kyle\n Laura -> Rob\n Justin -> Sarah\n Kyle -> Elizabeth\n Sarah -> Greg\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29650,
+   4892,
+   30145,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Larry 36\n Simon 30\nLinks:\n Beth -> Patrick\n Laura -> Ken\n Ken -> Sarah\n Larry -> Kim\n Jamie -> Aaron\n Aaron -> Beth\n Simon -> Jamie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21315,
+   19626,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Andrew 70\n Daniel 98\nLinks:\n Andrew -> Hope\n Elizabeth -> Edward\n Daniel -> Cole\n Jon -> Charlie\n Edward -> Jon\n Justin -> Elizabeth\n Hope -> Patrick\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   15118,
+   24927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Laura 22\n Ryan 92\nLinks:\n Laura -> Aaron\n Ryan -> Jeff\n Ted -> Richard\n Jeff -> Roger\n Grant -> Danny\n Aaron -> Ted\n Richard -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29828,
+   23115,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jean 30\n Rob 52\nLinks:\n Jean -> Kim\n Kyle -> Robert\n Robert -> Jason\n Lewis -> Kevin\n Rob -> Pat\n Kevin -> Kyle\n Jason -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   4892,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jean 30\n Rob 52\nLinks:\n Jean -> Kim\n Kyle -> Robert\n Robert -> Jason\n Lewis -> Kevin\n Rob -> Pat\n Kevin -> Kyle\n Jason -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   19685,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Austin 90\n Michael 30\nLinks:\n Michael -> Carol\n Carol -> Donald\n Elizabeth -> Gary\n Gary -> Josh\n Josh -> Edward\n Austin -> Jon\n Charlie -> Elizabeth\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7937,
+   20731,
+   12285,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Austin 90\n Michael 30\nLinks:\n Michael -> Carol\n Carol -> Donald\n Elizabeth -> Gary\n Gary -> Josh\n Josh -> Edward\n Austin -> Jon\n Charlie -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   19260,
+   21891,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Crystal 16\n Tyler 26\nLinks:\n Tyler -> Justin\n Justin -> Cole\n Rob -> Lin\n Jake -> Thomas\n Crystal -> Robert\n Robert -> Jennifer\n Jennifer -> Rob\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27916,
+   22467,
+   29650,
+   22467,
+   4892,
+   8397,
+   4892,
+   11108,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Crystal 16\n Tyler 26\nLinks:\n Tyler -> Justin\n Justin -> Cole\n Rob -> Lin\n Jake -> Thomas\n Crystal -> Robert\n Robert -> Jennifer\n Jennifer -> Rob\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   31220,
+   29650,
+   8564,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 34\n Michael 54\nLinks:\n Michael -> Kay\n Jamie -> George\n Emily -> Brian\n Rob -> Elizabeth\n Brian -> Andy\n Andy -> Austin\n Austin -> Jamie\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7937,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 34\n Michael 54\nLinks:\n Michael -> Kay\n Jamie -> George\n Emily -> Brian\n Rob -> Elizabeth\n Brian -> Andy\n Andy -> Austin\n Austin -> Jamie\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   4892,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Arthur 14\n Cole 24\nLinks:\n Arthur -> Justin\n Justin -> Marcus\n Joy -> Roger\n Jimmy -> Jamie\n Jamie -> Susan\n Cole -> Ryan\n Ryan -> Jimmy\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23407,
+   22467,
+   13646,
+   35757,
+   28507,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Laura 28\n Justin 76\nLinks:\n Jason -> Kevin\n Laura -> Jake\n Donald -> Larry\n Danny -> Jason\n Carol -> Donald\n Kevin -> Charlie\n Justin -> Carol\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29828,
+   9453,
+   18477,
+   9453,
+   16364,
+   10252,
+   16364,
+   29290,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Laura 28\n Justin 76\nLinks:\n Jason -> Kevin\n Laura -> Jake\n Donald -> Larry\n Danny -> Jason\n Carol -> Donald\n Kevin -> Charlie\n Justin -> Carol\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   22467,
+   18477,
+   10252,
+   32072,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Aaron 90\n Robert 44\nLinks:\n Andrew -> May\n Danny -> Andrew\n Aaron -> Robin\n Jeff -> Donald\n Robin -> Danny\n Robert -> Jay\n Donald -> Jennifer\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25673,
+   3217,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Leo 38\n George 84\nLinks:\n Larry -> Bruce\n Kim -> Larry\n Leo -> Roger\n Phil -> Kim\n George -> Arthur\n Bruce -> Thomas\n Jay -> Phil\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   9857,
+   11108,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Leo 38\n George 84\nLinks:\n Larry -> Bruce\n Kim -> Larry\n Leo -> Roger\n Phil -> Kim\n George -> Arthur\n Bruce -> Thomas\n Jay -> Phil\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   36748,
+   11108,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jean 32\n Henry 28\nLinks:\n Justin -> George\n Henry -> Pat\n Carol -> Hope\n Charlie -> Justin\n Beth -> Carol\n Pat -> Beth\n Jean -> Josh\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17599,
+   28003,
+   22467,
+   10252,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jean 32\n Henry 28\nLinks:\n Justin -> George\n Henry -> Pat\n Carol -> Hope\n Charlie -> Justin\n Beth -> Carol\n Pat -> Beth\n Jean -> Josh\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17599,
+   17758,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Carol 98\n Alan 94\nLinks:\n Martin -> Charles\n Leo -> Jennifer\n Alan -> Leo\n Carol -> Angel\n Charles -> Crystal\n Angel -> Grant\n Grant -> Robin\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25282,
+   23736,
+   23080,
+   14927,
+   17143,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Carol 98\n Alan 94\nLinks:\n Martin -> Charles\n Leo -> Jennifer\n Alan -> Leo\n Carol -> Angel\n Charles -> Crystal\n Angel -> Grant\n Grant -> Robin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25282,
+   23080,
+   36748,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 18\n Brian 78\nLinks:\n Jay -> Jamie\n Jamie -> Andy\n Brian -> Jay\n Jason -> Michael\n Andy -> Rachel\n Jimmy -> Jennifer\n Michael -> Tyler\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   31220,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 18\n Brian 78\nLinks:\n Jay -> Jamie\n Jamie -> Andy\n Brian -> Jay\n Jason -> Michael\n Andy -> Rachel\n Jimmy -> Jennifer\n Michael -> Tyler\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   24832,
+   7937,
+   35757,
+   18919,
+   7937,
+   35757,
+   31220,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jay 12\n Angel 98\nLinks:\n Rob -> Jon\n Angel -> Martin\n Martin -> Patrick\n Charles -> Cole\n Patrick -> Charles\n Jay -> Rob\n Jon -> Elizabeth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23080,
+   12285,
+   19626,
+   20731,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Justin 48\n Aaron 36\nLinks:\n Justin -> Robin\n Rachel -> Sean\n Sarah -> Danny\n Aaron -> Rachel\n Sean -> Austin\n Austin -> Emily\n Robin -> Sarah\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   22467,
+   31432,
+   19260,
+   20445,
+   19260,
+   17143,
+   32599,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Dean 94\n Kay 66\nLinks:\n Dean -> Simon\n Laura -> Aaron\n Simon -> Rob\n Danny -> Henry\n Alan -> Kim\n Kim -> Laura\n Kay -> Danny\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24061,
+   13509,
+   25673,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 40\n Jerry 42\nLinks:\n Taylor -> Alan\n Phil -> Simon\n Simon -> Laura\n Alan -> Sarah\n Sarah -> Roger\n Arthur -> Phil\n Jerry -> Edward\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28708,
+   21315,
+   20445,
+   29828,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Taylor 40\n Jerry 42\nLinks:\n Taylor -> Alan\n Phil -> Simon\n Simon -> Laura\n Alan -> Sarah\n Sarah -> Roger\n Arthur -> Phil\n Jerry -> Edward\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28708,
+   28507,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 56\n Marcus 30\nLinks:\n Joy -> Andy\n Thomas -> Martin\n Larry -> Donald\n Marcus -> Lin\n Lin -> Elizabeth\n Martin -> Larry\n George -> Thomas\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   35683,
+   29290,
+   24832,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Elizabeth 50\n Hope 22\nLinks:\n Jennifer -> Grant\n Lin -> Jennifer\n Elizabeth -> Carol\n Kim -> Dean\n Hope -> Kim\n Kay -> Martin\n Carol -> Kay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   20731,
+   29650,
+   13509,
+   29650,
+   11565,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Elizabeth 50\n Hope 22\nLinks:\n Jennifer -> Grant\n Lin -> Jennifer\n Elizabeth -> Carol\n Kim -> Dean\n Hope -> Kim\n Kay -> Martin\n Carol -> Kay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17758,
+   29650,
+   10252,
+   23736,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Connor 32\n Sean 88\nLinks:\n Sean -> Arthur\n Tyler -> Cole\n Greg -> Tyler\n Alan -> Marcus\n Susan -> Justin\n Connor -> Greg\n Arthur -> Susan\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   24995,
+   29933,
+   35683,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Henry 92\n Arthur 66\nLinks:\n Michael -> Tyler\n Henry -> Aaron\n Tyler -> Martin\n Aaron -> Marcus\n Arthur -> Emily\n Emily -> Andy\n Andy -> Charles\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27586,
+   31220,
+   25673,
+   24832,
+   34166,
+   31220,
+   34166,
+   11565,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Henry 92\n Arthur 66\nLinks:\n Michael -> Tyler\n Henry -> Aaron\n Tyler -> Martin\n Aaron -> Marcus\n Arthur -> Emily\n Emily -> Andy\n Andy -> Charles\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   17599,
+   24832,
+   11565,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Aaron 22\n Taylor 68\nLinks:\n Phil -> Laura\n Sean -> Connor\n Aaron -> Cole\n Laura -> George\n Connor -> Phil\n Taylor -> Grant\n Grant -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25673,
+   9857,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Aaron 22\n Taylor 68\nLinks:\n Phil -> Laura\n Sean -> Connor\n Aaron -> Cole\n Laura -> George\n Connor -> Phil\n Taylor -> Grant\n Grant -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16439,
+   29828,
+   23407,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 74\n Charles 60\nLinks:\n May -> Beth\n Charles -> Roger\n Jamie -> Aaron\n Roger -> Justin\n Philip -> Jamie\n Jimmy -> Philip\n Aaron -> Marcus\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   27833,
+   35757,
+   35683,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Jimmy 74\n Charles 60\nLinks:\n May -> Beth\n Charles -> Roger\n Jamie -> Aaron\n Roger -> Justin\n Philip -> Jamie\n Jimmy -> Philip\n Aaron -> Marcus\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   14927,
+   25673,
+   28507,
+   25179,
+   28507,
+   28003,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Phil 92\n Sarah 12\nLinks:\n Beth -> Jennifer\n Kyle -> May\n Larry -> Kay\n Phil -> Jerry\n Sarah -> Roger\n Roger -> Kyle\n Jerry -> Beth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7155,
+   30259,
+   28507,
+   28003,
+   30259,
+   30145,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 60\n Jay 78\nLinks:\n Arthur -> Lewis\n Lewis -> Josh\n Edward -> Kay\n Josh -> Jason\n Danny -> Arthur\n Kay -> Charlie\n Jay -> William\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   18919,
+   30145,
+   18477,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 60\n Jay 78\nLinks:\n Arthur -> Lewis\n Lewis -> Josh\n Edward -> Kay\n Josh -> Jason\n Danny -> Arthur\n Kay -> Charlie\n Jay -> William\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21891,
+   18477,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kim 54\n Marcus 96\nLinks:\n Marcus -> Crystal\n Crystal -> Josh\n Josh -> Michael\n Roger -> Ken\n Lewis -> George\n Kim -> Lewis\n Jennifer -> Roger\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   35683,
+   18246,
+   27916,
+   20607,
+   14259,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Gary 10\n Susan 76\nLinks:\n May -> Austin\n Sarah -> Charlie\n Gary -> Phil\n Austin -> Jason\n Phil -> Brian\n Susan -> May\n Brian -> Sarah\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23826,
+   17083,
+   7155,
+   20445,
+   3217,
+   20445,
+   7155,
+   18477,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Gary 10\n Susan 76\nLinks:\n May -> Austin\n Sarah -> Charlie\n Gary -> Phil\n Austin -> Jason\n Phil -> Brian\n Susan -> May\n Brian -> Sarah\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   29933,
+   7155,
+   20445,
+   17083,
+   24927,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Charles 30\n Aaron 68\nLinks:\n Carol -> Cole\n Joy -> Carol\n Connor -> Tyler\n Danny -> Crystal\n Cole -> Connor\n Charles -> Danny\n Aaron -> Michael\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   14927,
+   27916,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Marcus 16\n Jamie 66\nLinks:\n Ted -> Jean\n Andy -> Ted\n Jamie -> Thomas\n Marcus -> Rachel\n Cole -> Andy\n Robin -> Jay\n Rachel -> Robin\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   35683,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Arthur 36\n Gary 64\nLinks:\n Carol -> Brian\n Gary -> Bruce\n Arthur -> William\n Connor -> Carol\n Brian -> Richard\n Lewis -> Robin\n Robin -> Connor\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23826,
+   10252,
+   17143,
+   10252,
+   23845,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Arthur 36\n Gary 64\nLinks:\n Carol -> Brian\n Gary -> Bruce\n Arthur -> William\n Connor -> Carol\n Brian -> Richard\n Lewis -> Robin\n Robin -> Connor\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23826,
+   11867,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Roger 74\n Joy 58\nLinks:\n Ken -> Kyle\n Joy -> Edward\n Roger -> Taylor\n Lewis -> Andrew\n Andrew -> Larry\n Taylor -> Andy\n Andy -> Ken\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28507,
+   29290,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Joy 68\n Lin 56\nLinks:\n Martin -> Jamie\n Jon -> Emily\n Pat -> Martin\n Donald -> Jon\n Lin -> Pat\n Joy -> Danny\n Jeff -> Donald\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   8564,
+   35757,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Rob 88\n Philip 28\nLinks:\n Philip -> Jerry\n Rob -> Elizabeth\n Gary -> Brian\n Rachel -> Taylor\n Jerry -> Robin\n Beth -> Rachel\n Elizabeth -> Beth\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   25179,
+   28003,
+   20731,
+   28708,
+   17083,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Pat 12\n Jake 98\nLinks:\n Jake -> Hope\n Hope -> Donald\n Pat -> Larry\n Larry -> Jason\n Jason -> Joy\n Joy -> Roger\n Edward -> Josh\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   7135,
+   18477,
+   17758,
+   18246,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Pat 12\n Jake 98\nLinks:\n Jake -> Hope\n Hope -> Donald\n Pat -> Larry\n Larry -> Jason\n Jason -> Joy\n Joy -> Roger\n Edward -> Josh\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   32072,
+   18477,
+   28507,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 46\n Andy 72\nLinks:\n Kay -> Jay\n Thomas -> Patrick\n Patrick -> Tyler\n Jon -> Kay\n Tyler -> Simon\n George -> Pat\n Andy -> Thomas\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   9857,
+   21315,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n George 46\n Andy 72\nLinks:\n Kay -> Jay\n Thomas -> Patrick\n Patrick -> Tyler\n Jon -> Kay\n Tyler -> Simon\n George -> Pat\n Andy -> Thomas\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   9857,
+   30145,
+   11108,
+   31220,
+   19626,
+   18919,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Simon 94\n Marcus 88\nLinks:\n Rob -> Laura\n Justin -> Patrick\n Marcus -> Henry\n Robin -> Rob\n Simon -> Kay\n Henry -> Robin\n Kay -> Susan\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21315,
+   4892,
+   17143,
+   17599,
+   30145,
+   4892,
+   17599,
+   29828,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Kevin 50\n Beth 92\nLinks:\n Kevin -> Jimmy\n Greg -> Jake\n Grant -> Michael\n Rob -> Greg\n Beth -> Rob\n Leo -> George\n George -> Grant\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   16364,
+   32072,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Tyler 52\n Ted 62\nLinks:\n Tyler -> Lewis\n Justin -> Jean\n Greg -> Justin\n Austin -> Kim\n Jeff -> Austin\n Philip -> Jeff\n Ted -> Philip\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   23115,
+   13509,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 16\n Roger 46\nLinks:\n Taylor -> Dean\n Rob -> Taylor\n Andrew -> Kim\n Edward -> Laura\n Kim -> Ryan\n Roger -> Robert\n Ryan -> Rob\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   28507,
+   24061,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Edward 16\n Roger 46\nLinks:\n Taylor -> Dean\n Rob -> Taylor\n Andrew -> Kim\n Edward -> Laura\n Kim -> Ryan\n Roger -> Robert\n Ryan -> Rob\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   21891,
+   24061,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Emily 70\n Andrew 14\nLinks:\n Andrew -> Justin\n Charlie -> Lin\n Sarah -> Dean\n Emily -> Gary\n Lin -> Pat\n Gary -> Charlie\n Dean -> Jeff\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   13615,
+   11885,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Marcus 66\n Jake 92\nLinks:\n Michael -> Cole\n Jimmy -> Jon\n Jake -> Michael\n Cole -> Henry\n Andrew -> Alan\n Alan -> Jimmy\n Marcus -> Jay\nFollow the lowest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   35683,
+   12285,
+   151645
+  ]
+ },
+ {
+  "p": "<|im_start|>user\nBids:\n Marcus 66\n Jake 92\nLinks:\n Michael -> Cole\n Jimmy -> Jon\n Jake -> Michael\n Cole -> Henry\n Andrew -> Alan\n Alan -> Jimmy\n Marcus -> Jay\nFollow the highest bidder to the end. List names in order.<|im_end|>\n<|im_start|>assistant\n",
+  "seq": [
+   35683,
+   25282,
+   7937,
+   25282,
+   18919,
+   151645
+  ]
+ }
+]

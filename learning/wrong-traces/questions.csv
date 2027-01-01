@@ -1,0 +1,683 @@
+model,set,graph,variant,strict_full,strict_walk,full,walk,first,two_edges,want_eight,full_eight,arrows,capped,text
+zero,long,0,0,0,0,0,0,0,1,0,0,0,0,Alex Alice Carl Fred Tony Lee David Prouse
+zero,long,0,1,0,0,0,0,1,1,1,0,0,0,Alex Alice Carl Fred Tony Lee David Prouse
+zero,long,0,2,0,1,0,1,0,1,1,0,0,0,Alex Alice Rose
+zero,long,0,3,1,1,1,1,1,1,0,0,0,0,Alex Alice Rose
+zero,long,1,0,0,1,0,1,0,1,1,0,0,0,Matt Grace Nick
+zero,long,1,1,1,1,1,1,1,1,0,0,0,0,Matt Grace Nick
+zero,long,1,2,0,0,0,1,0,1,0,0,1,0,Matt Grace -> Amy Tony -> Frank Peter -> Brad Anne -> James
+zero,long,1,3,0,0,1,1,1,1,1,1,1,0,Matt Grace -> Amy Tony -> Frank Peter -> Brad Anne -> James
+zero,long,2,0,1,1,1,1,1,1,0,0,0,0,Kate Alice Ray
+zero,long,2,1,0,1,0,1,0,1,1,0,0,0,Kate Alice Ray
+zero,long,2,2,0,0,0,0,1,1,1,0,1,0,Kate Alice -> Joe Brad David -> Lee Mary -> Sam Jane
+zero,long,2,3,0,0,0,0,0,1,0,0,1,0,Kate Alice -> Joe Brad David -> Lee Mary -> Sam Jane
+zero,long,3,0,0,1,0,1,0,1,1,0,0,0,Bob Dave Paul
+zero,long,3,1,1,1,1,1,1,1,0,0,0,0,Bob Dave Paul
+zero,long,3,2,0,0,0,0,0,0,0,0,0,0,Bob Dave Jack Brad
+zero,long,3,3,0,0,0,0,1,0,1,0,0,0,Bob Dave Jack Brad
+zero,long,4,0,1,1,1,1,1,1,0,0,0,0,Anna Sam Jack
+zero,long,4,1,0,1,0,1,0,1,1,0,0,0,Anna Sam Jack
+zero,long,4,2,0,0,1,1,1,1,1,1,1,0,Anna Sam Steve -> Nick Alice -> Dave Mark -> Kate Carl
+zero,long,4,3,0,0,0,1,0,1,0,0,1,0,Anna Sam Steve -> Nick Alice -> Dave Mark -> Kate Carl
+zero,long,5,0,0,0,1,1,1,1,1,1,1,0,Alex James -> Fred Ron -> Alice Eric -> Rick Ray -> Sam
+zero,long,5,1,0,0,0,1,0,1,0,0,1,0,Alex James -> Fred Ron -> Alice Eric -> Rick Ray -> Sam
+zero,long,5,2,0,0,1,1,1,1,0,0,1,0,Alex James -> Carl
+zero,long,5,3,0,0,0,1,0,1,1,0,1,0,Alex James -> Carl
+zero,long,6,0,0,0,0,1,0,1,0,0,1,0,Joe Mark -> Lisa Anne -> Dan John -> Peter Matt -> Rose
+zero,long,6,1,0,0,0,0,1,0,1,0,1,0,Joe Mark -> Matt Rose
+zero,long,6,2,0,0,0,1,0,1,1,0,1,0,Joe Mark -> Sam
+zero,long,6,3,0,0,0,0,1,0,0,0,1,0,Joe Mark -> Matt Rose
+zero,long,7,0,0,1,0,1,0,1,1,0,0,0,Will Rose Max
+zero,long,7,1,1,1,1,1,1,1,0,0,0,0,Will Rose Max
+zero,long,7,2,0,0,0,1,0,1,0,0,1,0,Will Rose -> John -> Lou Anne -> Mike Sam -> Nick Eric
+zero,long,7,3,0,0,1,1,1,1,1,1,1,0,Will Rose -> John -> Lou Anne -> Mike Sam -> Nick Eric
+zero,long,8,0,1,1,1,1,1,1,0,0,0,0,Scott John Will
+zero,long,8,1,0,1,0,1,0,1,1,0,0,0,Scott John Will
+zero,long,8,2,0,0,0,0,1,1,1,0,1,0,Scott John Jack Rick -> Dan Matt -> Grace
+zero,long,8,3,0,0,0,0,0,1,0,0,1,0,Scott John Jack Rick -> Dan Matt -> Grace
+zero,long,9,0,0,0,0,0,0,0,1,0,0,0,Bob Ann X
+zero,long,9,1,0,0,0,0,1,0,0,0,0,0,Bob Ann X
+zero,long,9,2,0,0,0,0,0,1,0,0,1,0,Bob Ann James -> Joe Carl -> Ron Nick
+zero,long,9,3,0,0,0,0,1,1,1,0,1,0,Bob Ann James -> Joe Carl -> Ron Nick
+zero,long,10,0,0,0,0,1,0,1,0,0,1,0,Paul Steve -> Jim Eric -> Ron Grace Tim -> Scott -> Ann
+zero,long,10,1,0,0,1,1,1,1,1,1,1,0,Paul Steve -> Jim Eric -> Ron Grace Tim -> Scott -> Ann
+zero,long,10,2,0,1,0,1,0,1,1,0,0,0,Paul Steve Nick
+zero,long,10,3,1,1,1,1,1,1,0,0,0,0,Paul Steve Nick
+zero,long,11,0,0,1,0,1,0,1,1,0,0,0,Chris Dan Carl
+zero,long,11,1,1,1,1,1,1,1,0,0,0,0,Chris Dan Carl
+zero,long,11,2,0,0,0,0,0,1,0,0,0,0,Chris Dan Emma
+zero,long,11,3,0,0,0,0,1,1,1,0,0,0,Chris Dan Emma
+zero,long,12,0,0,0,0,0,0,1,0,0,1,0,Ann Eric Luke -> Rick Jack Harry David -> Steve Will
+zero,long,12,1,0,0,1,1,1,1,1,1,1,0,Ann Eric Luke Rick -> Jack Harry Dave Steve -> Will
+zero,long,12,2,0,1,0,1,0,1,1,0,0,0,Ann Eric Brad
+zero,long,12,3,1,1,1,1,1,1,0,0,0,0,Ann Eric Brad
+zero,long,13,0,1,1,1,1,1,1,1,1,0,0,Eric Matt Fred Amy Harry Ron James Dave Rose
+zero,long,13,1,0,1,0,1,0,1,0,0,0,0,Eric Matt Fred Amy Harry Ron James Dave Rose
+zero,long,13,2,1,1,1,1,1,1,0,0,0,0,Eric Matt Paul
+zero,long,13,3,0,1,0,1,0,1,1,0,0,0,Eric Matt Paul
+zero,long,14,0,1,1,1,1,1,1,0,0,0,0,Joe Tim Ron
+zero,long,14,1,0,1,0,1,0,1,1,0,0,0,Joe Tim Ron
+zero,long,14,2,0,0,1,1,1,1,1,1,1,0,Joe Tim -> Harry David -> Bob Brad -> Frank Carl -> Grace
+zero,long,14,3,0,0,0,1,0,1,0,0,1,0,Joe Tim -> Harry David -> Bob Brad -> Frank Carl -> Grace
+zero,long,15,0,0,1,0,1,0,1,1,0,0,0,Chris Will Matt
+zero,long,15,1,1,1,1,1,1,1,0,0,0,0,Chris Will Matt
+zero,long,15,2,0,0,0,0,0,1,0,0,0,0,Chris Will Mark Harry Dan Gorda
+zero,long,15,3,0,0,0,0,1,1,1,0,0,0,Chris Will Mark Harry Dan Gorda
+zero,long,16,0,0,0,0,0,0,0,0,0,0,1,Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose
+zero,long,16,1,0,0,0,0,1,0,1,0,0,1,Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose
+zero,long,16,2,0,0,0,0,0,0,1,0,0,1,Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose
+zero,long,16,3,0,0,0,0,1,0,0,0,0,1,Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose Rose
+zero,long,17,0,0,1,0,1,0,1,1,0,0,0,Grace Peter Joe
+zero,long,17,1,1,1,1,1,1,1,0,0,0,0,Grace Peter Joe
+zero,long,17,2,0,0,0,0,0,1,0,0,0,0,Grace Peter Lisa Eric Mark Matt Carl T
+zero,long,17,3,0,0,0,0,1,1,1,0,0,0,Grace Peter Lisa Eric Mark Matt Carl T
+zero,long,18,0,0,0,1,1,1,1,0,0,1,0,Tony Sam -> Lee
+zero,long,18,1,0,0,0,1,0,1,1,0,1,0,Tony Sam -> Lee
+zero,long,18,2,0,0,1,1,1,1,1,1,1,0,Tony Sam -> Kate -> Tim -> Will -> Lisa -> Carl Dan -> Harry
+zero,long,18,3,0,0,0,1,0,1,0,0,1,0,Tony Sam -> Kate -> Tim -> Will -> Lisa -> Carl Dan -> Harry
+zero,long,19,0,0,1,0,1,0,1,1,0,0,0,Fred Brad Frank
+zero,long,19,1,1,1,1,1,1,1,0,0,0,0,Fred Brad Frank
+zero,long,19,2,0,0,0,0,0,1,0,0,1,1,Fred Brad Tom -> Anna Bill Lisa -> David Jack T R D J C R D J T R D J T R D J T R D J T R
+zero,long,19,3,0,0,0,0,1,1,1,0,1,1,Fred Brad Tom -> Anna Bill Lisa -> David Jack T R D J C R D J T R D J T R D J T R D J T R
+zero,long,20,0,0,0,0,0,0,1,0,0,0,0,Luke Nick Brad Racial Bias
+zero,long,20,1,0,0,0,0,1,1,1,0,0,0,Luke Nick Brad Lee Max Steve Yields
+zero,long,20,2,0,1,0,1,0,1,1,0,0,0,Luke Nick Grace
+zero,long,20,3,1,1,1,1,1,1,0,0,0,0,Luke Nick Grace
+zero,long,21,0,0,1,0,1,0,1,1,0,0,0,Rose Bill Lou
+zero,long,21,1,1,1,1,1,1,1,0,0,0,0,Rose Bill Lou
+zero,long,21,2,0,1,0,1,0,1,0,0,0,0,Rose Bill Max John Ray Mary Lee Ben Jim
+zero,long,21,3,1,1,1,1,1,1,1,1,0,0,Rose Bill Max John Ray Mary Lee Ben Jim
+zero,long,22,0,0,0,0,0,0,0,0,0,0,0,Eric David Anna Ray Max
+zero,long,22,1,0,0,0,0,1,0,1,0,0,0,Eric David Anna Ray Max
+zero,long,22,2,0,0,0,0,0,0,1,0,0,0,Eric David Ray Max
+zero,long,22,3,0,0,0,0,1,0,0,0,0,0,Eric David Ray Max
+zero,long,23,0,0,0,1,1,1,1,1,1,1,0,Grace Harry Sam Matt -> Ben Frank -> Jane Brad -> Ron
+zero,long,23,1,0,0,0,1,0,1,0,0,1,0,Grace Harry Sam Matt -> Ben Frank -> Jane Brad -> Ron
+zero,long,23,2,1,1,1,1,1,1,0,0,0,0,Grace Harry Steve
+zero,long,23,3,0,1,0,1,0,1,1,0,0,0,Grace Harry Steve
+zero,uniform8,0,0,0,0,0,1,0,1,1,0,1,0,Will Alex Tim Amy James Tom -> Bill Lisa -> Bob
+zero,uniform8,0,1,0,0,0,0,1,1,1,0,0,0,Will Alex Tim
+zero,uniform8,1,0,0,0,1,1,1,1,1,1,1,0,Bob Scott -> Ann John -> Alex Mark -> Rick Ray -> Rose
+zero,uniform8,1,1,0,0,0,1,0,1,1,0,1,0,Bob Scott -> Ann John -> Alex Mark -> Rick Ray -> Rose
+zero,uniform8,2,0,0,0,0,1,0,1,1,0,1,0,Rose Rick Ann Alice -> Brad Anna Ben Ron -> Scott
+zero,uniform8,2,1,0,0,1,1,1,1,1,1,1,0,Rose Rick Ann Alice -> Brad Anna Ben Ron -> Scott
+zero,uniform8,3,0,0,0,0,0,0,1,1,0,1,1,"Bill John Jim -> Anna Sam -> Dave Mark -> Dan Peter -> Eric Tim -> Mike
+ Bill John Jim -> Anna Sam -> Dave Mark -> Dan Peter -> Eric"
+zero,uniform8,3,1,0,0,0,0,1,1,1,0,1,1,"Bill John Jim -> Anna Sam -> Dave Mark -> Dan Peter -> Eric Tim -> Mike
+ Bill John Jim -> Anna Sam -> Dave Mark -> Dan Peter -> Eric"
+zero,uniform8,4,0,0,0,0,0,1,1,1,0,1,0,Luke Tom -> Grace Lou -> Matt -> Sam Mark Chris -> Dave Lisa
+zero,uniform8,4,1,0,0,0,0,0,1,1,0,1,0,Luke Tom -> Grace Lou -> Jane Rose -> Matt -> Sam Mark Chris -> Dave Lisa
+zero,uniform8,5,0,0,0,0,0,1,1,1,0,0,1,Dave Nick Jane Jack < Dave Nick Jane < Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave
+zero,uniform8,5,1,0,0,0,0,0,1,1,0,0,1,Dave Nick Jane Jack < Dave Nick Jane < Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave Nick Jane Jack < Dave
+zero,uniform8,6,0,0,0,0,0,1,1,1,0,1,0,Lee -> Jane Fred -> Ann Steve
+zero,uniform8,6,1,0,0,0,0,0,1,1,0,1,0,Lee -> Jane Fred -> Ann Steve
+zero,uniform8,7,0,0,0,0,0,1,1,1,0,1,0,Ann Brad -> Adam Scott -> Fred David -> Bill Jack -> Jim
+zero,uniform8,7,1,0,0,0,0,0,1,1,0,1,0,Ann Brad -> Adam Scott -> Fred David -> Bill Jack -> Jim
+zero,uniform8,8,0,0,0,1,1,1,1,1,1,1,0,Jack Tim -> Dan Grace -> Mark David -> Nick Luke -> James
+zero,uniform8,8,1,0,0,0,1,0,1,1,0,1,0,Jack Tim -> Dan Grace -> Mark David -> Nick Luke -> James
+zero,uniform8,9,0,0,0,0,0,0,1,1,0,0,0,David Anne Will Peter Steve
+zero,uniform8,9,1,0,0,0,0,1,1,1,0,0,0,David Anne Will Peter Steve
+zero,uniform8,10,0,0,0,0,0,0,0,1,0,1,0,Bill Frank -> Ray Tony Ron Rick T
+zero,uniform8,10,1,0,0,0,0,1,0,1,0,1,0,Bill Frank -> Ray Tony Ron Rick T
+zero,uniform8,11,0,1,1,1,1,1,1,1,1,0,0,Scott Adam Max Frank Ann Will Brad Mary Alice
+zero,uniform8,11,1,0,1,0,1,0,1,1,0,0,0,Scott Adam Max Frank Ann Will Brad Mary Alice
+zero,uniform8,12,0,0,0,0,0,0,0,1,0,0,0,Mark Paul Tony
+zero,uniform8,12,1,0,0,0,0,1,0,1,0,0,0,Mark Paul Tony
+zero,uniform8,13,0,0,0,0,1,0,1,1,0,1,0,Luke -> Will David -> Mary John -> Fred Ann -> Amy Carl
+zero,uniform8,13,1,0,0,0,0,1,1,1,0,0,0,Luke Will David Mary John David Mary John David Mary John Fred T R B S T G
+zero,uniform8,14,0,0,0,0,0,0,1,1,0,0,0,Adam Carl Lee Jack Joe Anne Raymond Harry T.
+zero,uniform8,14,1,0,0,0,0,1,1,1,0,0,0,Adam Carl Lee Jack Joe Anne Raymond Harry T.
+zero,uniform8,15,0,0,0,0,1,0,1,1,0,1,0,Luke John Ann Anne Paul -> Alice -> Jim Eric -> Scott
+zero,uniform8,15,1,0,0,1,1,1,1,1,1,1,0,Luke John Ann Anne Paul -> Alice Jim -> Eric Scott
+zero,uniform8,16,0,0,0,0,0,1,1,1,0,1,0,Harry Max -> Luke Bob David -> Emma Matt -> Lisa
+zero,uniform8,16,1,0,0,0,0,0,1,1,0,1,1,"Harry Max -> Luke Bob David -> Emma Matt -> Lisa
+
+ Harry Max -> Luke Bob David -> David Emma -> Matt
+
+ Harry Max Luke -> Luke Bob David ->"
+zero,uniform8,17,0,0,0,0,1,0,1,1,0,1,0,Dave David John -> Carl Eric -> Kate Tom -> Scott Mary
+zero,uniform8,17,1,0,0,1,1,1,1,1,1,1,0,Dave David John -> Carl Eric -> Kate Tom -> Scott Mary
+zero,uniform8,18,0,0,0,0,0,0,1,1,0,0,0,Tom Paul Tim
+zero,uniform8,18,1,0,0,0,0,1,1,1,0,0,0,Tom Paul Tim
+zero,uniform8,19,0,0,0,0,0,0,1,1,0,1,0,Tom Alice Rose -> Harry Emma Rick -> Tony Anna Bob -> Jim Luke
+zero,uniform8,19,1,0,0,0,0,1,1,1,0,0,1,Tom Alice Rose Harry T R T R T R T R T R T R T R T R T R T R T R T R T R T R
+zero,uniform8,20,0,0,0,1,1,1,1,1,1,1,0,Mary Harry Chris -> Luke Kate -> Scott Ray -> Mark Mike
+zero,uniform8,20,1,0,0,0,1,0,1,1,0,1,0,Mary Harry Chris -> Luke Kate -> Scott Ray -> Mark Mike
+zero,uniform8,21,0,0,0,0,0,1,1,1,0,1,0,Ron Bill Harry Amy -> Frank Amy Frank
+zero,uniform8,21,1,0,0,0,0,0,1,1,0,1,0,Ron Bill Harry Amy -> Frank
+zero,uniform8,22,0,0,0,0,0,1,0,1,0,1,0,Luke Peter David John Mary -> Joe Alex -> Alex Scott Harry
+zero,uniform8,22,1,0,0,0,0,0,0,1,0,1,0,Luke Peter David John Mary -> Joe Alex -> Alex Scott Harry
+zero,uniform8,23,0,0,0,0,1,0,1,1,0,1,0,Max Harry Dan Jane Brad -> Will Scott -> Adam Mark
+zero,uniform8,23,1,0,0,1,1,1,1,1,1,1,0,Max Harry Dan Jane Brad -> Will Scott -> Adam Mark
+zero,uniform8,24,0,0,0,1,1,1,1,1,1,1,0,Max Grace -> Ann John Tony -> Ben Lou -> Frank Rose
+zero,uniform8,24,1,0,0,0,0,0,1,1,0,1,0,Max Grace -> Ann John Tony -> Ben Lou -> Ben Lou Frank Rose
+zero,uniform8,25,0,0,0,0,0,0,0,1,0,0,0,Ann Alice David
+zero,uniform8,25,1,0,0,0,0,1,0,1,0,0,0,Ann Alice David Ryan
+zero,uniform8,26,0,0,0,0,0,1,0,1,0,1,0,Lisa Mary -> Carl Max -> Alice -> Emma
+zero,uniform8,26,1,0,0,0,0,0,0,1,0,1,0,Lisa Mary -> Carl Max -> Alice -> Emma
+zero,uniform8,27,0,0,0,0,0,1,1,1,0,0,0,Alice Fred Rick X
+zero,uniform8,27,1,0,0,0,0,0,1,1,0,0,0,Alice Fred Rick X
+zero,uniform8,28,0,0,0,0,0,0,0,1,0,0,0,Rick Sam
+zero,uniform8,28,1,0,0,0,0,1,1,1,0,0,0,Rick Sam Alex Eric David Chris
+zero,uniform8,29,0,0,0,0,0,1,1,1,0,1,0,"Lou Anne -> Joe Alice -> Rick, Alex -> Dave Mike -> Tony Brad -> Ray, Alex Dave -> Mike Tony -> Brad Ray -> Ann Lee"
+zero,uniform8,29,1,0,0,0,0,0,1,1,0,1,0,"Lou Anne -> Joe Alice -> Rick, Alex -> Dave Mike -> Tony Brad -> Ray, Alex Dave -> Mike Tony -> Brad Ray -> Ann Lee"
+zero,uniform8,30,0,0,0,0,0,1,1,1,0,1,0,Jack Steve -> Anne Dan Fred Carl Mark
+zero,uniform8,30,1,0,0,0,0,0,1,1,0,1,0,Jack Steve -> Anne Dan Fred Carl Mark Alice -> Joe Jim
+zero,uniform8,31,0,0,0,0,0,0,0,1,0,1,0,Nick T. Rose -> Fred David James -> Kate -> Dan
+zero,uniform8,31,1,0,0,0,0,1,0,1,0,1,0,Nick T. Rose -> Fred David James -> Kate -> Dan
+zero,fresh,0,0,1,1,1,1,1,1,0,0,0,0,Sam Grace Ron
+zero,fresh,0,1,0,1,0,1,0,1,1,0,0,0,Sam Grace Ron
+zero,fresh,1,0,0,1,0,1,0,1,1,0,0,0,Lee Steve David
+zero,fresh,1,1,1,1,1,1,1,1,0,0,0,0,Lee Steve David
+zero,fresh,2,0,0,0,0,1,0,1,0,0,1,0,Sam Kate -> Matt Nick -> Tom Bill Mary -> Scott Eric
+zero,fresh,2,1,0,0,1,1,1,1,1,1,1,0,Sam Kate -> Matt Nick Tom -> Bill Mary -> Scott Eric
+zero,fresh,3,0,0,0,1,1,1,1,1,1,1,0,Mary Ron David Fred Bill -> Lou Peter -> Brad Dan
+zero,fresh,3,1,0,0,0,1,0,1,0,0,1,0,Mary Ron David Fred Bill -> Lou Peter -> Brad Dan
+zero,fresh,4,0,1,1,1,1,1,1,0,0,0,0,Grace Ben Nick
+zero,fresh,4,1,0,1,0,1,0,1,1,0,0,0,Grace Ben Nick
+zero,fresh,5,0,0,0,0,0,1,1,1,0,0,0,Matt Dave Ron Jack Rose
+zero,fresh,5,1,0,0,0,0,0,1,0,0,0,0,Matt Dave Ron Jack Max
+zero,fresh,6,0,1,1,1,1,1,1,0,0,0,0,Max Chris Kate
+zero,fresh,6,1,0,1,0,1,0,1,1,0,0,0,Max Chris Kate
+zero,fresh,7,0,1,1,1,1,1,1,1,1,0,0,Fred Lee Brad Bob Tom Paul Alex Lou Mark
+zero,fresh,7,1,0,1,0,1,0,1,0,0,0,0,Fred Lee Brad Bob Tom Paul Alex Lou Mark
+zero,fresh,8,0,1,1,1,1,1,1,0,0,0,0,Carl Anna Peter
+zero,fresh,8,1,0,1,0,1,0,1,1,0,0,0,Carl Anna Peter
+zero,fresh,9,0,0,1,0,1,0,1,1,0,0,0,Rose Rick Emma
+zero,fresh,9,1,1,1,1,1,1,1,0,0,0,0,Rose Rick Emma
+zero,fresh,10,0,0,0,0,0,0,1,0,0,0,0,Mary Mark Brad Peter Will Paul User
+zero,fresh,10,1,1,1,1,1,1,1,1,1,0,0,Mary Mark Brad Peter Will Paul Bill Jane Anne
+zero,fresh,11,0,0,0,0,1,0,1,1,0,1,0,Peter Grace -> Lee
+zero,fresh,11,1,0,0,1,1,1,1,0,0,1,0,Peter Grace -> Lee
+zero,fresh,12,0,1,1,1,1,1,1,0,0,0,0,Jim Ben Tom
+zero,fresh,12,1,0,1,0,1,0,1,1,0,0,0,Jim Ben Tom
+zero,fresh,13,0,0,1,0,1,0,1,1,0,0,0,Brad Mary Sam
+zero,fresh,13,1,1,1,1,1,1,1,0,0,0,0,Brad Mary Sam
+zero,fresh,14,0,0,0,0,0,0,1,0,0,0,0,Tom Bill Ray Will Brad Lee David Rick Carl
+zero,fresh,14,1,0,0,0,0,1,1,1,0,0,0,Tom Bill Ray Will Brad Lee David Rick Carl
+zero,fresh,15,0,0,0,1,1,1,1,1,1,1,0,Chris Ron -> Dan Ben -> Max -> Will Carl John -> Anna
+zero,fresh,15,1,0,0,0,1,0,1,0,0,1,0,Chris Ron -> Dan Ben -> Max -> Will Carl John -> Anna
+zero,fresh,16,0,0,0,0,0,0,1,0,0,1,0,"Mike Peter -> Dave Rick Max -> Eric
+
+ Mike Peter David Rick Max -> Eric"
+zero,fresh,16,1,0,0,0,0,1,1,1,0,1,0,"Mike Peter -> Dave Rick Max -> Eric
+
+ Mike Peter David Rick Max -> Eric"
+zero,fresh,17,0,0,1,0,1,0,1,1,0,0,0,Grace Dave Brad
+zero,fresh,17,1,1,1,1,1,1,1,0,0,0,0,Grace Dave Brad
+zero,fresh,18,0,1,1,1,1,1,1,0,0,0,0,Fred Jane Max
+zero,fresh,18,1,0,1,0,1,0,1,1,0,0,0,Fred Jane Max
+zero,fresh,19,0,0,0,0,0,1,1,1,0,1,0,Fred Luke Bob Carl Emma Peter -> James Dan -> Carl Emma Peter -> James Dan Joe
+zero,fresh,19,1,0,0,0,0,0,1,0,0,1,0,Fred Luke Bob Carl Emma Peter -> James Dan -> Carl Emma Peter -> James Dan Joe
+zero,fresh,20,0,0,0,0,1,0,1,0,0,1,0,Amy -> Alice -> Chris -> Mark Harry Mary -> Peter Dave -> Alex
+zero,fresh,20,1,0,0,1,1,1,1,1,1,1,0,Amy Alice -> Chris Mark Harry Mary Peter -> Dave Alex
+zero,fresh,21,0,0,1,0,1,0,1,1,0,0,0,Steve Sam Dave
+zero,fresh,21,1,1,1,1,1,1,1,0,0,0,0,Steve Sam Dave
+zero,fresh,22,0,0,0,0,0,0,1,0,0,0,0,Dave Lou Will Mary Chris
+zero,fresh,22,1,0,0,0,0,1,1,1,0,0,0,Dave Lou Will Mary Chris
+zero,fresh,23,0,0,1,0,1,0,1,1,0,0,0,Rose Tom Ben
+zero,fresh,23,1,1,1,1,1,1,1,0,0,0,0,Rose Tom Ben
+zero,fresh,24,0,1,1,1,1,1,1,0,0,0,0,Luke Sam Lee
+zero,fresh,24,1,0,1,0,1,0,1,1,0,0,0,Luke Sam Lee
+zero,fresh,25,0,1,1,1,1,1,1,1,1,0,0,Will Steve Rick Jack Tony Dan Anna Jim Rose
+zero,fresh,25,1,0,1,0,1,0,1,0,0,0,0,Will Steve Rick Jack Tony Dan Anna Jim Rose
+zero,fresh,26,0,0,0,0,1,0,1,0,0,1,0,Sam Jane Rick -> Eric Brad Tom Ben Lisa Anna
+zero,fresh,26,1,0,0,1,1,1,1,1,1,1,0,Sam Jane Rick -> Eric Brad Tom Ben Lisa Anna
+zero,fresh,27,0,0,0,0,1,0,1,1,0,1,0,David Dave -> Adam
+zero,fresh,27,1,0,0,1,1,1,1,0,0,1,0,David Dave -> Adam
+zero,fresh,28,0,1,1,1,1,1,1,0,0,0,0,Kate Tony Mike
+zero,fresh,28,1,0,1,0,1,0,1,1,0,0,0,Kate Tony Mike
+zero,fresh,29,0,0,0,0,1,0,1,1,0,1,0,Tony Rose -> Jane
+zero,fresh,29,1,0,0,1,1,1,1,0,0,1,0,Tony Rose -> Jane
+zero,fresh,30,0,0,0,0,0,0,1,0,0,0,0,Will Paul Chris Eric Matt Jerry
+zero,fresh,30,1,0,0,0,0,1,1,1,0,0,0,Will Paul Chris Eric Matt Jerry
+zero,fresh,31,0,0,0,1,1,1,1,1,1,1,0,Luke Steve Peter Grace -> Ray James -> Alex Kate -> Chris
+zero,fresh,31,1,0,0,0,1,0,1,0,0,1,0,Luke Steve Peter Grace -> Ray James -> Alex Kate -> Chris
+hazard,long,0,0,0,0,0,0,0,0,0,0,1,0,Alex -> Bob
+hazard,long,0,1,0,0,0,0,1,0,1,0,1,0,Alex -> Emma
+hazard,long,0,2,0,0,0,0,0,0,1,0,1,0,Alex -> Emma
+hazard,long,0,3,0,0,0,0,1,0,0,0,1,0,Alex -> Emma
+hazard,long,1,0,0,0,0,0,0,0,1,0,1,0,Matt -> Grace
+hazard,long,1,1,0,0,0,0,1,0,0,0,1,0,Matt -> Grace
+hazard,long,1,2,0,0,0,0,0,0,0,0,1,0,Matt -> Grace
+hazard,long,1,3,0,0,0,0,1,0,1,0,1,0,Matt -> Grace
+hazard,long,2,0,0,0,0,0,1,0,0,0,1,0,Kate -> Alice
+hazard,long,2,1,0,0,0,0,0,0,1,0,1,0,Kate -> Alice
+hazard,long,2,2,0,0,0,0,1,0,1,0,1,0,Kate -> Alice
+hazard,long,2,3,0,0,0,0,0,0,0,0,1,0,Kate -> Alice
+hazard,long,3,0,0,0,0,0,0,0,1,0,1,0,Bob -> Emma
+hazard,long,3,1,0,0,0,0,1,0,0,0,1,0,Bob -> Emma
+hazard,long,3,2,0,0,0,0,0,0,0,0,1,0,Bob -> Emma
+hazard,long,3,3,0,0,0,0,1,0,1,0,1,0,Bob -> Emma
+hazard,long,4,0,0,0,0,0,1,0,0,0,1,0,Anna -> Bob
+hazard,long,4,1,0,0,0,0,0,0,1,0,1,0,Anna -> Bob
+hazard,long,4,2,0,0,0,0,1,0,1,0,1,0,Anna -> Ben
+hazard,long,4,3,0,0,0,0,0,0,0,0,1,0,Anna -> Ben
+hazard,long,5,0,0,0,0,0,0,0,1,0,1,0,Nick -> Alex
+hazard,long,5,1,0,0,0,0,1,0,0,0,1,0,Nick -> Alex
+hazard,long,5,2,0,0,0,0,0,0,0,0,1,0,Nick -> Alex
+hazard,long,5,3,0,0,0,0,1,0,1,0,1,0,Nick -> Alex
+hazard,long,6,0,0,0,0,0,0,0,0,0,1,0,Joe -> Frank
+hazard,long,6,1,0,0,0,0,1,0,1,0,1,0,Joe -> Frank
+hazard,long,6,2,0,0,0,0,0,0,1,0,1,0,Joe -> Frank
+hazard,long,6,3,0,0,0,0,1,0,0,0,1,0,Joe -> Frank
+hazard,long,7,0,0,0,0,0,0,0,1,0,1,0,Will -> Rose
+hazard,long,7,1,0,0,0,0,1,0,0,0,1,0,Will -> Rose
+hazard,long,7,2,0,0,0,0,0,0,0,0,1,0,Will -> Rose
+hazard,long,7,3,0,0,0,0,1,0,1,0,1,0,Will -> Rose
+hazard,long,8,0,0,0,0,0,1,0,0,0,1,0,Scott -> John
+hazard,long,8,1,0,0,0,0,0,0,1,0,1,0,Scott -> John
+hazard,long,8,2,0,0,0,0,1,0,1,0,1,0,Scott -> John
+hazard,long,8,3,0,0,0,0,0,0,0,0,1,0,Scott -> John
+hazard,long,9,0,0,0,0,0,0,0,1,0,1,0,Bob -> Jack
+hazard,long,9,1,0,0,0,0,1,0,0,0,1,0,Bob -> Jack
+hazard,long,9,2,0,0,0,0,0,0,0,0,1,0,Bob -> Jack
+hazard,long,9,3,0,0,0,0,1,0,1,0,1,0,Bob -> Jack
+hazard,long,10,0,0,0,0,0,0,0,0,0,1,0,Paul -> Steve
+hazard,long,10,1,0,0,0,0,1,0,1,0,1,0,Paul -> Steve
+hazard,long,10,2,0,0,0,0,0,0,1,0,1,0,Paul -> Steve
+hazard,long,10,3,0,0,0,0,1,0,0,0,1,0,Paul -> Steve
+hazard,long,11,0,0,0,0,0,0,0,1,0,1,0,Chris -> Adam
+hazard,long,11,1,0,0,0,0,1,0,0,0,1,0,Chris -> Adam
+hazard,long,11,2,0,0,0,0,0,0,0,0,1,0,Chris -> Adam
+hazard,long,11,3,0,0,0,0,1,0,1,0,1,0,Chris -> Adam
+hazard,long,12,0,0,0,0,0,0,0,0,0,1,0,Ann -> Eric
+hazard,long,12,1,0,0,0,0,1,0,1,0,1,0,Ann -> Eric
+hazard,long,12,2,0,0,0,0,0,0,1,0,1,0,Ann -> Eric
+hazard,long,12,3,0,0,0,0,1,0,0,0,1,0,Ann -> Eric
+hazard,long,13,0,0,0,0,0,0,0,1,0,1,0,Scott -> Lisa
+hazard,long,13,1,0,0,0,0,1,0,0,0,1,0,Scott -> Lisa
+hazard,long,13,2,0,0,0,0,0,0,0,0,1,0,Scott -> Lisa
+hazard,long,13,3,0,0,0,0,1,0,1,0,1,0,Scott -> Lisa
+hazard,long,14,0,0,0,0,0,1,0,0,0,1,0,Joe -> Tim
+hazard,long,14,1,0,0,0,0,0,0,1,0,1,0,Joe -> Tim
+hazard,long,14,2,0,0,0,0,1,0,1,0,1,0,Joe -> Tim
+hazard,long,14,3,0,0,0,0,0,0,0,0,1,0,Joe -> Tim
+hazard,long,15,0,0,0,0,0,0,0,1,0,1,0,Chris -> Will
+hazard,long,15,1,0,0,0,0,1,0,0,0,1,0,Chris -> Will
+hazard,long,15,2,0,0,0,0,0,0,0,0,1,0,Chris -> Will
+hazard,long,15,3,0,0,0,0,1,0,1,0,1,0,Chris -> Will
+hazard,long,16,0,0,0,0,0,0,0,0,0,1,0,Rose -> Rose
+hazard,long,16,1,0,0,0,0,1,0,1,0,1,0,Rose -> Rose
+hazard,long,16,2,0,0,0,0,0,0,1,0,1,0,Rose -> Rose
+hazard,long,16,3,0,0,0,0,1,0,0,0,1,0,Rose -> Rose
+hazard,long,17,0,0,0,0,0,0,0,1,0,1,0,Grace -> Peter
+hazard,long,17,1,0,0,0,0,1,0,0,0,1,0,Grace -> Peter
+hazard,long,17,2,0,0,0,0,0,0,0,0,1,0,Grace -> Peter
+hazard,long,17,3,0,0,0,0,1,0,1,0,1,0,Grace -> Peter
+hazard,long,18,0,0,0,0,0,1,0,0,0,1,0,Tony -> Emma
+hazard,long,18,1,0,0,0,0,0,0,1,0,1,0,Tony -> Emma
+hazard,long,18,2,0,0,0,0,1,0,1,0,1,0,Tony -> Emma
+hazard,long,18,3,0,0,0,0,0,0,0,0,1,0,Tony -> Emma
+hazard,long,19,0,0,0,0,0,1,0,1,0,1,0,Lee -> Tom
+hazard,long,19,1,0,0,0,0,0,0,0,0,1,0,Lee -> Tom
+hazard,long,19,2,0,0,0,0,1,0,0,0,1,0,Lee -> Tony
+hazard,long,19,3,0,0,0,0,0,0,1,0,1,0,Lee -> Tony
+hazard,long,20,0,0,0,0,0,1,0,0,0,1,0,Bob -> Emma
+hazard,long,20,1,0,0,0,0,0,0,1,0,1,0,Bob -> Emma
+hazard,long,20,2,0,0,0,0,1,0,1,0,1,0,Bob -> Emma
+hazard,long,20,3,0,0,0,0,0,0,0,0,1,0,Bob -> Emma
+hazard,long,21,0,0,0,0,0,0,0,1,0,1,0,Rose -> Bob
+hazard,long,21,1,0,0,0,0,1,0,0,0,1,0,Rose -> Rose
+hazard,long,21,2,0,0,0,0,0,0,0,0,1,0,Rose -> Rose
+hazard,long,21,3,0,0,0,0,1,0,1,0,1,0,Rose -> Rose
+hazard,long,22,0,0,0,0,0,0,0,0,0,1,0,Eric -> Robert
+hazard,long,22,1,0,0,0,0,1,0,1,0,1,0,Eric -> Robert
+hazard,long,22,2,0,0,0,0,0,0,1,0,1,0,Eric -> Robert
+hazard,long,22,3,0,0,0,0,1,0,0,0,1,0,Eric -> Robert
+hazard,long,23,0,0,0,0,0,1,0,1,0,1,0,Grace -> Mark
+hazard,long,23,1,0,0,0,0,0,0,0,0,1,0,Grace -> Mark
+hazard,long,23,2,0,0,0,0,1,0,0,0,1,0,Grace -> Mark
+hazard,long,23,3,0,0,0,0,0,0,1,0,1,0,Grace -> Mark
+hazard,uniform8,0,0,0,0,0,0,0,0,1,0,1,0,Will -> Brad
+hazard,uniform8,0,1,0,0,0,0,1,0,1,0,1,0,Will -> Brad
+hazard,uniform8,1,0,0,0,0,0,1,0,1,0,1,0,Bob -> Bob
+hazard,uniform8,1,1,0,0,0,0,0,0,1,0,1,0,Bob -> Bob
+hazard,uniform8,2,0,0,0,0,0,0,0,1,0,1,0,Rose -> Rose
+hazard,uniform8,2,1,0,0,0,0,1,0,1,0,1,0,Rose -> Rose
+hazard,uniform8,3,0,0,0,0,0,0,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,3,1,0,0,0,0,1,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,4,0,0,0,0,0,1,0,1,0,1,0,Luke -> Tom
+hazard,uniform8,4,1,0,0,0,0,0,0,1,0,1,0,Luke -> Tom
+hazard,uniform8,5,0,0,0,0,0,1,0,1,0,1,0,Dave -> Bob
+hazard,uniform8,5,1,0,0,0,0,0,0,1,0,1,0,Dave -> Bob
+hazard,uniform8,6,0,0,0,0,0,1,0,1,0,1,0,Lee -> Lee
+hazard,uniform8,6,1,0,0,0,0,0,0,1,0,1,0,Lee -> Lee
+hazard,uniform8,7,0,0,0,0,0,1,0,1,0,1,0,Ann -> Bob
+hazard,uniform8,7,1,0,0,0,0,0,0,1,0,1,0,Ann -> Bob
+hazard,uniform8,8,0,0,0,0,0,1,0,1,0,1,0,Jack -> Scott
+hazard,uniform8,8,1,0,0,0,0,0,0,1,0,1,0,Jack -> Scott
+hazard,uniform8,9,0,0,0,0,0,0,0,1,0,1,0,David -> Emma
+hazard,uniform8,9,1,0,0,0,0,1,0,1,0,1,0,David -> Emma
+hazard,uniform8,10,0,0,0,0,0,0,0,1,0,1,0,Bill -> James
+hazard,uniform8,10,1,0,0,0,0,1,0,1,0,1,0,Bill -> James
+hazard,uniform8,11,0,0,0,0,0,0,0,1,0,1,0,Lee -> Will
+hazard,uniform8,11,1,0,0,0,0,1,0,1,0,1,0,Lee -> Will
+hazard,uniform8,12,0,0,0,0,0,0,0,1,0,1,0,Mark -> Jack
+hazard,uniform8,12,1,0,0,0,0,1,0,1,0,1,0,Mark -> Jack
+hazard,uniform8,13,0,0,0,0,0,1,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,13,1,0,0,0,0,0,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,14,0,0,0,0,0,1,0,1,0,1,0,Peter -> Peter
+hazard,uniform8,14,1,0,0,0,0,0,0,1,0,1,0,Peter -> Peter
+hazard,uniform8,15,0,0,0,0,0,1,0,1,0,1,0,Will -> Will
+hazard,uniform8,15,1,0,0,0,0,0,0,1,0,1,0,Will -> Will
+hazard,uniform8,16,0,0,0,0,0,0,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,16,1,0,0,0,0,1,0,1,0,1,0,Bill -> Bill
+hazard,uniform8,17,0,0,0,0,0,0,0,1,0,1,0,Dave -> Tom
+hazard,uniform8,17,1,0,0,0,0,1,0,1,0,1,0,Dave -> Tom
+hazard,uniform8,18,0,0,0,0,0,0,0,1,0,1,0,Tom -> Tom
+hazard,uniform8,18,1,0,0,0,0,1,0,1,0,1,0,Tom -> Tom
+hazard,uniform8,19,0,0,0,0,0,0,0,1,0,1,0,Tom -> Tom
+hazard,uniform8,19,1,0,0,0,0,1,0,1,0,1,0,Tom -> Tom
+hazard,uniform8,20,0,0,0,0,0,1,0,1,0,1,0,Mary -> Paul
+hazard,uniform8,20,1,0,0,0,0,0,0,1,0,1,0,Mary -> Paul
+hazard,uniform8,21,0,0,0,0,0,1,0,1,0,1,0,Ron -> Bill
+hazard,uniform8,21,1,0,0,0,0,0,0,1,0,1,0,Ron -> Bill
+hazard,uniform8,22,0,0,0,0,0,1,0,1,0,1,0,Luke -> Peter
+hazard,uniform8,22,1,0,0,0,0,0,0,1,0,1,0,Luke -> Peter
+hazard,uniform8,23,0,0,0,0,0,0,0,1,0,1,0,Max -> Max
+hazard,uniform8,23,1,0,0,0,0,1,0,1,0,1,0,Max -> Max
+hazard,uniform8,24,0,0,0,0,0,1,0,1,0,1,0,Max -> Tom
+hazard,uniform8,24,1,0,0,0,0,0,0,1,0,1,0,Max -> Tom
+hazard,uniform8,25,0,0,0,0,0,0,0,1,0,1,0,Ann -> Alice
+hazard,uniform8,25,1,0,0,0,0,1,0,1,0,1,0,Ann -> Alice
+hazard,uniform8,26,0,0,0,0,0,0,0,1,0,1,0,Lee -> Lee
+hazard,uniform8,26,1,0,0,0,0,1,0,1,0,1,0,Lee -> Lee
+hazard,uniform8,27,0,0,0,0,0,1,0,1,0,1,0,Alice -> Bob
+hazard,uniform8,27,1,0,0,0,0,0,0,1,0,1,0,Alice -> Bob
+hazard,uniform8,28,0,0,0,0,0,0,0,1,0,1,0,Rick -> Sam
+hazard,uniform8,28,1,0,0,0,0,1,0,1,0,1,0,Rick -> Sam
+hazard,uniform8,29,0,0,0,0,0,0,0,1,0,1,0,Alex -> Bob
+hazard,uniform8,29,1,0,0,0,0,1,0,1,0,1,0,Alex -> Bob
+hazard,uniform8,30,0,0,0,0,0,1,0,1,0,1,0,Jack -> Jack
+hazard,uniform8,30,1,0,0,0,0,0,0,1,0,1,0,Jack -> Jack
+hazard,uniform8,31,0,0,0,0,0,0,0,1,0,1,0,Nick -> Bill
+hazard,uniform8,31,1,0,0,0,0,1,0,1,0,1,0,Nick -> Bill
+hazard,fresh,0,0,0,0,0,0,1,0,0,0,1,0,Sam -> Tom
+hazard,fresh,0,1,0,0,0,0,0,0,1,0,1,0,Sam -> Tom
+hazard,fresh,1,0,0,0,0,0,0,0,1,0,1,0,Lee -> Steve
+hazard,fresh,1,1,0,0,0,0,1,0,0,0,1,0,Lee -> Steve
+hazard,fresh,2,0,0,0,0,0,1,0,0,0,1,0,Peter -> David
+hazard,fresh,2,1,0,0,0,0,0,0,1,0,1,0,Peter -> David
+hazard,fresh,3,0,0,0,0,0,1,0,1,0,1,0,Mary -> Robert
+hazard,fresh,3,1,0,0,0,0,0,0,0,0,1,0,Mary -> Robert
+hazard,fresh,4,0,0,0,0,0,1,0,0,0,1,0,Grace -> Tom
+hazard,fresh,4,1,0,0,0,0,0,0,1,0,1,0,Grace -> Tom
+hazard,fresh,5,0,0,0,0,0,0,0,1,0,1,0,Joe -> Lisa
+hazard,fresh,5,1,0,0,0,0,1,0,0,0,1,0,Joe -> Lisa
+hazard,fresh,6,0,0,0,0,0,1,0,0,0,1,0,Max -> Tim
+hazard,fresh,6,1,0,0,0,0,0,0,1,0,1,0,Max -> Tim
+hazard,fresh,7,0,0,0,0,0,1,0,1,0,0,0,Fred Lee
+hazard,fresh,7,1,0,0,0,0,0,0,0,0,0,0,Fred Lee
+hazard,fresh,8,0,0,0,0,0,0,0,0,0,1,0,Ray -> Bob
+hazard,fresh,8,1,0,0,0,0,1,0,1,0,1,0,Ray -> Bob
+hazard,fresh,9,0,0,0,0,0,0,0,1,0,1,0,Rose -> Rose
+hazard,fresh,9,1,0,0,0,0,1,0,0,0,1,0,Rose -> Rose
+hazard,fresh,10,0,0,0,0,0,0,0,0,0,1,0,Mary -> Mark
+hazard,fresh,10,1,0,0,0,0,1,0,1,0,1,0,Mary -> Mark
+hazard,fresh,11,0,0,0,0,0,0,0,1,0,1,0,Peter -> John
+hazard,fresh,11,1,0,0,0,0,1,0,0,0,1,0,Peter -> John
+hazard,fresh,12,0,0,0,0,0,1,0,0,0,1,0,Jim -> Ben
+hazard,fresh,12,1,0,0,0,0,0,0,1,0,1,0,Jim -> Ben
+hazard,fresh,13,0,0,0,0,0,0,0,1,0,1,0,Brad -> Mary
+hazard,fresh,13,1,0,0,0,0,1,0,0,0,1,0,Brad -> Mary
+hazard,fresh,14,0,0,0,0,0,0,0,0,0,1,0,Tom -> Bill
+hazard,fresh,14,1,0,0,0,0,1,0,1,0,1,0,Tom -> Bill
+hazard,fresh,15,0,0,0,0,0,1,0,1,0,1,0,Chris -> Robert
+hazard,fresh,15,1,0,0,0,0,0,0,0,0,1,0,Chris -> Robert
+hazard,fresh,16,0,0,0,0,0,0,0,0,0,1,0,Mike -> James
+hazard,fresh,16,1,0,0,0,0,1,0,1,0,1,0,Mike -> James
+hazard,fresh,17,0,0,0,0,0,0,0,1,0,1,0,Grace -> Frank
+hazard,fresh,17,1,0,0,0,0,1,0,0,0,1,0,Grace -> Frank
+hazard,fresh,18,0,0,0,0,0,1,0,0,0,1,0,Fred -> Joe
+hazard,fresh,18,1,0,0,0,0,0,0,1,0,1,0,Fred -> Joe
+hazard,fresh,19,0,0,0,0,0,1,0,1,0,1,0,Fred -> Bob
+hazard,fresh,19,1,0,0,0,0,0,0,0,0,1,0,Fred -> Bob
+hazard,fresh,20,0,0,0,0,0,1,0,0,0,1,0,James -> Scott
+hazard,fresh,20,1,0,0,0,0,0,0,1,0,1,0,James -> Scott
+hazard,fresh,21,0,0,0,0,0,1,0,1,0,1,0,Frank -> Steve
+hazard,fresh,21,1,0,0,0,0,0,0,0,0,1,0,Frank -> Steve
+hazard,fresh,22,0,0,0,0,0,0,0,0,0,1,0,Dave -> Bob
+hazard,fresh,22,1,0,0,0,0,1,0,1,0,1,0,Dave -> Bob
+hazard,fresh,23,0,0,0,0,0,0,0,1,0,1,0,Rose -> Tom
+hazard,fresh,23,1,0,0,0,0,1,0,0,0,1,0,Rose -> Tom
+hazard,fresh,24,0,0,0,0,0,1,0,0,0,1,0,Luke -> Sam
+hazard,fresh,24,1,0,0,0,0,0,0,1,0,1,0,Luke -> Sam
+hazard,fresh,25,0,0,0,0,0,1,0,1,0,1,0,Will -> Steve
+hazard,fresh,25,1,0,0,0,0,0,0,0,0,1,0,Will -> Steve
+hazard,fresh,26,0,0,0,0,0,1,0,0,0,1,0,David -> Robert
+hazard,fresh,26,1,0,0,0,0,0,0,1,0,1,0,David -> Robert
+hazard,fresh,27,0,0,0,0,0,1,0,1,0,1,0,Will -> David
+hazard,fresh,27,1,0,0,0,0,0,0,0,0,1,0,Will -> David
+hazard,fresh,28,0,0,0,0,0,1,0,0,0,1,0,Kate -> Tony
+hazard,fresh,28,1,0,0,0,0,0,0,1,0,1,0,Kate -> Tony
+hazard,fresh,29,0,0,0,0,0,0,0,1,0,1,0,Tony -> Alex
+hazard,fresh,29,1,0,0,0,0,1,0,0,0,1,0,Tony -> Alex
+hazard,fresh,30,0,0,0,0,0,0,0,0,0,1,0,Will -> Paul
+hazard,fresh,30,1,0,0,0,0,1,0,1,0,1,0,Will -> Paul
+hazard,fresh,31,0,0,0,0,0,1,0,1,0,1,0,Luke -> Steve
+hazard,fresh,31,1,0,0,0,0,0,0,0,0,1,0,Luke -> Steve
+shuffled,long,0,0,0,0,0,0,0,0,0,0,1,0,Alex -> Steve
+shuffled,long,0,1,0,0,0,0,1,0,1,0,1,0,Alex -> Steve
+shuffled,long,0,2,0,0,0,0,0,0,1,0,1,0,Alex -> Steve
+shuffled,long,0,3,0,0,0,0,1,0,0,0,1,0,Alex -> Steve
+shuffled,long,1,0,0,0,0,0,0,0,1,0,1,0,Matt -> John
+shuffled,long,1,1,0,0,0,0,1,0,0,0,1,0,Matt -> John
+shuffled,long,1,2,0,0,0,0,0,0,0,0,1,0,Matt -> John
+shuffled,long,1,3,0,0,0,0,1,0,1,0,1,0,Matt -> George
+shuffled,long,2,0,0,0,0,0,1,0,0,0,1,0,Kate -> James
+shuffled,long,2,1,0,0,0,0,0,0,1,0,1,0,Kate -> James
+shuffled,long,2,2,0,0,0,0,1,0,1,0,1,0,Kate -> James
+shuffled,long,2,3,0,0,0,0,0,0,0,0,1,0,Kate -> James
+shuffled,long,3,0,0,0,0,0,0,0,1,0,1,0,Bob -> Fred
+shuffled,long,3,1,0,0,0,0,1,0,0,0,1,0,Bob -> Fred
+shuffled,long,3,2,0,0,0,0,0,0,0,0,1,0,Bob -> Fred
+shuffled,long,3,3,0,0,0,0,1,0,1,0,1,0,Bob -> Fred
+shuffled,long,4,0,0,0,0,0,1,0,0,0,1,0,Anna -> Ben
+shuffled,long,4,1,0,0,0,0,0,0,1,0,1,0,Anna -> Ben
+shuffled,long,4,2,0,0,0,0,1,0,1,0,1,0,Anna -> Ben
+shuffled,long,4,3,0,0,0,0,0,0,0,0,1,0,Anna -> Ben
+shuffled,long,5,0,0,0,0,0,1,0,1,0,1,0,Alex -> Nick
+shuffled,long,5,1,0,0,0,0,1,0,0,0,1,0,Nick -> Alex
+shuffled,long,5,2,0,0,0,0,1,0,0,0,1,0,Alex -> Nick
+shuffled,long,5,3,0,0,0,0,1,0,1,0,1,0,Nick -> Alex
+shuffled,long,6,0,0,0,0,0,0,0,0,0,1,0,Joe -> Frank
+shuffled,long,6,1,0,0,0,0,1,0,1,0,1,0,Joe -> Frank
+shuffled,long,6,2,0,0,0,0,0,0,1,0,1,0,Joe -> Frank
+shuffled,long,6,3,0,0,0,0,1,0,0,0,1,0,Joe -> Frank
+shuffled,long,7,0,0,0,0,0,0,0,1,0,1,0,Will -> Kate
+shuffled,long,7,1,0,0,0,0,1,0,0,0,1,0,Will -> Kate
+shuffled,long,7,2,0,0,0,0,0,0,0,0,1,0,Will -> Kate
+shuffled,long,7,3,0,0,0,0,1,0,1,0,1,0,Will -> Kate
+shuffled,long,8,0,0,0,0,0,1,0,0,0,1,0,Scott -> John
+shuffled,long,8,1,0,0,0,0,0,0,1,0,1,0,Scott -> John
+shuffled,long,8,2,0,0,0,0,1,0,1,0,1,0,Scott -> John
+shuffled,long,8,3,0,0,0,0,0,0,0,0,1,0,Scott -> John
+shuffled,long,9,0,0,0,0,0,0,0,1,0,1,0,Bob -> Jack
+shuffled,long,9,1,0,0,0,0,1,0,0,0,1,0,Bob -> Jack
+shuffled,long,9,2,0,0,0,0,0,0,0,0,1,0,Bob -> Jack
+shuffled,long,9,3,0,0,0,0,1,0,1,0,1,0,Bob -> Jack
+shuffled,long,10,0,0,0,0,0,0,0,0,0,1,0,Paul -> B
+shuffled,long,10,1,0,0,0,0,1,0,1,0,1,0,Paul -> B
+shuffled,long,10,2,0,0,0,0,0,0,1,0,1,0,Paul -> B
+shuffled,long,10,3,0,0,0,0,1,0,0,0,1,0,Paul -> B
+shuffled,long,11,0,0,0,0,0,0,0,1,0,1,0,Chris -> Adam
+shuffled,long,11,1,0,0,0,0,1,0,0,0,1,0,Chris -> Adam
+shuffled,long,11,2,0,0,0,0,0,0,0,0,1,0,Chris -> Adam
+shuffled,long,11,3,0,0,0,0,1,0,1,0,1,0,Chris -> B
+shuffled,long,12,0,0,0,0,0,0,0,0,0,1,0,Ann -> B
+shuffled,long,12,1,0,0,0,0,1,0,1,0,1,0,Ann -> B
+shuffled,long,12,2,0,0,0,0,0,0,1,0,1,0,Ann -> B
+shuffled,long,12,3,0,0,0,0,1,0,0,0,1,0,Ann -> B
+shuffled,long,13,0,0,0,0,0,1,0,1,0,1,0,Eric -> Scott
+shuffled,long,13,1,0,0,0,0,0,0,0,0,1,0,Eric -> Scott
+shuffled,long,13,2,0,0,0,0,1,0,0,0,1,0,Eric -> Scott
+shuffled,long,13,3,0,0,0,0,0,0,1,0,1,0,Eric -> Scott
+shuffled,long,14,0,0,0,0,0,1,0,0,0,1,0,Joe -> Tim
+shuffled,long,14,1,0,0,0,0,0,0,1,0,1,0,Joe -> Tim
+shuffled,long,14,2,0,0,0,0,1,0,1,0,1,0,Joe -> Tim
+shuffled,long,14,3,0,0,0,0,0,0,0,0,1,0,Joe -> Tim
+shuffled,long,15,0,0,0,0,0,0,0,1,0,1,0,Chris -> John
+shuffled,long,15,1,0,0,0,0,1,0,0,0,1,0,Chris -> John
+shuffled,long,15,2,0,0,0,0,0,0,0,0,1,0,Chris -> John
+shuffled,long,15,3,0,0,0,0,1,0,1,0,1,0,Chris -> John
+shuffled,long,16,0,0,0,0,0,0,0,0,0,1,0,Rose -> B
+shuffled,long,16,1,0,0,0,0,1,0,1,0,1,0,Rose -> B
+shuffled,long,16,2,0,0,0,0,0,0,1,0,1,0,Rose -> B
+shuffled,long,16,3,0,0,0,0,1,0,0,0,1,0,Rose -> B
+shuffled,long,17,0,0,0,0,0,0,0,1,0,1,0,Grace -> Peter
+shuffled,long,17,1,0,0,0,0,1,0,0,0,1,0,Grace -> Peter
+shuffled,long,17,2,0,0,0,0,0,0,0,0,1,0,Grace -> Peter
+shuffled,long,17,3,0,0,0,0,1,0,1,0,1,0,Grace -> Peter
+shuffled,long,18,0,0,0,0,0,1,0,0,0,1,0,Tony -> Alice
+shuffled,long,18,1,0,0,0,0,0,0,1,0,1,0,Tony -> Alice
+shuffled,long,18,2,0,0,0,0,1,0,1,0,1,0,Tony -> Alice
+shuffled,long,18,3,0,0,0,0,0,0,0,0,1,0,Tony -> Alice
+shuffled,long,19,0,0,0,0,0,0,0,1,0,1,0,Fred -> Lee
+shuffled,long,19,1,0,0,0,0,1,0,0,0,1,0,Fred -> Lee
+shuffled,long,19,2,0,0,0,0,0,0,0,0,1,0,Fred -> Lee
+shuffled,long,19,3,0,0,0,0,1,0,1,0,1,0,Fred -> Lee
+shuffled,long,20,0,0,0,0,0,0,0,0,0,1,0,Luke -> Bob
+shuffled,long,20,1,0,0,0,0,1,0,1,0,1,0,Luke -> Bob
+shuffled,long,20,2,0,0,0,0,0,0,1,0,1,0,Luke -> Bob
+shuffled,long,20,3,0,0,0,0,1,0,0,0,1,0,Luke -> Bob
+shuffled,long,21,0,0,0,0,0,0,0,1,0,1,0,Rose -> B
+shuffled,long,21,1,0,0,0,0,1,0,0,0,1,0,Rose -> B
+shuffled,long,21,2,0,0,0,0,0,0,0,0,1,0,Rose -> B
+shuffled,long,21,3,0,0,0,0,1,0,1,0,1,0,Rose -> B
+shuffled,long,22,0,0,0,0,0,0,0,0,0,1,0,Eric -> B
+shuffled,long,22,1,0,0,0,0,1,0,1,0,1,0,Eric -> B
+shuffled,long,22,2,0,0,0,0,0,0,1,0,1,0,Eric -> B
+shuffled,long,22,3,0,0,0,0,1,0,0,0,1,0,Eric -> B
+shuffled,long,23,0,0,0,0,0,0,0,1,0,1,0,Mark -> John
+shuffled,long,23,1,0,0,0,0,1,0,0,0,1,0,Mark -> John
+shuffled,long,23,2,0,0,0,0,0,0,0,0,1,0,Mark -> John
+shuffled,long,23,3,0,0,0,0,1,0,1,0,1,0,Mark -> John
+shuffled,uniform8,0,0,0,0,0,0,0,0,1,0,0,0,Will 71
+shuffled,uniform8,0,1,0,0,0,0,1,0,1,0,0,0,Will 71
+shuffled,uniform8,1,0,0,0,0,0,1,0,1,0,1,0,Bob -> Steve
+shuffled,uniform8,1,1,0,0,0,0,0,0,1,0,1,0,Bob -> Steve
+shuffled,uniform8,2,0,0,0,0,0,0,0,1,0,1,0,Rose -> B
+shuffled,uniform8,2,1,0,0,0,0,1,0,1,0,1,0,Rose -> B
+shuffled,uniform8,3,0,0,0,0,0,0,0,1,0,1,0,Bill -> John
+shuffled,uniform8,3,1,0,0,0,0,1,0,1,0,1,0,Bill -> John
+shuffled,uniform8,4,0,0,0,0,0,1,0,1,0,1,0,Luke -> Tom
+shuffled,uniform8,4,1,0,0,0,0,0,0,1,0,1,0,Luke -> Tom
+shuffled,uniform8,5,0,0,0,0,0,1,0,1,0,1,0,Dave -> Kate
+shuffled,uniform8,5,1,0,0,0,0,0,0,1,0,1,0,Dave -> Kate
+shuffled,uniform8,6,0,0,0,0,0,1,0,1,0,1,0,Lee -> Bill
+shuffled,uniform8,6,1,0,0,0,0,0,0,1,0,1,0,Lee -> Bill
+shuffled,uniform8,7,0,0,0,0,0,1,0,1,0,1,0,Ann -> Bob
+shuffled,uniform8,7,1,0,0,0,0,0,0,1,0,1,0,Ann -> Bob
+shuffled,uniform8,8,0,0,0,0,0,1,0,1,0,1,0,Jack -> Scott
+shuffled,uniform8,8,1,0,0,0,0,0,0,1,0,1,0,Jack -> Scott
+shuffled,uniform8,9,0,0,0,0,0,0,0,1,0,1,0,David -> Amy
+shuffled,uniform8,9,1,0,0,0,0,1,0,1,0,1,0,David -> Amy
+shuffled,uniform8,10,0,0,0,0,0,0,0,1,0,1,0,Bill -> James
+shuffled,uniform8,10,1,0,0,0,0,1,0,1,0,1,0,Bill -> James
+shuffled,uniform8,11,0,0,0,0,0,0,0,1,0,1,0,Lee -> B
+shuffled,uniform8,11,1,0,0,0,0,1,0,1,0,1,0,Lee -> B
+shuffled,uniform8,12,0,0,0,0,0,0,0,1,0,1,0,Mark -> Jack
+shuffled,uniform8,12,1,0,0,0,0,1,0,1,0,1,0,Mark -> Jack
+shuffled,uniform8,13,0,0,0,0,0,0,0,1,0,1,0,Luke -> Bill
+shuffled,uniform8,13,1,0,0,0,0,1,0,1,0,1,0,Luke -> Bill
+shuffled,uniform8,14,0,0,0,0,0,0,0,1,0,1,0,Adam -> Peter
+shuffled,uniform8,14,1,0,0,0,0,1,0,1,0,1,0,Adam -> Peter
+shuffled,uniform8,15,0,0,0,0,0,0,0,1,0,1,0,Luke -> John
+shuffled,uniform8,15,1,0,0,0,0,1,0,1,0,1,0,Luke -> John
+shuffled,uniform8,16,0,0,0,0,0,1,0,1,0,1,0,Harry -> Bill
+shuffled,uniform8,16,1,0,0,0,0,0,0,1,0,1,0,Harry -> Bill
+shuffled,uniform8,17,0,0,0,0,0,0,0,1,0,1,0,Dave -> John
+shuffled,uniform8,17,1,0,0,0,0,1,0,1,0,1,0,Dave -> John
+shuffled,uniform8,18,0,0,0,0,0,0,0,1,0,1,0,Tom -> Anna
+shuffled,uniform8,18,1,0,0,0,0,1,0,1,0,1,0,Tom -> John
+shuffled,uniform8,19,0,0,0,0,0,0,0,1,0,1,0,Tom -> Nick
+shuffled,uniform8,19,1,0,0,0,0,1,0,1,0,1,0,Tom -> Nick
+shuffled,uniform8,20,0,0,0,0,0,1,0,1,0,1,0,Mary -> Paul
+shuffled,uniform8,20,1,0,0,0,0,0,0,1,0,1,0,Mary -> Paul
+shuffled,uniform8,21,0,0,0,0,0,1,0,1,0,0,0,Ron < B
+shuffled,uniform8,21,1,0,0,0,0,0,0,1,0,0,0,Ron < B
+shuffled,uniform8,22,0,0,0,0,0,1,0,1,0,1,0,Luke -> Peter
+shuffled,uniform8,22,1,0,0,0,0,0,0,1,0,1,0,Luke -> Peter
+shuffled,uniform8,23,0,0,0,0,0,0,0,1,0,0,0,Max John
+shuffled,uniform8,23,1,0,0,0,0,1,0,1,0,0,0,Max John
+shuffled,uniform8,24,0,0,0,0,0,1,0,1,0,1,0,Max -> Tom
+shuffled,uniform8,24,1,0,0,0,0,0,0,1,0,1,0,Max -> Tom
+shuffled,uniform8,25,0,0,0,0,0,0,0,1,0,1,0,Ann -> Alice
+shuffled,uniform8,25,1,0,0,0,0,1,0,1,0,1,0,Ann -> Alice
+shuffled,uniform8,26,0,0,0,0,0,0,0,1,0,1,0,Lee -> Lisa
+shuffled,uniform8,26,1,0,0,0,0,1,0,1,0,1,0,Lee -> Lisa
+shuffled,uniform8,27,0,0,0,0,0,1,0,1,0,1,0,Alice -> Carol
+shuffled,uniform8,27,1,0,0,0,0,0,0,1,0,1,0,Alice -> Carol
+shuffled,uniform8,28,0,0,0,0,0,0,0,1,0,1,0,Rick -> B
+shuffled,uniform8,28,1,0,0,0,0,1,0,1,0,1,0,Rick -> B
+shuffled,uniform8,29,0,0,0,0,0,1,0,1,0,1,0,Lou -> Alex
+shuffled,uniform8,29,1,0,0,0,0,0,0,1,0,1,0,Lou -> Alex
+shuffled,uniform8,30,0,0,0,0,0,1,0,1,0,1,0,Jack -> Bob
+shuffled,uniform8,30,1,0,0,0,0,0,0,1,0,1,0,Jack -> Bob
+shuffled,uniform8,31,0,0,0,0,0,0,0,1,0,1,0,Nick -> Bill
+shuffled,uniform8,31,1,0,0,0,0,1,0,1,0,1,0,Nick -> Bill
+shuffled,fresh,0,0,0,0,0,0,1,0,0,0,1,0,Sam -> John
+shuffled,fresh,0,1,0,0,0,0,0,0,1,0,1,0,Sam -> John
+shuffled,fresh,1,0,0,0,0,0,0,0,1,0,1,0,Lee -> B
+shuffled,fresh,1,1,0,0,0,0,1,0,0,0,1,0,Lee -> John
+shuffled,fresh,2,0,0,0,0,0,1,0,0,0,1,0,Peter -> David
+shuffled,fresh,2,1,0,0,0,0,0,0,1,0,1,0,Peter -> David
+shuffled,fresh,3,0,0,0,0,0,1,0,1,0,1,0,Mary -> John
+shuffled,fresh,3,1,0,0,0,0,0,0,0,0,1,0,Mary -> John
+shuffled,fresh,4,0,0,0,0,0,1,0,0,0,1,0,Grace -> Ben
+shuffled,fresh,4,1,0,0,0,0,0,0,1,0,1,0,Grace -> Ben
+shuffled,fresh,5,0,0,0,0,0,0,0,1,0,1,0,Joe -> Joe
+shuffled,fresh,5,1,0,0,0,0,1,0,0,0,1,0,Joe -> Joe
+shuffled,fresh,6,0,0,0,0,0,1,0,0,0,1,0,Max -> Tim
+shuffled,fresh,6,1,0,0,0,0,0,0,1,0,1,0,Max -> Tim
+shuffled,fresh,7,0,0,0,0,0,1,0,1,0,1,0,Fred -> Lee
+shuffled,fresh,7,1,0,0,0,0,0,0,0,0,1,0,Fred -> Lee
+shuffled,fresh,8,0,0,0,0,0,1,0,0,0,1,0,Carl -> Bob
+shuffled,fresh,8,1,0,0,0,0,0,0,1,0,1,0,Carl -> Bob
+shuffled,fresh,9,0,0,0,0,0,0,0,1,0,1,0,Rose -> B
+shuffled,fresh,9,1,0,0,0,0,1,0,0,0,1,0,Rose -> B
+shuffled,fresh,10,0,0,0,0,0,0,0,0,0,1,0,Mary -> John
+shuffled,fresh,10,1,0,0,0,0,1,0,1,0,1,0,Mary -> John
+shuffled,fresh,11,0,0,0,0,0,0,0,1,0,1,0,Peter -> John
+shuffled,fresh,11,1,0,0,0,0,1,0,0,0,1,0,Peter -> John
+shuffled,fresh,12,0,0,0,0,0,1,0,0,0,1,0,Jim -> Ben
+shuffled,fresh,12,1,0,0,0,0,0,0,1,0,1,0,Jim -> Ben
+shuffled,fresh,13,0,0,0,0,0,0,0,1,0,1,0,Brad -> Mary
+shuffled,fresh,13,1,0,0,0,0,1,0,0,0,1,0,Brad -> Mary
+shuffled,fresh,14,0,0,0,0,0,1,0,0,0,1,0,Emma -> Tom
+shuffled,fresh,14,1,0,0,0,0,0,0,1,0,1,0,Emma -> Tom
+shuffled,fresh,15,0,0,0,0,0,1,0,1,0,1,0,Chris -> B
+shuffled,fresh,15,1,0,0,0,0,0,0,0,0,1,0,Chris -> B
+shuffled,fresh,16,0,0,0,0,0,0,0,0,0,1,0,Mike -> James
+shuffled,fresh,16,1,0,0,0,0,1,0,1,0,1,0,Mike -> James
+shuffled,fresh,17,0,0,0,0,0,0,0,1,0,1,0,Grace -> Frank
+shuffled,fresh,17,1,0,0,0,0,1,0,0,0,1,0,Grace -> Frank
+shuffled,fresh,18,0,0,0,0,0,1,0,0,0,1,0,Fred -> Joe
+shuffled,fresh,18,1,0,0,0,0,0,0,1,0,1,0,Fred -> Joe
+shuffled,fresh,19,0,0,0,0,0,1,0,1,0,1,0,Fred -> Bob
+shuffled,fresh,19,1,0,0,0,0,0,0,0,0,1,0,Fred -> Bob
+shuffled,fresh,20,0,0,0,0,0,0,0,0,0,1,0,Amy -> James
+shuffled,fresh,20,1,0,0,0,0,1,0,1,0,1,0,Amy -> James
+shuffled,fresh,21,0,0,0,0,0,0,0,1,0,1,0,Steve -> Frank
+shuffled,fresh,21,1,0,0,0,0,1,0,0,0,1,0,Steve -> Frank
+shuffled,fresh,22,0,0,0,0,0,0,0,0,0,0,0,Dave < Brad
+shuffled,fresh,22,1,0,0,0,0,1,0,1,0,0,0,Dave < Brad
+shuffled,fresh,23,0,0,0,0,0,0,0,1,0,1,0,Rose -> Emma
+shuffled,fresh,23,1,0,0,0,0,1,0,0,0,1,0,Rose -> Emma
+shuffled,fresh,24,0,0,0,0,0,1,0,0,0,1,0,Luke -> Adam
+shuffled,fresh,24,1,0,0,0,0,0,0,1,0,1,0,Luke -> Adam
+shuffled,fresh,25,0,0,0,0,0,1,0,1,0,1,0,Will -> B
+shuffled,fresh,25,1,0,0,0,0,0,0,0,0,1,0,Will -> B
+shuffled,fresh,26,0,0,0,0,0,0,0,0,0,1,0,Sam -> David
+shuffled,fresh,26,1,0,0,0,0,1,0,1,0,1,0,Sam -> David
+shuffled,fresh,27,0,0,0,0,0,0,0,1,0,1,0,David -> Will
+shuffled,fresh,27,1,0,0,0,0,1,0,0,0,1,0,David -> David
+shuffled,fresh,28,0,0,0,0,0,1,0,0,0,1,0,Kate -> Tony
+shuffled,fresh,28,1,0,0,0,0,0,0,1,0,1,0,Kate -> Tony
+shuffled,fresh,29,0,0,0,0,0,0,0,1,0,1,0,Tony -> Alex
+shuffled,fresh,29,1,0,0,0,0,1,0,0,0,1,0,Tony -> Alex
+shuffled,fresh,30,0,0,0,0,0,0,0,0,0,1,0,Will -> Mike
+shuffled,fresh,30,1,0,0,0,0,1,0,1,0,1,0,Will -> Mike
+shuffled,fresh,31,0,0,0,0,0,1,0,1,0,1,0,Luke -> Jane
+shuffled,fresh,31,1,0,0,0,0,0,0,0,0,1,0,Luke -> Jane

@@ -1,0 +1,10 @@
+model,set,questions,strict_full,strict_walk,full,walk,first,two_edges,want_eight,full_eight,arrows,capped
+zero,long,96,20,40,31,63,48,82,48,11,34,6
+zero,fresh,64,17,33,26,51,32,64,32,9,22,0
+zero,uniform8,64,1,2,9,19,32,51,64,9,43,6
+hazard,long,96,0,0,0,0,48,0,48,0,96,0
+hazard,fresh,64,0,0,0,0,32,0,32,0,62,0
+hazard,uniform8,64,0,0,0,0,32,0,64,0,64,0
+shuffled,long,96,0,0,0,0,50,0,48,0,96,0
+shuffled,fresh,64,0,0,0,0,32,0,32,0,62,0
+shuffled,uniform8,64,0,0,0,0,32,0,64,0,58,0
