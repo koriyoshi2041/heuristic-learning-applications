@@ -1,0 +1,2 @@
+# Offline verification requires Python 3.10+ and the standard library.
+# Optional plotting, training and simulation dependencies are described in DATA.md and case notes.
