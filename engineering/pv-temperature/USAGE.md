@@ -27,3 +27,22 @@ Bars use the available test months in each year on the fixed rack.
 各柱使用固定架在该年有记录的测试月份。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, cc, NumPy, pandas, SciPy, pyarrow, scikit-learn. The first two scripts verify SSRC02–07 and SSRC09 at the [pinned EPRI revision](https://github.com/epri-dev/PV-Subhourly-Clipping/tree/96a40ee82bbe25f580f186f2ac99368e8a2e42bf) and produce `panels.npz` for all three solar cases. The next four fit the models, evaluate each year and rebuild `summary.csv` with day-level bootstrap intervals.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, cc, NumPy, pandas, SciPy, pyarrow, scikit-learn。前两个脚本校验[EPRI指定版本](https://github.com/epri-dev/PV-Subhourly-Clipping/tree/96a40ee82bbe25f580f186f2ac99368e8a2e42bf)的SSRC02至07和SSRC09，为三个光伏实验生成共用的`panels.npz`。后四个脚本拟合模型、逐年评估，生成带逐日自助法区间的`summary.csv`。
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+cd pv
+python3 -B fetch.py
+python3 -B prep.py
+python3 -B thermal.py
+python3 -B select_form.py
+python3 -B evaluate.py
+python3 -B axes.py
+cd ..
+python3 -B check.py
+```
