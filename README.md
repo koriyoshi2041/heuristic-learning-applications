@@ -2,6 +2,14 @@
 
 # Heuristic learning in experiments
 
+![A pelican dives above the mountains at sunset. Pixels from its red pencil turn into swimming creatures on a path around the Moon.](figures/pelican.png)
+
+We use heuristics to design machines, build artificial life and predict natural phenomena. We also study how models learn new rules from examples. [Explore 128 experiments in six areas](EXPERIMENTS.md).
+
+[A cellular computer](life/pulse-computer/USAGE.md) · [Ten-day wind](science/wind-history/USAGE.md) · [A lunar clock](inventions/moon/USAGE.md) · [Online bin packing](science/bin-packing/USAGE.md)
+
+## Can two cams write a letter?
+
 Two rotating cams can draw the letter B. One moves the pen sideways, the other moves it up and down. What shape should we cut into each disk?
 
 [![The simulated letter B, its two cam profiles and the error across 26 letters](inventions/writer/figure.png)](inventions/writer/USAGE.md)

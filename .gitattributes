@@ -1,0 +1,7 @@
+# Preserve exact bytes for the archive and its recorded SHA-256 checksums.
+* -text
+*.png binary
+*.npz binary
+*.gz binary
+*.glb binary
+*.3mf binary

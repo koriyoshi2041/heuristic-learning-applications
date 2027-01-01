@@ -2,6 +2,14 @@
 
 # 启发式学习实验
 
+![一只鹈鹕掠过落日下的群山，用红笔画出月球轨道，笔尖的像素变成游动的人工生命。](figures/pelican.png)
+
+我们用启发式设计机器、构造人工生命、预测自然现象，也研究模型怎样从例子里学到新的规则。[浏览六个方向的128个实验](EXPERIMENTS.zh-CN.md)。
+
+[会计算的人工生命](life/pulse-computer/USAGE.md) · [十天风场预报](science/wind-history/USAGE.md) · [机械月相仪](inventions/moon/USAGE.md) · [在线装箱](science/bin-packing/USAGE.md)
+
+## 两片凸轮能写字吗？
+
 两片转动的凸轮就能写出字母B。一片管笔尖左右移动，另一片管上下移动。两片凸轮的轮廓该怎么画？
 
 [![仿真写出的字母B、两片凸轮的轮廓与26个字母的误差](inventions/writer/figure.png)](inventions/writer/USAGE.md)

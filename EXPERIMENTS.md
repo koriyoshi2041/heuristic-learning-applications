@@ -4,7 +4,7 @@
 
 [Invention and design](#invention-and-design) · [Artificial life](#artificial-life) · [Scientific prediction](#scientific-prediction) · [Engineering experiments](#engineering-experiments) · [Planetary environments](#planetary-environments) · [Learning from examples](#learning-from-examples)
 
-Open a title for the method and checks, a figure for the full image, or a commit for the original files.
+Open a title for the method and checks, a figure for the full image, or a commit for the original files. The experiment pages include later comparisons and verification records.
 
 ## Invention and design
 
