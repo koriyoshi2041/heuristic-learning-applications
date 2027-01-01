@@ -1,0 +1,8 @@
+layout,cells,fraction,edge_components,corner_components,unattached_to_supports,corners,between_components,rigid_modes_shared,supports_present,missing_top_edges,missing_top_nodes,articulation_cells,single_edge_bridges
+center,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,24,24
+mean,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,22,22
+power,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,44,44
+guarded,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,0,0
+repair,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,0,0
+firm,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,0,0
+balanced,1382,0.39988425925925924,1,1,0,0,0,0,1,0,0,0,0
