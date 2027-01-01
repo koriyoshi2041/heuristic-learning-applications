@@ -4,6 +4,8 @@
 
 ![夕阳下，一只鹈鹕用红笔画出月球轨道，笔尖的像素变成游动的人工生命。](figures/pelican.png)
 
+我们在不同领域做了许多启发式学习实验，希望这些尝试也能给大家带来一点启发。
+
 ## 从在线装箱到食物网
 
 [![A 在线装箱，B 纽结签名，C 人类选择，D 食物网中的缺失连接](figures/algorithms.png)](figures/algorithms.png)

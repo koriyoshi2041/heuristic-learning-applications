@@ -4,6 +4,8 @@
 
 ![A pelican dives over the mountains at sunset, drawing an orbit around the Moon. Pixels from its pencil turn into swimming creatures.](figures/pelican.png)
 
+We’ve explored heuristic learning across many fields, and we hope these experiments spark a few ideas of your own.
+
 ## From packing bins to reconstructing food webs
 
 [![A. Online packing. B. Knot signatures. C. Human choices. D. Missing links in food webs.](figures/algorithms.png)](figures/algorithms.png)
