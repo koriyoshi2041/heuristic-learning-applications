@@ -1,0 +1,11 @@
+group,columns,n,IN_start_deg,IN_end_deg,locked_deg,OUT_start_deg,OUT_end_deg,scan
+even,0 2 4 6,4,355,359,3,2,6,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+odd,1 3 5,3,354,358,5,3,7,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+seventh,7,1,174,178,185,3,7,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+even,0 2 4 6,4,67,71,3,74,78,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+odd,1 3 5,3,66,70,40,110,114,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+seventh,7,1,66,70,40,110,114,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+even,0 2 4 6,4,175,179,3,182,186,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+odd,1 3 5,3,174,178,5,183,187,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+odd,1 3 5,3,246,250,5,255,259,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231
+even,0 2 4 6,4,247,251,38,289,293,https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf#page=231

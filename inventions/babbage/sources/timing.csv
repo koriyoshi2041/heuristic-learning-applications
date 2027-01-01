@@ -1,0 +1,5 @@
+part,action,first_start_deg,first_end_deg,second_start_deg,second_end_deg
+figure_wheels,give_off,6,66,186,246
+carry_axes,rotate_twice,74,178,254,358
+carry_levers,carry_window,81,168,261,348
+figure_wheels,restore,114,174,294,354
