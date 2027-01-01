@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指数函数的第十五位</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.62 Arial,"PingFang SC",sans-serif;color:#122c3c;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:22px 26px 30px}
+header,.controls,.entry,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 4px;line-height:1.3}h2{font-size:18px;margin:0}small,.note{font-size:13px;color:#526e7d}
+select,button,input{font:inherit;color:inherit;background:white;border:1px solid #bbced7;border-radius:5px;padding:6px 10px;cursor:pointer}
+button:hover{background:#eaf2f6}input{accent-color:#00675d;flex:1;min-width:80px;padding:0}output{font:bold 18px/1.4 monospace}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);gap:26px;margin-top:18px;padding-top:18px;border-top:1px solid #cbdbe3}
+canvas{width:100%;height:clamp(260px,38vh,400px);display:block;touch-action:pan-y;cursor:crosshair}
+aside{padding-left:22px;border-left:1px solid #cbdbe3}.old{color:#af4317}.new{color:#00675d}.entry{padding:8px 0;border-bottom:1px solid #dae4ea}
+.entry b{font-size:19px}.big{font-weight:700;font-size:31px;color:#00675d;line-height:1.4}
+#graph{margin-top:10px}pre{font:14px/1.68 ui-monospace,Menlo,monospace;padding:9px 14px;margin:10px 0;background:#f2f6f7;border-left:3px solid #155f8c;white-space:pre-wrap;overflow-wrap:anywhere}
+#numbers{border-collapse:collapse;margin-top:15px;width:100%}td{border-top:1px solid #d1e0e5;padding:8px 2px}td:last-child{text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+summary{cursor:pointer;color:#155f8c}.note{margin-top:10px}p{margin:9px 0}
+@media(max-width:860px){main{padding:14px}.grid{display:block}.controls{gap:6px}aside{margin-top:18px;padding:12px 0 0;border:0;border-top:1px solid #cbdbe3}h1{font-size:22px}select,button{padding:5px 7px}td:last-child{font-size:12px}.row{gap:5px}canvas{height:250px}}
+</style></head><body><main>
+<header><div><h1>十步算出 2<sup>x</sup></h1><div class="note">保留每一步加、减、乘、除，只改五个常数。拖动竖线，看小数点后哪些数字变了。</div></div>
+<div class="controls"><select id="n" aria-label="运算次数"><option value="10">10 步</option><option value="9">9 步</option><option value="8">8 步</option><option value="7">7 步</option></select>
+<select id="kind" aria-label="常数精度"><option value="0">论文十进制常数</option><option value="1">双精度常数</option></select></div></header>
+<div class="grid"><div><div class="row"><h2>相对误差 <small id="scale"></small></h2><span><b class="old">┄ 公开公式</b>　<b class="new">━ 新常数</b></span></div>
+<canvas id="graph" aria-label="两条误差曲线，高于零表示计算结果偏大"></canvas>
+<div class="row"><output id="value"></output><input type="range" id="x" value="1171" min="0" max="10000" aria-label="输入值"><button id="jump">下一个峰</button></div>
+<table id="numbers"></table><div class="note">读数用70位定点数重算，显示小数点后19位。零点取右极限。曲线画的是相对误差，正数偏大，负数偏小。</div>
+</div><aside>
+<h2>全区间最大相对误差</h2><div class="entry old">原公式 <b id="a"></b></div><div class="entry new">改常数后 <b id="b"></b></div>
+<p>最大误差下降 <span class="big" id="gain"></span></p><p id="explain"></p>
+<pre id="formula"></pre><details><summary>展开这五个新常数</summary><pre id="constants"></pre></details>
+<p class="note" id="machine"></p>
+</aside></div></main>
+<script>
+const [P,B,M]=[{"ref7": {"name": "ref7", "p": 1, "c": ["90.500418999822784", "237.4188094069423", "-31.36503547149854", "62.73011283808836", "0.9999999991613342"]}, "fit7": {"name": "fit7", "p": 1, "c": ["90.49393201711106798981755201686806020384940036521459716", "237.3786408807571559542187720003683922755346731287218645", "-31.36279045332221243062224560034522839495575762506418033", "62.72561581307705720954245197743874722998588950035170943", "0.9999999994363861016496373613826475329520112896253921833"]}, "ref8": {"name": "ref8", "p": 2, "c": ["361.59742194279426", "947.16279416218413", "-62.660057097633249", "125.32011684077629", "0.99999999999334788"]}, "fit8": {"name": "fit8", "p": 2, "c": ["361.5909397813992986410248086617937907084672028300615246", "947.1224429082471021740374783869524029077187415605721904", "-62.65893403594863534725422847514655974458244884744640074", "125.3178702758456480063985026242264190078719393428379883", "0.999999999995531475375778109110763912893172901145666994"]}, "ref9": {"name": "ref9", "p": 4, "c": ["1445.9842709817003", "3786.1251186399709", "-125.28498998901401", "-250.56998014383566", "-0.99999999999994771"]}, "fit9": {"name": "fit9", "p": 4, "c": ["1445.977789788140297980071693251403634575822912747580895", "3786.08471953151226959666877597417603872989965975690131", "-125.2844284499417574437920209612709089155659645958485864", "-250.5688570379739706089043225795929634757015255927465452", "-0.9999999999999649631266653716881526137774589092786107207"]}, "ref10": {"name": "ref10", "p": 8, "c": ["5783.5330096027765", "15141.981176922711", "-250.55247494972059", "501.10494991027866", "0.99999999999999956"]}, "fit10": {"name": "fit10", "p": 8, "c": ["5783.524908925237438387084303608955361210176540614207006", "15141.93066626961480268085902107543980972143597193849794", "-250.552124015697049545477539975758634609402554961315613", "501.1042480400301044859017106024589550079391724045291273", "0.9999999999999997260277892279735353248158837327900827518"]}, "binaryRef7": {"name": "binaryRef7", "p": 1, "c": ["90.50041899982278437164495699107646942138671875", "237.418809406942301620802027173340320587158203125", "-31.365035471498540431412038742564618587493896484375", "62.73011283808835969466599635779857635498046875", "0.9999999991613341965290828738943673670291900634765625"]}, "rounded7": {"name": "rounded7", "p": 1, "c": ["90.49393201732209490728564560413360595703125", "237.378640882061773709210683591663837432861328125", "-31.362790453395209766540574491955339908599853515625", "62.72561581322336365929004386998713016510009765625", "0.99999999943638606669793489345465786755084991455078125"]}, "binaryRef8": {"name": "binaryRef8", "p": 2, "c": ["361.59742194279425575587083585560321807861328125", "947.16279416218412734451703727245330810546875", "-62.66005709763324915684279403649270534515380859375", "125.3201168407762935430582729168236255645751953125", "0.99999999999334787670335344955674372613430023193359375"]}, "rounded8": {"name": "rounded8", "p": 2, "c": ["361.59093979059042567314463667571544647216796875", "947.1224429654383811794104985892772674560546875", "-62.6589340375409307171139516867697238922119140625", "125.317870279031097879851586185395717620849609375", "0.99999999999553146334818620744044892489910125732421875"]}, "binaryRef9": {"name": "binaryRef9", "p": 4, "c": ["1445.984270981700319680385291576385498046875", "3786.12511863997087857569567859172821044921875", "-125.284989989014007960577146150171756744384765625", "-250.569980143835664421203546226024627685546875", "-0.99999999999994770849554015512694604694843292236328125"]}, "rounded9": {"name": "rounded9", "p": 4, "c": ["1445.97779432240849928348325192928314208984375", "3786.08474779205198501585982739925384521484375", "-125.284428842793289504697895608842372894287109375", "-250.5688578237035244455910287797451019287109375", "-0.999999999999964916952421845053322613239288330078125"]}, "binaryRef10": {"name": "binaryRef10", "p": 8, "c": ["5783.5330096027764739119447767734527587890625", "15141.981176922710801591165363788604736328125", "-250.552474949720590302604250609874725341796875", "501.10494991027866262811585329473018646240234375", "0.999999999999999555910790149937383830547332763671875"]}, "rounded10": {"name": "rounded10", "p": 8, "c": ["5783.52424288112160866148769855499267578125", "15141.92651333994217566214501857757568359375", "-250.552095161653795685197110287845134735107421875", "501.10419033170154534673201851546764373779296875", "0.9999999999999997779553950749686919152736663818359375"]}}, {"ref7": 8.386658e-10, "fit7": 5.636138983504031e-10, "ref8": 1.330423999995575e-11, "fit8": 8.937049248424581e-12, "ref9": 2.091599999999836e-13, "fit9": 1.4014749333851607e-13, "ref10": 3.5199999999999945e-15, "fit10": 2.1917776861764116e-15, "binaryRef7": 8.386658034709171e-10, "rounded7": 5.636139333020651e-10, "binaryRef8": 1.330424659324885e-11, "rounded8": 8.937073303607618e-12, "binaryRef9": 2.0916601783936308e-13, "rounded9": 1.403321903126124e-13, "binaryRef10": 3.5527136788004954e-15, "rounded10": 2.227929194979204e-15}, {"ref7": 8.38665852951123e-10, "fit7": 5.636141559903263e-10, "ref8": 1.3304467713659868e-11, "fit8": 8.937454615018384e-12, "ref9": 2.097667035998883e-13, "fit9": 1.4102850906841236e-13, "ref10": 4.915043774524044e-15, "fit10": 4.148936177840631e-15, "rounded7": 5.636140895275898e-10, "rounded8": 8.937421044476608e-12, "rounded9": 1.408499147520416e-13, "rounded10": 3.7310858003343804e-15, "exp2": 1.1101805264274e-16}]
+const $=s=>document.getElementById(s),U=10n**70n,L=6931471805599453094172321214581765680755001343602552541206800094933936n
+function read(s){
+ let [a,b='']=s.replace('-','').split('.')
+ return BigInt(a+b.padEnd(70,'0').slice(0,70))*(s.startsWith('-')?-1n:1n)
+}
+function exp(t){
+ let s=U,y=U,z=t*L/U
+ for(let j=1n;j<=60n;++j){y=y*z/(U*j);s+=y}
+ return s
+}
+function approx(x,[a,b,d,e,g],p){
+ let y=g
+ if(x){let r=x+a*U/x;y+=e*U/(d+r+b*U/r)}
+ for(;p>1;p/=2)y=y*y/U
+ return y
+}
+const text=n=>{const a=(n+5n*10n**50n)/10n**51n;return String(a).slice(0,-19)+'.'+String(a).slice(-19)}
+function nice(v){return v.toExponential(4).replace('e-',' × 10⁻').replace(/(⁻)(\d+)/,(m,q,d)=>q+[...d].map(n=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+n]).join(''))}
+let raw,fit,polys,p,curves,scale,max,n,old='#b5491b',green='#00675d',ink='#122c3c',canvas=$('graph')
+function one(i){
+ const t=BigInt(i)*U/10000n,s=exp(t),a=approx(t,polys[0],p),b=approx(t,polys[1],p)
+ return {s,a,b,e:[Number(a-s)/Number(s),Number(b-s)/Number(s)]}
+}
+function init(){
+ n=+$('n').value;const type=+$('kind').value
+ raw=(type?'binaryRef':'ref')+n;fit=(type?'rounded':'fit')+n
+ polys=[raw,fit].map(k=>P[k].c.map(read));p=P[raw].p
+ document.querySelector('h1').innerHTML=n+' 步算出 2<sup>x</sup>'
+ $('a').textContent=nice(B[raw]);$('b').textContent=nice(B[fit]);$('gain').textContent=((1-B[fit]/B[raw])*100).toFixed(2)+'%'
+ $('explain').textContent=type?'把五个常数放到双精度可以存储的格点上，先锁定常数g，再重算其余四个。此图仍用实数运算来隔离存储精度的影响。':'原公式在左端点附近误差最大。重新分配各处误差，让六个峰高低交替、幅度相同，整个区间的最坏偏差就小了。'
+ $('formula').textContent='t = x + a / x\nu = t + b / t\ny = g + f / (d + u)'+(n>7?'\n'+'y = y × y    重复 '+(n-7)+' 次':'')
+ $('constants').textContent=P[fit].c.map((v,i)=>'abdfg'[i]+' = '+v).join('\n')
+ $('machine').textContent='实际在Apple M4逐步舍入，约109万次输入中，原版峰值 '+nice(M['ref'+n])+'，重新适配双精度的新版本 '+nice(M['rounded'+n])+'。系统 exp2 为 '+nice(M.exp2)+'。'
+ scale=10**Math.floor(Math.log10(B[raw]));max=Math.ceil(B[raw]/scale*1.04)
+ $('scale').textContent='（单位 '+nice(scale).replace('1.0000 × ','')+'）'
+ curves=Array.from({length:1001},(_,i)=>one(i*10).e);draw()
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio||1
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+ const g=canvas.getContext('2d');g.scale(d,d);g.font='13px Arial';g.textBaseline='middle'
+ let X=t=>38+(w-56)*t,Y=t=>16+(h-49)*(.5-t/(2*max))
+ function line(x,y,a,b,c,width=1){g.beginPath();g.strokeStyle=c;g.lineWidth=width;g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+ g.fillStyle='#426074';g.textAlign='right'
+ for(let v of [-max,-max/2,0,max/2,max]){
+  g.fillText(v,29,Y(v));line(38,Y(v),w-18,Y(v),v?'#dae4ea':'#7e96a7')
+ }
+ g.textAlign='center'
+ for(let i=0;i<=4;++i)g.fillText(i/4,X(i/4),h-13)
+ for(let j=0;j<2;j++){
+   g.strokeStyle=j?green:old;g.setLineDash(j?[]:[6,4]);g.lineWidth=2.3;g.beginPath()
+   curves.forEach((r,i)=>g.lineTo(X(i/1000),Y(r[j]/scale)));g.stroke()
+ }
+ const i=+$('x').value,a=one(i),x=X(i/10000)
+ g.setLineDash([]);line(x,14,x,h-30,ink)
+ a.e.forEach((v,j)=>{g.fillStyle=j?green:old;g.beginPath();g.arc(x,Y(v/scale),4.7,0,2*Math.PI);g.fill()})
+ $('value').textContent='x = '+(i/1e4).toFixed(4)
+ $('numbers').innerHTML=['基准值','公开公式','改常数后'].map((s,j)=>'<tr class="'+['','old','new'][j]+'"><td>'+s+'</td><td>'+text([a.s,a.a,a.b][j])+'</td></tr>').join('')
+}
+function move(e){$('x').value=Math.round(1e4*(e.offsetX-38)/(canvas.clientWidth-56));draw()}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move(e)}
+canvas.onpointermove=e=>{if(e.buttons)move(e)}
+$('n').onchange=$('kind').onchange=init
+$('x').oninput=draw
+$('jump').onclick=()=>{let i=Math.floor(+$('x').value/10)+1;for(;i<1000;++i){let a=curves[i-1][1],b=curves[i][1],c=curves[i+1][1];if((b-a)*(c-b)<0)break}$('x').value=i>1000?0:i*10;draw()}
+window.onresize=draw;init()
+</script></body></html>

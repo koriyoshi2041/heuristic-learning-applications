@@ -1,0 +1,17 @@
+program,p,overflow_at_min_subnormal,c0_hex,c1_hex,c2_hex,c3_hex,c4_hex
+ref7,1,1,0x1.6a006dd69a24cp+6,0x1.dad66e2fc4261p+7,-0x1.f5d72f6f3f757p+4,0x1.f5d745664fd58p+5,0x1.fffffff8cbc12p-1
+fit7,1,1,0x1.69f9c9508fc1ep+6,0x1.dac1dd37af8fbp+7,-0x1.f5cdfd5cc51e6p+4,0x1.f5ce0fa9d502ep+5,0x1.fffffffb28999p-1
+ref8,2,1,0x1.6998f0a4fa36dp+8,0x1.d994d6706947cp+9,-0x1.f547cc03fe9ebp+5,0x1.f547ccb58821dp+6,0x1.fffffffff15f3p-1
+fit8,2,1,0x1.699747d45b03fp+8,0x1.d98fac358f463p+9,-0x1.f5457f3534f72p+5,0x1.f5457fc91c82ap+6,0x1.fffffffff62c7p-1
+ref9,4,1,0x1.697efe4bb7338p+10,0x1.d94400f8ce597p+11,-0x1.f523d46a6a02ap+6,-0x1.f523d46ffa498p+7,-0x1.ffffffffffe29p-1
+fit9,4,1,0x1.697e941b9e9b4p+10,0x1.d942b605bc25bp+11,-0x1.f52341362a351p+6,-0x1.f523413acc653p+7,-0x1.ffffffffffec4p-1
+ref10,8,1,0x1.6978873513c61p+12,0x1.d92fd97349551p+13,-0x1.f51addff21d18p+7,0x1.f51addff505d7p+8,0x1.ffffffffffffcp-1
+fit10,8,1,0x1.69786606e6b46p+12,0x1.d92f7201283bep+13,-0x1.f51aafffbd829p+7,0x1.f51aafffe299fp+8,0x1.ffffffffffffep-1
+binaryRef7,1,1,0x1.6a006dd69a24cp+6,0x1.dad66e2fc4261p+7,-0x1.f5d72f6f3f757p+4,0x1.f5d745664fd58p+5,0x1.fffffff8cbc12p-1
+rounded7,1,1,0x1.69f9c95093620p+6,0x1.dac1dd37bac49p+7,-0x1.f5cdfd5cca229p+4,0x1.f5ce0fa9da09dp+5,0x1.fffffffb28999p-1
+binaryRef8,2,1,0x1.6998f0a4fa36dp+8,0x1.d994d6706947cp+9,-0x1.f547cc03fe9ebp+5,0x1.f547ccb58821dp+6,0x1.fffffffff15f3p-1
+rounded8,2,1,0x1.699747d4827dbp+8,0x1.d98fac360a177p+9,-0x1.f5457f356bad2p+5,0x1.f5457fc9533c6p+6,0x1.fffffffff62c7p-1
+binaryRef9,4,1,0x1.697efe4bb7338p+10,0x1.d94400f8ce597p+11,-0x1.f523d46a6a02ap+6,-0x1.f523d46ffa498p+7,-0x1.ffffffffffe29p-1
+rounded9,4,1,0x1.697e942ea33d6p+10,0x1.d942b6410068bp+11,-0x1.f523415087586p+6,-0x1.f523415529c2cp+7,-0x1.ffffffffffec4p-1
+binaryRef10,8,1,0x1.6978873513c61p+12,0x1.d92fd97349551p+13,-0x1.f51addff21d18p+7,0x1.f51addff505d7p+8,0x1.ffffffffffffcp-1
+rounded10,8,1,0x1.6978634c80d94p+12,0x1.d92f697fd372ep+13,-0x1.f51aac378f2a7p+7,0x1.f51aac37b337bp+8,0x1.ffffffffffffep-1
