@@ -27,3 +27,13 @@ Each point is one month. The diagonals separate dominant east–west and north�
 每点为一个月。对角线划分东西向与南北向分量占优的区域。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, cc, NumPy, pandas, SciPy, pyarrow. Keep [pv-temperature](../pv-temperature/USAGE.md) next to this case. The script reuses `../pv-temperature/pv/panels.npz` or fetches and verifies the seven EPRI archives to build it. It selects eight time pairs and recomputes the monthly directions before running the offline check.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, cc, NumPy, pandas, SciPy, pyarrow。保留同级目录[pv-temperature](../pv-temperature/USAGE.md)。脚本复用`../pv-temperature/pv/panels.npz`，首次生成时会下载并校验七份EPRI压缩包。脚本选择八对时刻并重算每月方向，随后运行离线复核。
+
+```sh
+python3 -B rebuild.py
+```
