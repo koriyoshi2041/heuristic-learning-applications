@@ -1,0 +1,9 @@
+{"mode": "consistent", "index": 0, "wait": 100, "write": 1, "memory": 57.06117197492708, "read": 0.0, "local": 0.0, "total": 0.0}
+{"mode": "consistent", "index": 1, "wait": 100, "write": 0, "memory": 0.0, "read": 71.44972571806566, "local": 0.0, "total": 71.44972571806566}
+{"mode": "consistent", "index": 2, "wait": 100, "write": 1, "memory": 57.06117197492708, "read": 0.0, "local": 0.0, "total": 71.54755948988091}
+{"mode": "standard", "index": 0, "wait": 100, "write": 1, "memory": 57.06117197686108, "read": 0.0, "local": 0.0, "total": 0.0}
+{"mode": "standard", "index": 1, "wait": 100, "write": 0, "memory": 0.0, "read": 71.44972571806547, "local": 0.0, "total": 71.44972571806542}
+{"mode": "standard", "index": 2, "wait": 100, "write": 1, "memory": 57.06117197686108, "read": 0.0, "local": 0.0, "total": 71.54755949032548}
+{"mode": "consistent", "index": 0, "wait": 1000, "write": 1, "memory": 57.06117196883646, "read": 0.0, "local": 0.0, "total": 0.0}
+{"mode": "consistent", "index": 1, "wait": 1000, "write": 1, "memory": 57.06117196883646, "read": 0.0, "local": 0.0, "total": 0.0}
+{"mode": "consistent", "index": 2, "wait": 1000, "write": 1, "memory": 57.06117196883646, "read": 0.0, "local": 0.0, "total": 0.0}
