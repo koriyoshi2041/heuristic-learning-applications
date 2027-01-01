@@ -27,3 +27,22 @@ Each point integrates a full run. The twelve windows from the same flood form a 
 每个点汇总同一场洪水的十二个时段，以整场洪水为一个观测单位。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, NumPy, pandas, SciPy, openpyxl. The ingest step checks [Pierce, Hassan and Chartrand (2024)](https://doi.org/10.5281/zenodo.10910978), extracts `fig3.csv` and `fig10a.csv`, and aggregates `fig4a.csv` into five-minute windows. The transfer step reuses `li_input.csv` or rebuilds it from [Hassan and Li (2023)](https://doi.org/10.6084/m9.figshare.22810439.v2). In the original freeze manifest, `forecast.csv` and `parameters.csv` refer to the preserved `forecast_locked.csv` and `parameters_locked.csv`. The audit verifies those digests and compares the new fits to the frozen predictions.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, NumPy, pandas, SciPy, openpyxl。制备脚本校验[Pierce、Hassan和Chartrand（2024）](https://doi.org/10.5281/zenodo.10910978)的数据，提取`fig3.csv`和`fig10a.csv`，并把`fig4a.csv`聚合为五分钟时段。迁移实验复用`li_input.csv`，也可从[Hassan和Li（2023）](https://doi.org/10.6084/m9.figshare.22810439.v2)重建该表。原冻结清单中的`forecast.csv`和`parameters.csv`对应存档的`forecast_locked.csv`和`parameters_locked.csv`。审计脚本核对摘要，并将重跑结果与冻结时的预测比较。
+
+```sh
+cd river
+python3 -B ingest.py
+python3 -B score.py --forecast
+python3 -B simulate.py
+python3 -B score.py
+python3 -B transfer.py
+python3 -B audit.py
+python3 -B diagnostic.py
+cd ..
+python3 -B check.py
+```
