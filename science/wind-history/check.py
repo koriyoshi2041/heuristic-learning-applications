@@ -21,3 +21,14 @@ for y, refs in [(2018,[4.953962,4.951964,5.254152,5.597526]),(2020,[4.959819,4.9
         v = sqrt(mean(float(r[key]) for r in d))
         close(v, ref)
         print(y, key, len(d), round(v, 6))
+
+# Integrating the squared grid scores should reproduce the start-level scores.
+from math import cos, radians
+grid = rows("wind-grid.csv")
+assert len(grid) == len({(r["lon"], r["lat"]) for r in grid}) == 64 * 32
+starts = rows("2020.csv") + rows("2022.csv")
+assert len(starts) == 1459
+weights = [cos(radians(float(r["lat"]))) for r in grid]
+for key in ["rule", "graphcast", "pangu", "season"]:
+    mse = sum(w * float(r[key]) ** 2 for w, r in zip(weights, grid)) / sum(weights)
+    close(mse, mean(float(r[key]) for r in starts), 1e-7)

@@ -27,3 +27,11 @@ Each point pools squared wind errors across all starts in one month before takin
 每月先汇总各次起报的风场均方误差，再开平方。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Regional errors · 各地误差
+
+![Difference in ten-day wind error between the history rule and GraphCast](02-wind.png)
+
+[Grid scores](wind-grid.csv) pool the 1,459 forecast starts in 2020 and 2022. Each cell shows the rule’s vector RMSE minus GraphCast’s for 10 m wind at 240 hours. Blue favors the rule and orange favors GraphCast. Both ends of the scale saturate at 1.5 m/s in magnitude. Coastlines follow [Natural Earth](https://www.naturalearthdata.com/).
+
+[格点结果](wind-grid.csv)汇总2020和2022年共1,459次起报。每个格点用历史规则的十天后10米风矢量均方根误差减去GraphCast的误差。蓝色表示历史规则误差较小，橙色表示GraphCast误差较小。色标在正负1.5米/秒处饱和。海岸线来自[Natural Earth](https://www.naturalearthdata.com/)。
