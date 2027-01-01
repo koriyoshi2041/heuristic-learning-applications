@@ -87,4 +87,8 @@ python3 -B verify.py
 
 Each command verifies file checksums, then uses the Python standard library to rescore the saved records or replay experiments. For full training, simulation or plotting, see each case’s `USAGE.md` and the [data guide](DATA.md).
 
+## License
+
+The [MIT License](LICENSE) covers the contributors’ original code, data, documentation and figures. Third-party materials retain their own licenses. See [Sources](SOURCES.md) and the [data guide](DATA.md) for attribution and terms.
+
 [Earlier heuristic learning experiments](https://github.com/koriyoshi2041/heuristic-learning-experiments) · [Research and data sources](SOURCES.md)

@@ -87,4 +87,8 @@ python3 -B verify.py
 
 这些命令先校验文件，再用Python标准库从随附记录重新计分或重放实验。完整训练、仿真和重绘所需的输入与依赖见各实验的`USAGE.md`和[数据说明](DATA.md)。
 
+## 许可证
+
+贡献者原创的代码、数据、文档和图表采用[MIT许可证](LICENSE)。第三方材料沿用各自的许可条款，署名和使用条件见[来源表](SOURCES.md)和[数据说明](DATA.md)。
+
 [上一批启发式学习实验](https://github.com/koriyoshi2041/heuristic-learning-experiments) · [研究与数据来源](SOURCES.md)
