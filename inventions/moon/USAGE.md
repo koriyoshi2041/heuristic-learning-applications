@@ -50,3 +50,11 @@ python3 -B shapes.py
 - [NASA / GSFC 1901–2000](https://eclipse.gsfc.nasa.gov/phase/phases1901.html)
 - [Astronomy Engine](https://github.com/cosinekitty/astronomy)
 - [Mean lunar period used by IWC](https://press.iwc.com/most-precise-lunar-phase-wristwatch-iwc-eternal-calendar-holds-world-record-en/)
+
+## From gears to timing · 从齿轮到时差
+
+![Eight-gear drive and the cumulative timing error for 3,711 phase events](03-moon.png)
+
+The rendering shows the [constant-speed gear train](cad/core.glb). The curves plot the share of events with absolute errors up to each time threshold in [future.csv](future.csv), using the columns `mean` and `five`. The classic five-term model, a closer reference, averages 9.26 minutes against 8.81 minutes with the fitted cams.
+
+左图是[匀速轮系](cad/core.glb)的渲染。右图用[月相表](future.csv)的`mean`和`five`列，计算绝对时差落在各个阈值内的月相事件比例。更接近的参照是经典五项模型，平均时差9.26分钟，拟合五片凸轮为8.81分钟。
