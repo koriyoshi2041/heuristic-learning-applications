@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四杆画直线 · Hoeken</title>
+<style>
+:root{color-scheme:light;--ink:#18363b;--dark:#102e33;--green:#007862;--sand:#f7f5ed;--line:#d1d6cc;--copper:#b75024;--gray:#516569}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1150px;margin:auto;padding:clamp(16px,4.5vw,54px) 4vw}header{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:0 0 25px}
+h1{font:600 clamp(27px,4.3vw,45px)/1.28 'Songti SC',serif;margin:.12em 0}p{margin:0;color:var(--gray)}
+.eyebrow,output,.val,svg text{font-family:ui-monospace,'SFMono-Regular',monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:2.5px;font-weight:600;color:var(--green)}
+button{border:1px solid var(--line);color:var(--ink);background:transparent;font:inherit;padding:7px 13px;border-radius:5px;cursor:pointer}
+button:hover{background:#e4e9df}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#states{display:flex;gap:5px;flex-wrap:wrap}#states button{font-size:14px}
+section{display:grid;grid-template-columns:44% 56%;border-block:1.5px solid var(--ink)}
+#machine{width:100%;display:block;background:radial-gradient(#ffffff36,transparent),#122f34;border-radius:4px}
+.left{padding:23px 28px 20px 0}.right{padding:20px 0 17px 30px;border-left:1px solid var(--line)}
+.controls{display:flex;align-items:center;gap:13px;margin:16px 0 0}
+#play{min-width:66px}input{accent-color:var(--green);min-width:36px;flex:1}
+output{text-align:right;min-width:53px}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px;color:var(--gray)}
+h2{font:600 18px/1.5 system-ui;margin:0;color:var(--ink)}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:15px 0 17px}
+.reading{border-top:2.5px solid;padding-top:7px;color:var(--copper)}.reading:nth-child(2){color:var(--green)}
+.val{display:inline-block;font-size:clamp(24px,3.5vw,37px);letter-spacing:-1px;line-height:1.45;font-weight:500}
+.reading p{font-size:13px}.reading small{font-size:14px;margin-left:.4em}#plot{width:100%;display:block}
+#note{border-top:1px solid var(--line);padding-top:12px;margin-top:11px;font-size:15px;min-height:67px;color:var(--ink)}
+footer{padding-top:15px;color:var(--gray);font-size:13px}svg text{font-size:13px}
+@media(max-width:770px){section{grid-template-columns:1fr}.left,.right{border:0;padding:16px 0}.right{border-top:1px solid var(--line)}#machine{max-height:440px}.val{font-size:26px}#states button{padding:6px 10px}header{margin-bottom:17px}}
+</style>
+<main>
+<header><div><div class="eyebrow">HOEKEN　/　120°</div>
+<h1>用四根杆画直线</h1>
+<p>曲柄转过三分之一圈，笔尖走过约100毫米。两种设计究竟差在哪？</p></div>
+<div id="states" aria-label="装配状态"><button aria-pressed="true">理想尺寸</button><button aria-pressed="false">模拟加工偏差</button><button aria-pressed="false">三点校准后</button></div></header>
+<section>
+<div class="left">
+<div class="cap"><h2>等波纹设计</h2><span id="phase">工作段</span></div>
+<svg id="machine" viewBox="0 0 408 423" role="img" aria-label="曲柄OA带动连杆AB和摇杆DB，笔尖P沿连杆延长线运动"></svg>
+<div class="controls"><button id="play">暂停</button><input aria-label="曲柄角度" type="range" id="angle" min="0" max="360" step="0.1" value="149.77"><output id="ang"></output></div>
+</div>
+<div class="right">
+<div class="cap"><h2>笔尖高低差</h2><span>工作段最高点减最低点</span></div>
+<div class="data"><div class="reading">Norton 表列尺寸<br><span class="val"></span><small>μm</small><p></p></div>
+<div class="reading">等波纹设计<br><span class="val"></span><small>μm</small><p></p></div></div>
+<div class="cap"><b>相对行程中点的高度 · μm</b><span>曲柄角度 →</span></div>
+<svg id="plot" viewBox="0 0 518 211" role="img" aria-label="两种杆长下笔尖相对中点的高度变化曲线"></svg>
+<p id="note"></p>
+</div>
+</section>
+<footer>平面运动学仿真。O和D固定，长杆上的B点与摇杆相连，P为笔尖。左图按比例绘制，右图单独放大高度。拖动滑块可逐角检查。加工偏差和校准取独立复测的第一个样本。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), sin=Math.sin, cos=Math.cos, sqrt=Math.sqrt, rad=Math.PI/180;
+const designs=[[81.05434815629863,30.87784691668519,106.15803769956369,106.15803769956369,106.15803769956369],[80.95556859016706,30.92227562287041,105.97221507381538,105.97221507381538,105.97221507381538]];
+const err=[-12.40467049,19.90537086,12.65827971,-7.78622528,-3.23451157], adjust=[21,3,0,0,-79];
+const colors=['#b75024','#007862'];
+const notes=['两侧的谷底和中点同高，两侧的峰顶和端点同高。这让笔尖在整段行程内的高低差降到9.250微米，比按教材尺寸复算低7.46%。','五处尺寸各自偏了不到20微米。看曲线左右两端，原先同高的两个点发生了明显倾斜。试试“三点校准后”。','只测起点、中点、终点的高度和总行程。机架加长21微米、曲柄加长3微米、笔尖缩回79微米，两种设计都用同一套校准规则。'];
+const line=(x,y,X,Y,color,w=1,ext='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" ${ext}/>`;
+const dot=(x,y,r,f,s='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const label=(x,y,text,color,align='middle')=>`<text x="${x}" y="${y}" fill="${color}" text-anchor="${align}">${text}</text>`;
+const path=(points,color,w,ext='')=>`<polyline fill="none" stroke="${color}" stroke-width="${w}" points="${points.join(' ')}" ${ext}/>`;
+let mode=0,theta=149.77,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,previous;
+function k(t,parts){
+ const [g,a,b,d,p]=parts,x=a*cos(t*rad),y=a*sin(t*rad),dx=g-x,dy=-y,q=dx*dx+dy*dy,u=(q+b*b-d*d)/(2*q),v=sqrt(b*b/q-u*u);
+ const bx=x+u*dx-v*dy,by=y+u*dy+v*dx;
+ return [[0,0],[x,y],[bx,by],[g,0],[bx+(bx-x)*p/b,by+(by-y)*p/b]];
+}
+const pix=([x,y])=>[112+1.61*x,363-1.61*y];
+const X=t=>45+(t-120)*3.75;
+let parts,heights,Y;
+function refresh(){
+ parts=designs.map(v=>v.map((dim,i)=>dim+((mode?err[i]:0)+(mode==2?adjust[i]:0))/1000));
+ heights=parts.map((v,j)=>{
+  const y0=k(180,v)[4][1],ys=Array.from({length:1201},(_,i)=>(k(120+i/10,v)[4][1]-y0)*1000);
+  const el=document.querySelectorAll('.reading')[j];
+  el.querySelector('.val').textContent=(Math.max(...ys)-Math.min(...ys)).toFixed(3);
+  el.querySelector('p').textContent='行程 '+(k(120,v)[4][0]-k(240,v)[4][0]).toFixed(4)+' mm';
+  return ys;
+ });
+ $('note').textContent=notes[mode];
+ let backdrop='<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".8" fill="#416166"/></pattern></defs><rect width="408" height="423" fill="url(#dots)"/>';
+ let trail=Array.from({length:721},(_,j)=>pix(k(j/2,parts[1])[4]));
+ backdrop+=path(trail,'#7b999a',1.3,'stroke-dasharray="4 4"')+path(trail.slice(240,481),'#86f8c9',3.8);
+ let [sx,sy]=trail[480],[ex,ey]=trail[240];
+ backdrop+=line(sx,16,ex,16,'#9ed5cc')+line(sx,12,sx,24,'#9ed5cc')+line(ex,12,ex,24,'#9ed5cc')+label((sx+ex)/2,12,'100 mm','#d9fff5');
+ backdrop+=dot(112,363,parts[1][1]*1.61,'none','#5e8286',1);
+ $('machine').innerHTML=backdrop+'<g id="moving"></g>';
+ let graph='',low=mode==1?-20:-4,high=mode==1?20:12,step=mode==1?5:4;
+ Y=y=>12+(high-y)*165/(high-low);
+ for(let h=low;h<=high;h+=step) graph+=line(45,Y(h),495,Y(h),h===0?'#89958d':'#d1d6cc')+label(34,Y(h)+4,h,'#516569','end');
+ for(let a=120;a<=240;a+=30) graph+=line(X(a),12,X(a),177,'#d1d6cc',.8)+label(X(a),201,a+'°','#516569');
+ heights.forEach((vals,j)=>graph+=path(vals.map((v,i)=>[X(120+i/10),Y(v)]),colors[j],2.6,j===0?'stroke-dasharray="6 3"':''));
+ $('plot').innerHTML=graph+'<g id="cursor"></g>';
+ document.querySelectorAll('#states button').forEach((e,i)=>e.setAttribute('aria-pressed',i===mode));
+ paint();
+}
+function paint(){
+ const [o,a,b,d,p]=k(theta,parts[1]).map(pix);
+ const joints=[o,a,b,d],active=theta>=120&&theta<=240;
+ let rods=line(...o,...d,'#709396',6)+line(...b,...d,'#7dabb2',13)+line(...a,...p,'#d9e8e4',13)+line(...a,...p,'#9fb7b1',1)+line(...o,...a,'#f9b577',15);
+ joints.forEach((v,i)=>{rods+=dot(...v,i===0||i===3?10:8,'#18363b','#f6faf0',2)+dot(...v,3,'#c4d0d1');});
+ rods+=dot(...p,7,active?'#86f8c9':'#ffbc81','#143d40',2);
+ rods+=label(o[0]-13,o[1]+22,'O','#e2eeef')+label(d[0]+8,d[1]+24,'D','#e2eeef')+label(a[0]+(a[0]>112?18:-18),a[1]+5,'A','#ffcd99')+label(b[0]-20,b[1]-4,'B','#e2eeef')+label(p[0]+12,p[1]+20,'P','#caffec');
+ $('moving').innerHTML=rods;
+ $('phase').textContent=active?'工作段 · 120° – 240°':'回程 · 笔尖离开工作段';
+ $('ang').textContent=theta.toFixed(1)+'°';$('angle').value=theta;
+ let cursor='';
+ if(active){
+  cursor=line(X(theta),6,X(theta),182,'#18363b',1.2);
+  heights.forEach((arr,j)=>cursor+=dot(X(theta),Y(arr[Math.round((theta-120)*10)]),5,colors[j],'#fff',1.5));
+ }
+ $('cursor').innerHTML=cursor;
+ $('play').textContent=running?'暂停':'播放';
+}
+document.querySelectorAll('#states button').forEach((e,i)=>e.onclick=()=>{mode=i;refresh()});
+$('angle').oninput=e=>{running=false;theta=+e.target.value;paint()};
+$('play').onclick=()=>{running=!running;paint()};
+function tick(now){if(running&&previous!=null&&now-previous>=30){theta=(theta+Math.min(100,now-previous)*.03)%360;paint();previous=now}if(previous==null||!running)previous=now;requestAnimationFrame(tick)}
+refresh();requestAnimationFrame(tick);
+</script>
+</html>
