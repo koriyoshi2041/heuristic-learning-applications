@@ -27,3 +27,18 @@ The dashed line marks exact agreement. The same observations appear in both pane
 两个面板使用相同测量值，虚线表示预测与实测相符。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, NumPy, pandas, SciPy, scikit-learn. The fetch step verifies the two Zenodo archives and extracts just the Pinos and Eshtemoa data files from the authors’ code archive into `selected.zip`. The second run reads the original flood records in `hyd.zip`.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, NumPy, pandas, SciPy, scikit-learn。脚本校验两份Zenodo压缩包，从作者的代码包中仅提取Pinos和Eshtemoa两份数据，生成`selected.zip`。第二次运行读取`hyd.zip`中的原始洪水记录。
+
+```sh
+cd los_pinos
+python3 -B fetch.py
+python3 -B benchmark.py
+python3 -B raw.py
+cd ..
+python3 -B check.py
+```
