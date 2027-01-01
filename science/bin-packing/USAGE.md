@@ -27,3 +27,11 @@ Positive values mean fewer bins on the same input. Horizontal blue lines show fa
 正值表示在同一输入下少用的箱数。蓝线表示各组平均值。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## The final bins · 最后一批箱子
+
+![One packing trace and all twenty paired OR4 comparisons](04-packing.png)
+
+For `u1000_00`, read the sizes in the first instance of [binpack4.txt](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/binpack4.txt) in order. Use the zero-based bin numbers in [placements.csv](placements.csv) for Fun and Local. Each segment shows one item in a bin of capacity 150. Light gray marks unused space. The right panel gives Fun minus Local across OR4 in file order. The other three OR families and the newly sampled streams are in [bins.csv](bins.csv).
+
+左图取[binpack4.txt](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/binpack4.txt)的第一组物品，按文件顺序读取尺寸，再查[放置记录](placements.csv)中Fun和Local对应的箱号，箱号从0开始。每块代表一件物品，每箱容量150，浅灰色是余量。右图按文件顺序给出OR4中Fun比Local多用的箱数。其余三组和新生成的物品流见[汇总表](bins.csv)。
