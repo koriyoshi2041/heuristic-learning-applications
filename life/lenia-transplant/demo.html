@@ -1,0 +1,1174 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swap the memory</title><style>
+*{box-sizing:border-box}body{margin:0;color:#11283d;background:#faf8f1;font:clamp(17px,1.6vw,26px)/1.45 "Helvetica Neue",Arial,sans-serif;text-align:center}main{width:min(94%,1300px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,47px);padding:26px 0}h1,h2,.eq,.answer{font-family:Baskerville,Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.07;margin:0}h1{font-size:clamp(45px,7vw,107px)}h1 i,.eq{color:#154cb0}h2{font-size:1.6em}p{margin:0;color:#445e6d}.worlds{display:grid;grid-template-columns:1fr 1fr}.worlds section+section{border-left:1px solid #b9c3c4}section{display:grid;justify-items:center;align-items:center;gap:20px}.bits{display:flex;gap:1em}button{cursor:pointer;color:inherit;background:none;font:inherit;border:0;padding:0}button:hover{color:#cc4620}.bits b{font-size:1.05em;font-weight:500;border:1px solid #a7b7b6;border-radius:50%;width:1.7em;display:inline-block;margin-left:.28em}.bits b[data-live="1"]{background:#154cb0;color:#fff;border-color:#154cb0}.eq{font-size:clamp(40px,5vw,75px)}.answer{font-size:clamp(50px,6.5vw,97px)}.answer i{color:#cc4620}.status{color:#50616c;font-size:.93em}.act button{padding:.56em 1.4em;background:#11283d;color:white;border-radius:100px}.act button:hover{background:#154cb0}.act{display:flex;justify-content:center;align-items:center;gap:1.1em}.act button+button{background:transparent;color:#11283d;border:1px solid #a4afab}.act button+button:hover{color:#cc4620}@media(max-width:620px){body{font-size:15px}.bits{gap:.46em}section{gap:12px}.bits b{margin:.2em auto;display:block}.eq{font-size:32px}.answer{font-size:38px}.act{gap:.5em}.act button{padding:.6em 1em}h1{font-size:40px}.status{padding:0 .55em}}
+</style>
+<main><div><h1>Swap the <i>memory.</i></h1><p>Each field stores A + B. One lap later, it adds its own C.</p></div>
+<div class="worlds"><section></section><section></section></div>
+<div class="act"><button id="exchange">Swap stored sums</button><button id="reset">Reset inputs</button></div><p id="caption"></p>
+<p class="status">Measured Lenia results · 64 input pairs · Select any bit to change it.</p></main>
+<script>
+const rows=[
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   0,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   0,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   0.0
+  ],
+  "sum": 0,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   0
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   0,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   0.0
+  ],
+  "sum": 1,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   0,
+   1,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   0
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   0,
+   1
+  ],
+  "mass": [
+   0.0,
+   71.66503168422884
+  ],
+  "sum": 2,
+  "changed": true
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   0
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": false
+ },
+ {
+  "recipient": [
+   1,
+   1,
+   1
+  ],
+  "donor": [
+   1,
+   1,
+   1
+  ],
+  "mass": [
+   71.66503168422884,
+   71.66503168422884
+  ],
+  "sum": 3,
+  "changed": false
+ }
+],world=[1,6],el=[...document.querySelectorAll('section')];let swap=false;
+function refresh(){
+ el.forEach((box,k)=>{
+  let id=world[k],raw=rows[id*8+id],q=rows[id*8+world[swap?1-k:k]],local=q.recipient;
+  box.innerHTML='<h2>Field '+(k+1)+'</h2><div class="bits">'+local.map((v,i)=>'<button>'+('ABC'[i])+'<b data-live="'+v+'">'+v+'</b></button>').join('')+'</div><div class="eq">'+local[0]+' + '+local[1]+' = '+(local[0]+local[1])+'</div><div class="status">'+(swap?'From field '+(2-k):'From this field')+' + local C</div><div class="answer">'+(q.donor[0]+q.donor[1])+' + '+local[2]+' = <i>'+q.sum+'</i></div>';
+  box.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{world[k]^=4>>j;refresh()})
+ });
+ document.getElementById('exchange').textContent=swap?'Restore original sums':'Swap stored sums';
+ document.getElementById('caption').textContent=swap?'The four register patches trade places at step 3,272. Both fields keep their own C.':'At step 7,864, each field returns its own total.';
+}
+document.getElementById('exchange').onclick=()=>{swap=!swap;refresh()};
+document.getElementById('reset').onclick=()=>{world[0]=1;world[1]=6;swap=false;refresh()};refresh();
+</script></html>
