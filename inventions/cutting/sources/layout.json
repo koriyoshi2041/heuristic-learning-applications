@@ -1,0 +1,1674 @@
+{
+  "B01": [
+    {
+      "free": [
+        [
+          0.25,
+          94.25,
+          47.5,
+          1.5
+        ],
+        [
+          28.875,
+          90.125,
+          18.875,
+          4
+        ],
+        [
+          28.875,
+          86.0,
+          18.875,
+          4
+        ],
+        [
+          44.25,
+          57.5,
+          3.5,
+          28.375
+        ],
+        [
+          28.875,
+          34.875,
+          18.875,
+          22.5
+        ],
+        [
+          47.0,
+          0.25,
+          0.75,
+          34.5
+        ]
+      ],
+      "parts": [
+        {
+          "id": "item-1-1",
+          "label": "Cabinet side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "item-1-2",
+          "label": "Cabinet side",
+          "x": 23.625,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "item-2-1",
+          "label": "Bottom",
+          "x": 0.25,
+          "y": 34.875,
+          "width": 28.5,
+          "height": 22.5,
+          "rotated": true
+        },
+        {
+          "id": "item-3-1",
+          "label": "Adjustable shelf",
+          "x": 0.25,
+          "y": 57.5,
+          "width": 21.875,
+          "height": 28.375,
+          "rotated": false
+        },
+        {
+          "id": "item-3-2",
+          "label": "Adjustable shelf",
+          "x": 22.25,
+          "y": 57.5,
+          "width": 21.875,
+          "height": 28.375,
+          "rotated": false
+        },
+        {
+          "id": "item-4-1",
+          "label": "Top stretcher",
+          "x": 0.25,
+          "y": 86.0,
+          "width": 28.5,
+          "height": 4,
+          "rotated": true
+        },
+        {
+          "id": "item-4-2",
+          "label": "Top stretcher",
+          "x": 0.25,
+          "y": 90.125,
+          "width": 28.5,
+          "height": 4,
+          "rotated": true
+        }
+      ],
+      "cuts": [
+        {
+          "part": "item-1-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 34.75,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-1-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            34.5
+          ],
+          "axis": "X",
+          "at": 23.5,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-1-2",
+          "rect": [
+            23.625,
+            0.25,
+            24.125,
+            34.5
+          ],
+          "axis": "X",
+          "at": 46.875,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-2-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            60.875
+          ],
+          "axis": "Y",
+          "at": 57.375,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-2-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            22.5
+          ],
+          "axis": "X",
+          "at": 28.75,
+          "length": 22.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-3-1",
+          "rect": [
+            0.25,
+            57.5,
+            47.5,
+            38.25
+          ],
+          "axis": "Y",
+          "at": 85.875,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-3-1",
+          "rect": [
+            0.25,
+            57.5,
+            47.5,
+            28.375
+          ],
+          "axis": "X",
+          "at": 22.125,
+          "length": 28.375,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-3-2",
+          "rect": [
+            22.25,
+            57.5,
+            25.5,
+            28.375
+          ],
+          "axis": "X",
+          "at": 44.125,
+          "length": 28.375,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-4-1",
+          "rect": [
+            0.25,
+            86.0,
+            47.5,
+            9.75
+          ],
+          "axis": "Y",
+          "at": 90.0,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-4-1",
+          "rect": [
+            0.25,
+            86.0,
+            47.5,
+            4
+          ],
+          "axis": "X",
+          "at": 28.75,
+          "length": 4,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-4-2",
+          "rect": [
+            0.25,
+            90.125,
+            47.5,
+            5.625
+          ],
+          "axis": "Y",
+          "at": 94.125,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "item-4-2",
+          "rect": [
+            0.25,
+            90.125,
+            47.5,
+            4
+          ],
+          "axis": "X",
+          "at": 28.75,
+          "length": 4,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ],
+  "B02": [
+    {
+      "free": [],
+      "parts": [
+        {
+          "id": "item-1-1",
+          "label": "Exact panel",
+          "x": 1,
+          "y": 1,
+          "width": 46,
+          "height": 46,
+          "rotated": false
+        }
+      ],
+      "cuts": []
+    }
+  ],
+  "P01": [
+    {
+      "free": [
+        [
+          16.75,
+          51.5,
+          31.0,
+          44.25
+        ],
+        [
+          8.5,
+          73.5,
+          8.125,
+          22.25
+        ],
+        [
+          4.375,
+          90.125,
+          4,
+          5.625
+        ],
+        [
+          0.25,
+          90.125,
+          4,
+          5.625
+        ],
+        [
+          44.875,
+          34.875,
+          2.875,
+          16.5
+        ],
+        [
+          47.0,
+          0.25,
+          0.75,
+          34.5
+        ]
+      ],
+      "parts": [
+        {
+          "id": "B18-SIDE-1",
+          "label": "Cabinet side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "B18-SIDE-2",
+          "label": "Cabinet side",
+          "x": 23.625,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "B18-BOTTOM-1",
+          "label": "Bottom",
+          "x": 0.25,
+          "y": 34.875,
+          "width": 22.5,
+          "height": 16.5,
+          "rotated": false
+        },
+        {
+          "id": "B18-SHELF-1",
+          "label": "Adjustable shelf",
+          "x": 22.875,
+          "y": 34.875,
+          "width": 21.875,
+          "height": 16.375,
+          "rotated": false
+        },
+        {
+          "id": "B18-SHELF-2",
+          "label": "Adjustable shelf",
+          "x": 0.25,
+          "y": 51.5,
+          "width": 16.375,
+          "height": 21.875,
+          "rotated": true
+        },
+        {
+          "id": "B18-STRETCHER-1",
+          "label": "Top stretcher",
+          "x": 0.25,
+          "y": 73.5,
+          "width": 4,
+          "height": 16.5,
+          "rotated": false
+        },
+        {
+          "id": "B18-STRETCHER-2",
+          "label": "Top stretcher",
+          "x": 4.375,
+          "y": 73.5,
+          "width": 4,
+          "height": 16.5,
+          "rotated": false
+        }
+      ],
+      "cuts": [
+        {
+          "part": "B18-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 34.75,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            34.5
+          ],
+          "axis": "X",
+          "at": 23.5,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SIDE-2",
+          "rect": [
+            23.625,
+            0.25,
+            24.125,
+            34.5
+          ],
+          "axis": "X",
+          "at": 46.875,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-BOTTOM-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            60.875
+          ],
+          "axis": "Y",
+          "at": 51.375,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-BOTTOM-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            16.5
+          ],
+          "axis": "X",
+          "at": 22.75,
+          "length": 16.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SHELF-1",
+          "rect": [
+            22.875,
+            34.875,
+            24.875,
+            16.5
+          ],
+          "axis": "X",
+          "at": 44.75,
+          "length": 16.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SHELF-1",
+          "rect": [
+            22.875,
+            34.875,
+            21.875,
+            16.5
+          ],
+          "axis": "Y",
+          "at": 51.25,
+          "length": 21.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SHELF-2",
+          "rect": [
+            0.25,
+            51.5,
+            47.5,
+            44.25
+          ],
+          "axis": "X",
+          "at": 16.625,
+          "length": 44.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-SHELF-2",
+          "rect": [
+            0.25,
+            51.5,
+            16.375,
+            44.25
+          ],
+          "axis": "Y",
+          "at": 73.375,
+          "length": 16.375,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-STRETCHER-1",
+          "rect": [
+            0.25,
+            73.5,
+            16.375,
+            22.25
+          ],
+          "axis": "X",
+          "at": 4.25,
+          "length": 22.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-STRETCHER-1",
+          "rect": [
+            0.25,
+            73.5,
+            4,
+            22.25
+          ],
+          "axis": "Y",
+          "at": 90.0,
+          "length": 4,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-STRETCHER-2",
+          "rect": [
+            4.375,
+            73.5,
+            12.25,
+            22.25
+          ],
+          "axis": "X",
+          "at": 8.375,
+          "length": 22.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B18-STRETCHER-2",
+          "rect": [
+            4.375,
+            73.5,
+            4,
+            22.25
+          ],
+          "axis": "Y",
+          "at": 90.0,
+          "length": 4,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ],
+  "P02": [
+    {
+      "free": [
+        [
+          30.5,
+          57.5,
+          17.25,
+          38.25
+        ],
+        [
+          26.375,
+          92.125,
+          4,
+          3.625
+        ],
+        [
+          22.25,
+          92.125,
+          4,
+          3.625
+        ],
+        [
+          0.25,
+          92.0,
+          21.875,
+          3.75
+        ],
+        [
+          34.875,
+          34.875,
+          12.875,
+          22.5
+        ],
+        [
+          47.0,
+          0.25,
+          0.75,
+          34.5
+        ]
+      ],
+      "parts": [
+        {
+          "id": "B36-SIDE-1",
+          "label": "Cabinet side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "B36-SIDE-2",
+          "label": "Cabinet side",
+          "x": 23.625,
+          "y": 0.25,
+          "width": 23.25,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "B36-BOTTOM-1",
+          "label": "Bottom",
+          "x": 0.25,
+          "y": 34.875,
+          "width": 34.5,
+          "height": 22.5,
+          "rotated": true
+        },
+        {
+          "id": "B36-SHELF-1",
+          "label": "Adjustable shelf",
+          "x": 0.25,
+          "y": 57.5,
+          "width": 21.875,
+          "height": 34.375,
+          "rotated": false
+        },
+        {
+          "id": "B36-STRETCHER-1",
+          "label": "Top stretcher",
+          "x": 22.25,
+          "y": 57.5,
+          "width": 4,
+          "height": 34.5,
+          "rotated": false
+        },
+        {
+          "id": "B36-STRETCHER-2",
+          "label": "Top stretcher",
+          "x": 26.375,
+          "y": 57.5,
+          "width": 4,
+          "height": 34.5,
+          "rotated": false
+        }
+      ],
+      "cuts": [
+        {
+          "part": "B36-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 34.75,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            34.5
+          ],
+          "axis": "X",
+          "at": 23.5,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-SIDE-2",
+          "rect": [
+            23.625,
+            0.25,
+            24.125,
+            34.5
+          ],
+          "axis": "X",
+          "at": 46.875,
+          "length": 34.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-BOTTOM-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            60.875
+          ],
+          "axis": "Y",
+          "at": 57.375,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-BOTTOM-1",
+          "rect": [
+            0.25,
+            34.875,
+            47.5,
+            22.5
+          ],
+          "axis": "X",
+          "at": 34.75,
+          "length": 22.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-SHELF-1",
+          "rect": [
+            0.25,
+            57.5,
+            47.5,
+            38.25
+          ],
+          "axis": "X",
+          "at": 22.125,
+          "length": 38.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-SHELF-1",
+          "rect": [
+            0.25,
+            57.5,
+            21.875,
+            38.25
+          ],
+          "axis": "Y",
+          "at": 91.875,
+          "length": 21.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-STRETCHER-1",
+          "rect": [
+            22.25,
+            57.5,
+            25.5,
+            38.25
+          ],
+          "axis": "X",
+          "at": 26.25,
+          "length": 38.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-STRETCHER-1",
+          "rect": [
+            22.25,
+            57.5,
+            4,
+            38.25
+          ],
+          "axis": "Y",
+          "at": 92.0,
+          "length": 4,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-STRETCHER-2",
+          "rect": [
+            26.375,
+            57.5,
+            21.375,
+            38.25
+          ],
+          "axis": "X",
+          "at": 30.375,
+          "length": 38.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "B36-STRETCHER-2",
+          "rect": [
+            26.375,
+            57.5,
+            4,
+            38.25
+          ],
+          "axis": "Y",
+          "at": 92.0,
+          "length": 4,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ],
+  "P03": [
+    {
+      "free": [
+        [
+          11.625,
+          33.625,
+          36.125,
+          62.125
+        ],
+        [
+          34.125,
+          22.625,
+          13.625,
+          10.875
+        ],
+        [
+          34.125,
+          11.625,
+          13.625,
+          10.875
+        ],
+        [
+          34.25,
+          0.25,
+          13.5,
+          11.25
+        ],
+        [
+          0.25,
+          83.125,
+          11.25,
+          12.625
+        ]
+      ],
+      "parts": [
+        {
+          "id": "W24-SIDE-1",
+          "label": "Wall-cabinet side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 11.25,
+          "height": 30,
+          "rotated": false
+        },
+        {
+          "id": "W24-SIDE-2",
+          "label": "Wall-cabinet side",
+          "x": 0.25,
+          "y": 30.375,
+          "width": 11.25,
+          "height": 30,
+          "rotated": false
+        },
+        {
+          "id": "W24-TB-1",
+          "label": "Top / bottom",
+          "x": 0.25,
+          "y": 60.5,
+          "width": 11.25,
+          "height": 22.5,
+          "rotated": false
+        },
+        {
+          "id": "W24-TB-2",
+          "label": "Top / bottom",
+          "x": 11.625,
+          "y": 0.25,
+          "width": 22.5,
+          "height": 11.25,
+          "rotated": true
+        },
+        {
+          "id": "W24-SHELF-1",
+          "label": "Adjustable shelf",
+          "x": 11.625,
+          "y": 11.625,
+          "width": 22.375,
+          "height": 10.875,
+          "rotated": true
+        },
+        {
+          "id": "W24-SHELF-2",
+          "label": "Adjustable shelf",
+          "x": 11.625,
+          "y": 22.625,
+          "width": 22.375,
+          "height": 10.875,
+          "rotated": true
+        }
+      ],
+      "cuts": [
+        {
+          "part": "W24-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "X",
+          "at": 11.5,
+          "length": 95.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            11.25,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 30.25,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SIDE-2",
+          "rect": [
+            0.25,
+            30.375,
+            11.25,
+            65.375
+          ],
+          "axis": "Y",
+          "at": 60.375,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-TB-1",
+          "rect": [
+            0.25,
+            60.5,
+            11.25,
+            35.25
+          ],
+          "axis": "Y",
+          "at": 83.0,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-TB-2",
+          "rect": [
+            11.625,
+            0.25,
+            36.125,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 11.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-TB-2",
+          "rect": [
+            11.625,
+            0.25,
+            36.125,
+            11.25
+          ],
+          "axis": "X",
+          "at": 34.125,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SHELF-1",
+          "rect": [
+            11.625,
+            11.625,
+            36.125,
+            84.125
+          ],
+          "axis": "Y",
+          "at": 22.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SHELF-1",
+          "rect": [
+            11.625,
+            11.625,
+            36.125,
+            10.875
+          ],
+          "axis": "X",
+          "at": 34.0,
+          "length": 10.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SHELF-2",
+          "rect": [
+            11.625,
+            22.625,
+            36.125,
+            73.125
+          ],
+          "axis": "Y",
+          "at": 33.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W24-SHELF-2",
+          "rect": [
+            11.625,
+            22.625,
+            36.125,
+            10.875
+          ],
+          "axis": "X",
+          "at": 34.0,
+          "length": 10.875,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ],
+  "P04": [
+    {
+      "free": [
+        [
+          11.625,
+          33.625,
+          36.125,
+          62.125
+        ],
+        [
+          40.125,
+          22.625,
+          7.625,
+          10.875
+        ],
+        [
+          40.125,
+          11.625,
+          7.625,
+          10.875
+        ],
+        [
+          40.25,
+          0.25,
+          7.5,
+          11.25
+        ],
+        [
+          0.25,
+          89.125,
+          11.25,
+          6.625
+        ]
+      ],
+      "parts": [
+        {
+          "id": "W30-SIDE-1",
+          "label": "Wall-cabinet side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 11.25,
+          "height": 30,
+          "rotated": false
+        },
+        {
+          "id": "W30-SIDE-2",
+          "label": "Wall-cabinet side",
+          "x": 0.25,
+          "y": 30.375,
+          "width": 11.25,
+          "height": 30,
+          "rotated": false
+        },
+        {
+          "id": "W30-TB-1",
+          "label": "Top / bottom",
+          "x": 0.25,
+          "y": 60.5,
+          "width": 11.25,
+          "height": 28.5,
+          "rotated": false
+        },
+        {
+          "id": "W30-TB-2",
+          "label": "Top / bottom",
+          "x": 11.625,
+          "y": 0.25,
+          "width": 28.5,
+          "height": 11.25,
+          "rotated": true
+        },
+        {
+          "id": "W30-SHELF-1",
+          "label": "Adjustable shelf",
+          "x": 11.625,
+          "y": 11.625,
+          "width": 28.375,
+          "height": 10.875,
+          "rotated": true
+        },
+        {
+          "id": "W30-SHELF-2",
+          "label": "Adjustable shelf",
+          "x": 11.625,
+          "y": 22.625,
+          "width": 28.375,
+          "height": 10.875,
+          "rotated": true
+        }
+      ],
+      "cuts": [
+        {
+          "part": "W30-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "X",
+          "at": 11.5,
+          "length": 95.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            11.25,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 30.25,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SIDE-2",
+          "rect": [
+            0.25,
+            30.375,
+            11.25,
+            65.375
+          ],
+          "axis": "Y",
+          "at": 60.375,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-TB-1",
+          "rect": [
+            0.25,
+            60.5,
+            11.25,
+            35.25
+          ],
+          "axis": "Y",
+          "at": 89.0,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-TB-2",
+          "rect": [
+            11.625,
+            0.25,
+            36.125,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 11.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-TB-2",
+          "rect": [
+            11.625,
+            0.25,
+            36.125,
+            11.25
+          ],
+          "axis": "X",
+          "at": 40.125,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SHELF-1",
+          "rect": [
+            11.625,
+            11.625,
+            36.125,
+            84.125
+          ],
+          "axis": "Y",
+          "at": 22.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SHELF-1",
+          "rect": [
+            11.625,
+            11.625,
+            36.125,
+            10.875
+          ],
+          "axis": "X",
+          "at": 40.0,
+          "length": 10.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SHELF-2",
+          "rect": [
+            11.625,
+            22.625,
+            36.125,
+            73.125
+          ],
+          "axis": "Y",
+          "at": 33.5,
+          "length": 36.125,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "W30-SHELF-2",
+          "rect": [
+            11.625,
+            22.625,
+            36.125,
+            10.875
+          ],
+          "axis": "X",
+          "at": 40.0,
+          "length": 10.875,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ],
+  "P05": [
+    {
+      "free": [
+        [
+          45.375,
+          46.75,
+          2.375,
+          49.0
+        ],
+        [
+          34.375,
+          93.25,
+          10.875,
+          2.5
+        ],
+        [
+          45.375,
+          0.25,
+          2.375,
+          46.375
+        ],
+        [
+          23.0,
+          93.5,
+          11.25,
+          2.25
+        ],
+        [
+          11.625,
+          72.375,
+          11.25,
+          23.375
+        ],
+        [
+          0.25,
+          72.375,
+          11.25,
+          23.375
+        ]
+      ],
+      "parts": [
+        {
+          "id": "BK48-SIDE-1",
+          "label": "Bookcase side",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 11.25,
+          "height": 72,
+          "rotated": false
+        },
+        {
+          "id": "BK48-SIDE-2",
+          "label": "Bookcase side",
+          "x": 11.625,
+          "y": 0.25,
+          "width": 11.25,
+          "height": 72,
+          "rotated": false
+        },
+        {
+          "id": "BK48-TB-1",
+          "label": "Top / bottom",
+          "x": 23.0,
+          "y": 0.25,
+          "width": 11.25,
+          "height": 46.5,
+          "rotated": false
+        },
+        {
+          "id": "BK48-TB-2",
+          "label": "Top / bottom",
+          "x": 23.0,
+          "y": 46.875,
+          "width": 11.25,
+          "height": 46.5,
+          "rotated": false
+        },
+        {
+          "id": "BK48-SHELF-1",
+          "label": "Adjustable shelf",
+          "x": 34.375,
+          "y": 0.25,
+          "width": 10.875,
+          "height": 46.375,
+          "rotated": false
+        },
+        {
+          "id": "BK48-SHELF-2",
+          "label": "Adjustable shelf",
+          "x": 34.375,
+          "y": 46.75,
+          "width": 10.875,
+          "height": 46.375,
+          "rotated": false
+        }
+      ],
+      "cuts": [
+        {
+          "part": "BK48-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "X",
+          "at": 11.5,
+          "length": 95.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SIDE-1",
+          "rect": [
+            0.25,
+            0.25,
+            11.25,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 72.25,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SIDE-2",
+          "rect": [
+            11.625,
+            0.25,
+            36.125,
+            95.5
+          ],
+          "axis": "X",
+          "at": 22.875,
+          "length": 95.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SIDE-2",
+          "rect": [
+            11.625,
+            0.25,
+            11.25,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 72.25,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-TB-1",
+          "rect": [
+            23.0,
+            0.25,
+            24.75,
+            95.5
+          ],
+          "axis": "X",
+          "at": 34.25,
+          "length": 95.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-TB-1",
+          "rect": [
+            23.0,
+            0.25,
+            11.25,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 46.75,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-TB-2",
+          "rect": [
+            23.0,
+            46.875,
+            11.25,
+            48.875
+          ],
+          "axis": "Y",
+          "at": 93.375,
+          "length": 11.25,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-1",
+          "rect": [
+            34.375,
+            0.25,
+            13.375,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 46.625,
+          "length": 13.375,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-1",
+          "rect": [
+            34.375,
+            0.25,
+            13.375,
+            46.375
+          ],
+          "axis": "X",
+          "at": 45.25,
+          "length": 46.375,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-2",
+          "rect": [
+            34.375,
+            46.75,
+            13.375,
+            49.0
+          ],
+          "axis": "X",
+          "at": 45.25,
+          "length": 49.0,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-2",
+          "rect": [
+            34.375,
+            46.75,
+            10.875,
+            49.0
+          ],
+          "axis": "Y",
+          "at": 93.125,
+          "length": 10.875,
+          "kerf_used": 0.125
+        }
+      ]
+    },
+    {
+      "free": [
+        [
+          0.25,
+          28.5,
+          47.5,
+          67.25
+        ],
+        [
+          46.875,
+          25.375,
+          0.875,
+          3
+        ],
+        [
+          46.875,
+          22.25,
+          0.875,
+          3
+        ],
+        [
+          46.75,
+          11.25,
+          1.0,
+          10.875
+        ],
+        [
+          46.75,
+          0.25,
+          1.0,
+          10.875
+        ]
+      ],
+      "parts": [
+        {
+          "id": "BK48-SHELF-3",
+          "label": "Adjustable shelf",
+          "x": 0.25,
+          "y": 0.25,
+          "width": 46.375,
+          "height": 10.875,
+          "rotated": true
+        },
+        {
+          "id": "BK48-SHELF-4",
+          "label": "Adjustable shelf",
+          "x": 0.25,
+          "y": 11.25,
+          "width": 46.375,
+          "height": 10.875,
+          "rotated": true
+        },
+        {
+          "id": "BK48-RAIL-1",
+          "label": "Front / back rail",
+          "x": 0.25,
+          "y": 22.25,
+          "width": 46.5,
+          "height": 3,
+          "rotated": true
+        },
+        {
+          "id": "BK48-RAIL-2",
+          "label": "Front / back rail",
+          "x": 0.25,
+          "y": 25.375,
+          "width": 46.5,
+          "height": 3,
+          "rotated": true
+        }
+      ],
+      "cuts": [
+        {
+          "part": "BK48-SHELF-3",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            95.5
+          ],
+          "axis": "Y",
+          "at": 11.125,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-3",
+          "rect": [
+            0.25,
+            0.25,
+            47.5,
+            10.875
+          ],
+          "axis": "X",
+          "at": 46.625,
+          "length": 10.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-4",
+          "rect": [
+            0.25,
+            11.25,
+            47.5,
+            84.5
+          ],
+          "axis": "Y",
+          "at": 22.125,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-SHELF-4",
+          "rect": [
+            0.25,
+            11.25,
+            47.5,
+            10.875
+          ],
+          "axis": "X",
+          "at": 46.625,
+          "length": 10.875,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-RAIL-1",
+          "rect": [
+            0.25,
+            22.25,
+            47.5,
+            73.5
+          ],
+          "axis": "Y",
+          "at": 25.25,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-RAIL-1",
+          "rect": [
+            0.25,
+            22.25,
+            47.5,
+            3
+          ],
+          "axis": "X",
+          "at": 46.75,
+          "length": 3,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-RAIL-2",
+          "rect": [
+            0.25,
+            25.375,
+            47.5,
+            70.375
+          ],
+          "axis": "Y",
+          "at": 28.375,
+          "length": 47.5,
+          "kerf_used": 0.125
+        },
+        {
+          "part": "BK48-RAIL-2",
+          "rect": [
+            0.25,
+            25.375,
+            47.5,
+            3
+          ],
+          "axis": "X",
+          "at": 46.75,
+          "length": 3,
+          "kerf_used": 0.125
+        }
+      ]
+    }
+  ]
+}

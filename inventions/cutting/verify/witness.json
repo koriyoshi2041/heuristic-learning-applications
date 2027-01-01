@@ -1,0 +1,2490 @@
+{
+ "B01_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "item-1",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "item-2",
+     "quantity": 1,
+     "w": 720,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "item-3",
+     "quantity": 2,
+     "w": 700,
+     "h": 908,
+     "turn": true
+    },
+    {
+     "id": "item-4",
+     "quantity": 2,
+     "w": 128,
+     "h": 912,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   605,
+   1038
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "item-1",
+     [
+      "X",
+      744,
+      "item-1",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     908,
+     [
+      "X",
+      700,
+      "item-3",
+      [
+       "X",
+       700,
+       "item-3",
+       "offcut"
+      ]
+     ],
+     [
+      "X",
+      912,
+      [
+       "Y",
+       128,
+       "item-4",
+       [
+        "Y",
+        128,
+        "item-4",
+        [
+         "Y",
+         720,
+         "item-2",
+         "offcut"
+        ]
+       ]
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 202,
+   "cavity_points": 213,
+   "frontier": [
+    [
+     1520,
+     123
+    ],
+    [
+     1389,
+     200
+    ],
+    [
+     1258,
+     331
+    ],
+    [
+     797,
+     580
+    ],
+    [
+     609,
+     772
+    ],
+    [
+     605,
+     1038
+    ],
+    [
+     114,
+     1949
+    ],
+    [
+     50,
+     3056
+    ]
+   ]
+  }
+ },
+ "P01_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B18-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B18-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 528,
+     "turn": true
+    },
+    {
+     "id": "B18-SHELF",
+     "quantity": 2,
+     "w": 700,
+     "h": 524,
+     "turn": true
+    },
+    {
+     "id": "B18-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 528,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   817,
+   1949
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B18-SIDE",
+     [
+      "X",
+      744,
+      "B18-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     700,
+     [
+      "Y",
+      128,
+      [
+       "X",
+       528,
+       "B18-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       524,
+       "B18-SHELF",
+       [
+        "Y",
+        524,
+        "B18-SHELF",
+        [
+         "X",
+         128,
+         [
+          "Y",
+          528,
+          "B18-STRETCHER",
+          "offcut"
+         ],
+         [
+          "X",
+          528,
+          [
+           "Y",
+           720,
+           "B18-BOTTOM",
+           "offcut"
+          ],
+          "offcut"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 278,
+   "cavity_points": 157,
+   "frontier": [
+    [
+     1520,
+     895
+    ],
+    [
+     993,
+     1418
+    ],
+    [
+     989,
+     1422
+    ],
+    [
+     817,
+     1949
+    ],
+    [
+     773,
+     2002
+    ],
+    [
+     246,
+     3056
+    ]
+   ]
+  }
+ },
+ "P02_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B36-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B36-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 1104,
+     "turn": true
+    },
+    {
+     "id": "B36-SHELF",
+     "quantity": 1,
+     "w": 700,
+     "h": 1100,
+     "turn": true
+    },
+    {
+     "id": "B36-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 1104,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   1520,
+   580
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B36-SIDE",
+     [
+      "X",
+      744,
+      "B36-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     1104,
+     [
+      "X",
+      700,
+      [
+       "Y",
+       1100,
+       "B36-SHELF",
+       "offcut"
+      ],
+      [
+       "X",
+       720,
+       "B36-BOTTOM",
+       "offcut"
+      ]
+     ],
+     [
+      "Y",
+      128,
+      [
+       "X",
+       1104,
+       "B36-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       128,
+       [
+        "X",
+        1104,
+        "B36-STRETCHER",
+        "offcut"
+       ],
+       "offcut"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 36,
+   "occupied_points": 109,
+   "cavity_points": 150,
+   "frontier": [
+    [
+     1520,
+     580
+    ],
+    [
+     797,
+     584
+    ],
+    [
+     666,
+     1115
+    ],
+    [
+     555,
+     1226
+    ],
+    [
+     535,
+     1246
+    ],
+    [
+     417,
+     1949
+    ],
+    [
+     70,
+     3056
+    ]
+   ]
+  }
+ },
+ "P03_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W24-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W24-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 720,
+     "turn": true
+    },
+    {
+     "id": "W24-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 716,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   1157,
+   2342
+  ],
+  "forest": [
+   [
+    "Y",
+    360,
+    [
+     "X",
+     720,
+     "W24-TB",
+     [
+      "X",
+      720,
+      "W24-TB",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      716,
+      [
+       "X",
+       348,
+       "W24-SHELF",
+       "offcut"
+      ],
+      [
+       "Y",
+       960,
+       "W24-SIDE",
+       [
+        "Y",
+        960,
+        "W24-SIDE",
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "Y",
+      348,
+      [
+       "X",
+       716,
+       "W24-SHELF",
+       "offcut"
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 146,
+   "cavity_points": 70,
+   "frontier": [
+    [
+     1520,
+     1742
+    ],
+    [
+     1169,
+     2093
+    ],
+    [
+     1157,
+     2342
+    ],
+    [
+     818,
+     2693
+    ],
+    [
+     797,
+     3056
+    ]
+   ]
+  }
+ },
+ "P04_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W30-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W30-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "W30-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 908,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   1157,
+   2141
+  ],
+  "forest": [
+   [
+    "X",
+    360,
+    [
+     "Y",
+     912,
+     "W30-TB",
+     [
+      "Y",
+      960,
+      "W30-SIDE",
+      [
+       "Y",
+       960,
+       "W30-SIDE",
+       "offcut"
+      ]
+     ]
+    ],
+    [
+     "Y",
+     912,
+     [
+      "X",
+      348,
+      [
+       "Y",
+       908,
+       "W30-SHELF",
+       "offcut"
+      ],
+      [
+       "X",
+       348,
+       [
+        "Y",
+        908,
+        "W30-SHELF",
+        "offcut"
+       ],
+       [
+        "X",
+        360,
+        "W30-TB",
+        "offcut"
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 138,
+   "cavity_points": 73,
+   "frontier": [
+    [
+     1520,
+     1391
+    ],
+    [
+     1169,
+     2093
+    ],
+    [
+     1157,
+     2141
+    ],
+    [
+     806,
+     2693
+    ],
+    [
+     794,
+     3056
+    ]
+   ]
+  }
+ },
+ "P05_3": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 2,
+   "pieces": [
+    {
+     "id": "BK48-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 2304,
+     "turn": false
+    },
+    {
+     "id": "BK48-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 1488,
+     "turn": true
+    },
+    {
+     "id": "BK48-SHELF",
+     "quantity": 4,
+     "w": 348,
+     "h": 1484,
+     "turn": true
+    },
+    {
+     "id": "BK48-RAIL",
+     "quantity": 2,
+     "w": 96,
+     "h": 1488,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 3,
+  "status": "optimal",
+  "size": [
+   1157,
+   2957
+  ],
+  "forest": [
+   [
+    "Y",
+    96,
+    [
+     "X",
+     1488,
+     "BK48-RAIL",
+     "offcut"
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      2304,
+      "BK48-SIDE",
+      "offcut"
+     ],
+     "offcut"
+    ]
+   ],
+   [
+    "X",
+    348,
+    [
+     "Y",
+     1484,
+     "BK48-SHELF",
+     [
+      "Y",
+      1484,
+      "BK48-SHELF",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     798,
+     [
+      "Y",
+      1488,
+      [
+       "X",
+       96,
+       "BK48-RAIL",
+       [
+        "X",
+        348,
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         "offcut"
+        ],
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         "offcut"
+        ]
+       ]
+      ],
+      [
+       "X",
+       360,
+       [
+        "Y",
+        1488,
+        "BK48-TB",
+        "offcut"
+       ],
+       [
+        "X",
+        360,
+        [
+         "Y",
+         1488,
+         "BK48-TB",
+         "offcut"
+        ],
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "X",
+      360,
+      [
+       "Y",
+       2304,
+       "BK48-SIDE",
+       "offcut"
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 135,
+   "occupied_points": 347,
+   "cavity_points": 659,
+   "frontier": [
+    [
+     1520,
+     2156
+    ],
+    [
+     1421,
+     2255
+    ],
+    [
+     1322,
+     2354
+    ],
+    [
+     1169,
+     2507
+    ],
+    [
+     1157,
+     2957
+    ],
+    [
+     1070,
+     3056
+    ]
+   ]
+  }
+ },
+ "B01_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "item-1",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "item-2",
+     "quantity": 1,
+     "w": 720,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "item-3",
+     "quantity": 2,
+     "w": 700,
+     "h": 908,
+     "turn": true
+    },
+    {
+     "id": "item-4",
+     "quantity": 2,
+     "w": 128,
+     "h": 912,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   604,
+   1036
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "item-1",
+     [
+      "X",
+      744,
+      "item-1",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     908,
+     [
+      "X",
+      700,
+      "item-3",
+      [
+       "X",
+       700,
+       "item-3",
+       "offcut"
+      ]
+     ],
+     [
+      "X",
+      912,
+      [
+       "Y",
+       128,
+       "item-4",
+       [
+        "Y",
+        128,
+        "item-4",
+        [
+         "Y",
+         720,
+         "item-2",
+         "offcut"
+        ]
+       ]
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 202,
+   "cavity_points": 213,
+   "frontier": [
+    [
+     1520,
+     120
+    ],
+    [
+     1388,
+     196
+    ],
+    [
+     1256,
+     328
+    ],
+    [
+     796,
+     576
+    ],
+    [
+     608,
+     768
+    ],
+    [
+     604,
+     1036
+    ],
+    [
+     112,
+     1948
+    ],
+    [
+     48,
+     3056
+    ]
+   ]
+  }
+ },
+ "P01_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B18-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B18-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 528,
+     "turn": true
+    },
+    {
+     "id": "B18-SHELF",
+     "quantity": 2,
+     "w": 700,
+     "h": 524,
+     "turn": true
+    },
+    {
+     "id": "B18-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 528,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   816,
+   1948
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B18-SIDE",
+     [
+      "X",
+      744,
+      "B18-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     700,
+     [
+      "Y",
+      128,
+      [
+       "X",
+       528,
+       "B18-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       524,
+       "B18-SHELF",
+       [
+        "Y",
+        524,
+        "B18-SHELF",
+        [
+         "X",
+         128,
+         [
+          "Y",
+          528,
+          "B18-STRETCHER",
+          "offcut"
+         ],
+         [
+          "X",
+          528,
+          [
+           "Y",
+           720,
+           "B18-BOTTOM",
+           "offcut"
+          ],
+          "offcut"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 278,
+   "cavity_points": 157,
+   "frontier": [
+    [
+     1520,
+     892
+    ],
+    [
+     992,
+     1416
+    ],
+    [
+     988,
+     1420
+    ],
+    [
+     816,
+     1948
+    ],
+    [
+     772,
+     2000
+    ],
+    [
+     244,
+     3056
+    ]
+   ]
+  }
+ },
+ "P02_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B36-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B36-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 1104,
+     "turn": true
+    },
+    {
+     "id": "B36-SHELF",
+     "quantity": 1,
+     "w": 700,
+     "h": 1100,
+     "turn": true
+    },
+    {
+     "id": "B36-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 1104,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   1520,
+   576
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B36-SIDE",
+     [
+      "X",
+      744,
+      "B36-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     1104,
+     [
+      "X",
+      700,
+      [
+       "Y",
+       1100,
+       "B36-SHELF",
+       null
+      ],
+      [
+       "X",
+       720,
+       "B36-BOTTOM",
+       "offcut"
+      ]
+     ],
+     [
+      "Y",
+      128,
+      [
+       "X",
+       1104,
+       "B36-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       128,
+       [
+        "X",
+        1104,
+        "B36-STRETCHER",
+        "offcut"
+       ],
+       "offcut"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 36,
+   "occupied_points": 109,
+   "cavity_points": 150,
+   "frontier": [
+    [
+     1520,
+     576
+    ],
+    [
+     796,
+     580
+    ],
+    [
+     664,
+     1112
+    ],
+    [
+     552,
+     1224
+    ],
+    [
+     532,
+     1244
+    ],
+    [
+     416,
+     1948
+    ],
+    [
+     68,
+     3056
+    ]
+   ]
+  }
+ },
+ "P03_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W24-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W24-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 720,
+     "turn": true
+    },
+    {
+     "id": "W24-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 716,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   1156,
+   2340
+  ],
+  "forest": [
+   [
+    "Y",
+    360,
+    [
+     "X",
+     720,
+     "W24-TB",
+     [
+      "X",
+      720,
+      "W24-TB",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      716,
+      [
+       "X",
+       348,
+       "W24-SHELF",
+       "offcut"
+      ],
+      [
+       "Y",
+       960,
+       "W24-SIDE",
+       [
+        "Y",
+        960,
+        "W24-SIDE",
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "Y",
+      348,
+      [
+       "X",
+       716,
+       "W24-SHELF",
+       "offcut"
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 144,
+   "cavity_points": 70,
+   "frontier": [
+    [
+     1520,
+     1740
+    ],
+    [
+     1168,
+     2092
+    ],
+    [
+     1156,
+     2340
+    ],
+    [
+     816,
+     2692
+    ],
+    [
+     796,
+     3056
+    ]
+   ]
+  }
+ },
+ "P04_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W30-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W30-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "W30-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 908,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   1156,
+   2140
+  ],
+  "forest": [
+   [
+    "X",
+    360,
+    [
+     "Y",
+     912,
+     "W30-TB",
+     [
+      "Y",
+      960,
+      "W30-SIDE",
+      [
+       "Y",
+       960,
+       "W30-SIDE",
+       "offcut"
+      ]
+     ]
+    ],
+    [
+     "Y",
+     912,
+     [
+      "X",
+      348,
+      [
+       "Y",
+       908,
+       "W30-SHELF",
+       null
+      ],
+      [
+       "X",
+       348,
+       [
+        "Y",
+        908,
+        "W30-SHELF",
+        null
+       ],
+       [
+        "X",
+        360,
+        "W30-TB",
+        "offcut"
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 138,
+   "cavity_points": 73,
+   "frontier": [
+    [
+     1520,
+     1388
+    ],
+    [
+     1168,
+     2092
+    ],
+    [
+     1156,
+     2140
+    ],
+    [
+     804,
+     2692
+    ],
+    [
+     792,
+     3056
+    ]
+   ]
+  }
+ },
+ "P05_4": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 2,
+   "pieces": [
+    {
+     "id": "BK48-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 2304,
+     "turn": false
+    },
+    {
+     "id": "BK48-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 1488,
+     "turn": true
+    },
+    {
+     "id": "BK48-SHELF",
+     "quantity": 4,
+     "w": 348,
+     "h": 1484,
+     "turn": true
+    },
+    {
+     "id": "BK48-RAIL",
+     "quantity": 2,
+     "w": 96,
+     "h": 1488,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 4,
+  "status": "optimal",
+  "size": [
+   1156,
+   2956
+  ],
+  "forest": [
+   [
+    "Y",
+    96,
+    [
+     "X",
+     1488,
+     "BK48-RAIL",
+     "offcut"
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      2304,
+      "BK48-SIDE",
+      "offcut"
+     ],
+     "offcut"
+    ]
+   ],
+   [
+    "X",
+    348,
+    [
+     "Y",
+     1484,
+     "BK48-SHELF",
+     [
+      "Y",
+      1484,
+      "BK48-SHELF",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     800,
+     [
+      "Y",
+      1488,
+      [
+       "X",
+       96,
+       "BK48-RAIL",
+       [
+        "X",
+        348,
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         null
+        ],
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         null
+        ]
+       ]
+      ],
+      [
+       "X",
+       360,
+       [
+        "Y",
+        1488,
+        "BK48-TB",
+        "offcut"
+       ],
+       [
+        "X",
+        360,
+        [
+         "Y",
+         1488,
+         "BK48-TB",
+         "offcut"
+        ],
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "X",
+      360,
+      [
+       "Y",
+       2304,
+       "BK48-SIDE",
+       "offcut"
+      ],
+      null
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 135,
+   "occupied_points": 347,
+   "cavity_points": 658,
+   "frontier": [
+    [
+     1520,
+     2152
+    ],
+    [
+     1420,
+     2252
+    ],
+    [
+     1320,
+     2352
+    ],
+    [
+     1168,
+     2504
+    ],
+    [
+     1156,
+     2956
+    ],
+    [
+     1068,
+     3056
+    ]
+   ]
+  }
+ },
+ "B01_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "item-1",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "item-2",
+     "quantity": 1,
+     "w": 720,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "item-3",
+     "quantity": 2,
+     "w": 700,
+     "h": 908,
+     "turn": true
+    },
+    {
+     "id": "item-4",
+     "quantity": 2,
+     "w": 128,
+     "h": 912,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   603,
+   1034
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "item-1",
+     [
+      "X",
+      744,
+      "item-1",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     908,
+     [
+      "X",
+      700,
+      "item-3",
+      [
+       "X",
+       700,
+       "item-3",
+       "offcut"
+      ]
+     ],
+     [
+      "X",
+      912,
+      [
+       "Y",
+       128,
+       "item-4",
+       [
+        "Y",
+        128,
+        "item-4",
+        [
+         "Y",
+         720,
+         "item-2",
+         "offcut"
+        ]
+       ]
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 202,
+   "cavity_points": 213,
+   "frontier": [
+    [
+     1520,
+     117
+    ],
+    [
+     1387,
+     192
+    ],
+    [
+     1254,
+     325
+    ],
+    [
+     795,
+     572
+    ],
+    [
+     607,
+     764
+    ],
+    [
+     603,
+     1034
+    ],
+    [
+     110,
+     1947
+    ],
+    [
+     46,
+     3056
+    ]
+   ]
+  }
+ },
+ "P01_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B18-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B18-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 528,
+     "turn": true
+    },
+    {
+     "id": "B18-SHELF",
+     "quantity": 2,
+     "w": 700,
+     "h": 524,
+     "turn": true
+    },
+    {
+     "id": "B18-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 528,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   815,
+   1947
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B18-SIDE",
+     [
+      "X",
+      744,
+      "B18-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     700,
+     [
+      "Y",
+      128,
+      [
+       "X",
+       528,
+       "B18-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       524,
+       "B18-SHELF",
+       [
+        "Y",
+        524,
+        "B18-SHELF",
+        [
+         "X",
+         128,
+         [
+          "Y",
+          528,
+          "B18-STRETCHER",
+          "offcut"
+         ],
+         [
+          "X",
+          528,
+          [
+           "Y",
+           720,
+           "B18-BOTTOM",
+           "offcut"
+          ],
+          "offcut"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 54,
+   "occupied_points": 278,
+   "cavity_points": 157,
+   "frontier": [
+    [
+     1520,
+     889
+    ],
+    [
+     991,
+     1414
+    ],
+    [
+     987,
+     1418
+    ],
+    [
+     815,
+     1947
+    ],
+    [
+     771,
+     1998
+    ],
+    [
+     242,
+     3056
+    ]
+   ]
+  }
+ },
+ "P02_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "B36-SIDE",
+     "quantity": 2,
+     "w": 744,
+     "h": 1104,
+     "turn": false
+    },
+    {
+     "id": "B36-BOTTOM",
+     "quantity": 1,
+     "w": 720,
+     "h": 1104,
+     "turn": true
+    },
+    {
+     "id": "B36-SHELF",
+     "quantity": 1,
+     "w": 700,
+     "h": 1100,
+     "turn": true
+    },
+    {
+     "id": "B36-STRETCHER",
+     "quantity": 2,
+     "w": 128,
+     "h": 1104,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   1520,
+   572
+  ],
+  "forest": [
+   [
+    "Y",
+    1104,
+    [
+     "X",
+     744,
+     "B36-SIDE",
+     [
+      "X",
+      744,
+      "B36-SIDE",
+      "offcut"
+     ]
+    ],
+    [
+     "Y",
+     1104,
+     [
+      "X",
+      700,
+      [
+       "Y",
+       1100,
+       "B36-SHELF",
+       null
+      ],
+      [
+       "X",
+       720,
+       "B36-BOTTOM",
+       "offcut"
+      ]
+     ],
+     [
+      "Y",
+      128,
+      [
+       "X",
+       1104,
+       "B36-STRETCHER",
+       "offcut"
+      ],
+      [
+       "Y",
+       128,
+       [
+        "X",
+        1104,
+        "B36-STRETCHER",
+        "offcut"
+       ],
+       "offcut"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 36,
+   "occupied_points": 109,
+   "cavity_points": 150,
+   "frontier": [
+    [
+     1520,
+     572
+    ],
+    [
+     795,
+     576
+    ],
+    [
+     662,
+     1109
+    ],
+    [
+     549,
+     1222
+    ],
+    [
+     529,
+     1242
+    ],
+    [
+     415,
+     1947
+    ],
+    [
+     66,
+     3056
+    ]
+   ]
+  }
+ },
+ "P03_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W24-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W24-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 720,
+     "turn": true
+    },
+    {
+     "id": "W24-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 716,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   1155,
+   2338
+  ],
+  "forest": [
+   [
+    "Y",
+    360,
+    [
+     "X",
+     720,
+     "W24-TB",
+     [
+      "X",
+      720,
+      "W24-TB",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      716,
+      [
+       "X",
+       348,
+       "W24-SHELF",
+       "offcut"
+      ],
+      [
+       "Y",
+       960,
+       "W24-SIDE",
+       [
+        "Y",
+        960,
+        "W24-SIDE",
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "Y",
+      348,
+      [
+       "X",
+       716,
+       "W24-SHELF",
+       "offcut"
+      ],
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 144,
+   "cavity_points": 70,
+   "frontier": [
+    [
+     1520,
+     1738
+    ],
+    [
+     1167,
+     2091
+    ],
+    [
+     1155,
+     2338
+    ],
+    [
+     814,
+     2691
+    ],
+    [
+     795,
+     3056
+    ]
+   ]
+  }
+ },
+ "P04_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 1,
+   "pieces": [
+    {
+     "id": "W30-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 960,
+     "turn": false
+    },
+    {
+     "id": "W30-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 912,
+     "turn": true
+    },
+    {
+     "id": "W30-SHELF",
+     "quantity": 2,
+     "w": 348,
+     "h": 908,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   1155,
+   2139
+  ],
+  "forest": [
+   [
+    "X",
+    360,
+    [
+     "Y",
+     912,
+     "W30-TB",
+     [
+      "Y",
+      960,
+      "W30-SIDE",
+      [
+       "Y",
+       960,
+       "W30-SIDE",
+       "offcut"
+      ]
+     ]
+    ],
+    [
+     "Y",
+     912,
+     [
+      "X",
+      348,
+      [
+       "Y",
+       908,
+       "W30-SHELF",
+       null
+      ],
+      [
+       "X",
+       348,
+       [
+        "Y",
+        908,
+        "W30-SHELF",
+        null
+       ],
+       [
+        "X",
+        360,
+        "W30-TB",
+        "offcut"
+       ]
+      ]
+     ],
+     "offcut"
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 27,
+   "occupied_points": 138,
+   "cavity_points": 73,
+   "frontier": [
+    [
+     1520,
+     1385
+    ],
+    [
+     1167,
+     2091
+    ],
+    [
+     1155,
+     2139
+    ],
+    [
+     802,
+     2691
+    ],
+    [
+     790,
+     3056
+    ]
+   ]
+  }
+ },
+ "P05_5": {
+  "job": {
+   "stock": [
+    1536,
+    3072
+   ],
+   "trim": 8,
+   "sheets": 2,
+   "pieces": [
+    {
+     "id": "BK48-SIDE",
+     "quantity": 2,
+     "w": 360,
+     "h": 2304,
+     "turn": false
+    },
+    {
+     "id": "BK48-TB",
+     "quantity": 2,
+     "w": 360,
+     "h": 1488,
+     "turn": true
+    },
+    {
+     "id": "BK48-SHELF",
+     "quantity": 4,
+     "w": 348,
+     "h": 1484,
+     "turn": true
+    },
+    {
+     "id": "BK48-RAIL",
+     "quantity": 2,
+     "w": 96,
+     "h": 1488,
+     "turn": true
+    }
+   ]
+  },
+  "kerf": 5,
+  "status": "optimal",
+  "size": [
+   1155,
+   2955
+  ],
+  "forest": [
+   [
+    "Y",
+    96,
+    [
+     "X",
+     1488,
+     "BK48-RAIL",
+     "offcut"
+    ],
+    [
+     "X",
+     360,
+     [
+      "Y",
+      2304,
+      "BK48-SIDE",
+      "offcut"
+     ],
+     "offcut"
+    ]
+   ],
+   [
+    "X",
+    348,
+    [
+     "Y",
+     1484,
+     "BK48-SHELF",
+     [
+      "Y",
+      1484,
+      "BK48-SHELF",
+      "offcut"
+     ]
+    ],
+    [
+     "X",
+     802,
+     [
+      "Y",
+      1488,
+      [
+       "X",
+       96,
+       "BK48-RAIL",
+       [
+        "X",
+        348,
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         null
+        ],
+        [
+         "Y",
+         1484,
+         "BK48-SHELF",
+         null
+        ]
+       ]
+      ],
+      [
+       "X",
+       360,
+       [
+        "Y",
+        1488,
+        "BK48-TB",
+        "offcut"
+       ],
+       [
+        "X",
+        360,
+        [
+         "Y",
+         1488,
+         "BK48-TB",
+         "offcut"
+        ],
+        "offcut"
+       ]
+      ]
+     ],
+     [
+      "Y",
+      2304,
+      "BK48-SIDE",
+      "offcut"
+     ]
+    ]
+   ]
+  ],
+  "proof": {
+   "states": 135,
+   "occupied_points": 347,
+   "cavity_points": 658,
+   "frontier": [
+    [
+     1520,
+     2148
+    ],
+    [
+     1419,
+     2249
+    ],
+    [
+     1318,
+     2350
+    ],
+    [
+     1167,
+     2501
+    ],
+    [
+     1155,
+     2955
+    ],
+    [
+     1066,
+     3056
+    ]
+   ]
+  }
+ }
+}

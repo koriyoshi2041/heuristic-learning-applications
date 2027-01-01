@@ -1,0 +1,328 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给下一件家具留一块整板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122c3c;font:15px/1.58 Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1216px;padding:20px 26px 36px;margin:auto}
+header,.row,.tools,.stats,.roll{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.roll{justify-content:space-between}h1{font-size:26px;line-height:1.25;margin:0 0 5px;letter-spacing:.01em}h2{font-size:17px;margin:0}
+h3{font-size:15px;margin:2px 0 4px}p{margin:6px 0}small,.soft,footer,.legend{color:#506778;font-size:13px}
+button,input,select{border:1px solid #b4c9d3;border-radius:5px;min-height:34px;padding:5px 9px;color:inherit;font:inherit;background:white;max-width:100%}button,select,summary{cursor:pointer}
+button:hover{background:#edf6f7;border-color:#155f8c}button.on,button.main{color:white;background:#00675d;border-color:#00675d}button:disabled{background:#f3f6f8;color:#788a94;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #155f8c;outline-offset:2px}
+.stats{margin-top:14px;gap:0;border-block:1px solid #c4d3db;padding:12px 0 10px}
+.stats>div{flex:1 1 19%;padding-right:9px}
+.stats strong{font:600 23px/1.22 Arial,"PingFang SC",sans-serif;display:block;white-space:nowrap}.stats .em strong{color:#00675d}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,34%);gap:24px;margin-top:18px;align-items:start}
+#paper{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+#paper svg{display:block;width:100%;max-height:clamp(300px,49vh,550px);margin:4px auto 0}
+figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline}figure{margin:0;min-width:0}
+.b{font-weight:600;color:#00675d}.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.legend span:before{content:'';display:inline-block;width:.85em;height:.85em;vertical-align:-1px;background:var(--c);margin-right:6px;border:1px solid #a6bbc3}
+aside{padding-left:22px;border-left:1px solid #c4d3db;min-width:0}
+.roll,.tools{margin-bottom:10px}.tools{gap:6px}.tools button{font-size:14px}hr{border:0;border-top:1px solid #d5e0e6;margin:16px 0}
+#move{flex:1;padding:0;min-width:80px;accent-color:#00675d}#detail{min-height:82px;color:#304e5e;font-size:14px;margin-top:7px}#caption{margin-bottom:10px}
+#edits{max-width:800px;margin:16px auto;border-top:1px solid #c4d3db;padding:14px 0}#edits[hidden]{display:none}
+.inputs,.part{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);margin-bottom:5px}.part{grid-template-columns:1.35fr 1fr 1fr .65fr .49fr 36px;align-items:center}.inputs input,.part input{min-width:0;width:100%}
+.part input[type=checkbox]{min-height:18px;accent-color:#00675d;cursor:pointer}.part button{padding:0}.part label{font-size:13px}.part span{font-size:12px}.part input{padding:4px 5px}
+#notice{color:#a33815;font-weight:600}.editButtons{margin-top:13px}a{color:#155f8c}footer{border-top:1px solid #d5e0e6;padding-top:10px;margin-top:15px}
+#paper.door{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#paper.door figcaption{display:grid;gap:1px}
+@media(max-width:880px){main{padding:14px}.board{display:block}aside{border:0;padding:0;margin-top:14px}.stats{row-gap:10px}.stats>div{flex:1 1 42%}.stats strong{font-size:20px}h1{font-size:22px}.inputs{grid-template-columns:1fr 1fr}#paper{grid-template-columns:1fr 1fr;gap:8px}figcaption{display:grid;gap:1px;font-size:13px}#paper.door .soft{font-size:11px}#paper svg{max-height:350px}.part{gap:4px;grid-template-columns:1.3fr .98fr .98fr .55fr 30px 28px}.part input{font-size:13px;padding:3px}#paper:not(:has(figure+figure)){grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div><h1>给下一件家具留一块整板</h1><div class="soft">先用最少的板，再让最大一块矩形余料尽量大。</div></div>
+<div class="row"><select id="sample" aria-label="选家具"></select><button id="edit">改尺寸与数量</button></div></header>
+<section id="edits" hidden><div class="roll"><h2>开料单</h2><label>以下数字均按 <select id="unit"><option>英寸</option><option>毫米</option></select> 计算</label></div>
+<div class="inputs" id="stock"></div>
+<div class="part"><span>零件名</span><span>宽</span><span>长</span><span>件数</span><span>可转</span><span></span></div>
+<div id="pieces"></div>
+<div class="row editButtons"><button id="add">＋ 加一行</button><button id="metric">试用毫米样例</button><button id="submit" class="main">重新排板</button><button id="close">取消</button></div>
+<p class="soft">方向固定的板件留空“可转”。勾选后允许旋转90°。最多10种、共12件，尺寸最多五位小数。单位菜单只改标注。</p><div role="alert" id="notice"></div></section>
+<section class="stats" id="stats"></section>
+<div class="board">
+<div><div id="paper"></div>
+<div class="legend"><span style="--c:#d4e5ee">成品</span><span style="--c:#9dd8c9">最大整块</span><span style="--c:#f0f2f2">其他余料</span><span style="--c:#bc4c1f">当前一刀</span></div>
+<div class="soft" id="material"></div></div>
+<aside>
+<div id="caption"></div>
+<div class="roll"><h2>看切割顺序</h2><select id="sheet" aria-label="板号"></select></div>
+<div class="row"><button id="prev" aria-label="前一刀">‹</button><input type="range" min="0" value="0" id="move" aria-label="切刀序号"><button id="next" aria-label="后一刀">›</button><button id="play">逐刀演示</button></div>
+<div id="detail"></div>
+<div class="tools"><button id="reset">看全图</button><button id="svg">本板图纸 SVG</button><button id="csv">整单刀序 CSV</button></div>
+<hr><h2>这张板上有什么</h2><div class="soft" id="key"></div>
+</aside></div>
+<footer>D01是加门板的扩展题。其余示例来自 <a href="https://sawnest.com/benchmarks" target="_blank" rel="noopener">SawNest 公开开料题</a>（2026，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>），原切法据公开程序重建。计算在本地完成。每刀贯穿当前子板，按锯缝扣料，最外侧不足锯宽的尾边可切净。图为名义尺寸，锯程单计内部切割，同面积时优先尝试短切法。图纸以左上角为原点，X向右，Y向下。</footer>
+</main><script>
+/* Exact guillotine offcut solver. Dimensions are scaled to integers before comparisons.
+ * Constraints: complete through cuts only, edge trim may use less than a full kerf.
+ * First minimize sheets, then maximize a single rectangular leaf. Remaining ties
+ * are broken locally by saw travel. Works in Node and as a classic browser script.
+ */
+function cutJob({stock,parts}) {
+  const err=m=>{throw Error(m)}
+  const gcd=(a,b)=>b?gcd(b,a%b):a
+  const scaled=x=>{
+    if(!Number.isFinite(x)||x<0||x>1e5||Math.abs(Math.round(x*1e5)-x*1e5)>1e-5)err("尺寸应在0到100000之间，最多五位小数")
+    return Math.round(x*1e5)
+  }
+  const s=[stock.width,stock.height,stock.kerf,stock.edgeTrim,...parts.flatMap(p=>[p.width,p.height])].map(scaled)
+  const g=s.reduce(gcd,100000),scale=100000/g
+  const [sw,sh,k,e,...sizes]=s.map(v=>v/g),W=sw-2*e,H=sh-2*e
+  if(!(W>0&&H>0))err("修边后需要有可用板面")
+  if(!Number.isSafeInteger(W*H*24))err("尺寸精度过高，请减少小数位")
+  const n=parts.length,N=parts.reduce((v,p)=>v+p.quantity,0)
+  if(n===0||n>10||N>12||parts.some(p=>!Number.isInteger(p.quantity)||p.quantity<=0))err("每行数量填正整数，最多10种、共12件")
+  let count=1
+  const radix=parts.map(p=>{const r=count;count*=p.quantity+1;return r})
+  if(count>1024)err("不同的零件组合过多，请减少种类或数量")
+  const full=count-1,dp=[[]],subset=[[]],area=[0],sheets=[0],group=[0]
+  for(let m=1;m<count;m++){
+    let total=0,one=-1,A=0,L=[0]
+    for(let i=0;i<n;i++){
+      const r=radix[i],d=Math.floor(m/r)%(parts[i].quantity+1),l=L.length
+      total+=d;if(d)one=i
+      A+=d*sizes[2*i]*sizes[2*i+1]
+      for(let j=1;j<=d;j++)for(let h=0;h<l;h++)L.push(L[h]+r*j)
+    }
+    L.shift();area.push(A);subset.push(L)
+    const f=[]
+    function add(w,h,o){
+      if(w>W||h>H)return
+      for(let v of f)if(v.w<=w&&v.h<=h)return
+      for(let i=f.length-1;i>=0;i--)if(f[i].w>=w&&f[i].h>=h)f.splice(i,1)
+      f.push({w,h,...o})
+    }
+    if(total===1){
+      const w=sizes[2*one],h=sizes[2*one+1]
+      if(!w||!h)err('每个零件都需要正的长和宽')
+      add(w,h,{part:one,rotated:false})
+      if(parts[one].canRotate)add(h,w,{part:one,rotated:true})
+      if(!f.length)err('第'+(one+1)+'行零件放不进修边后的板面，请检查方向和尺寸')
+    }else if(A<=W*H){
+      for(const a of L){
+        const b=m-a;if(!b||a>b)continue
+        for(const x of dp[a])for(const y of dp[b]){
+          add(x.w+k+y.w,Math.max(x.h,y.h),{x,y,axis:0})
+          add(Math.max(x.w,y.w),x.h+k+y.h,{x,y,axis:1})
+        }
+      }
+    }
+    dp.push(f)
+    let best=Infinity,part
+    for(const a of L)if(dp[a].length&&sheets[m-a]+1<best){best=sheets[m-a]+1;part=a}
+    sheets.push(best);group.push(part)
+  }
+  const dim=(a,w,h)=>a?h:w
+  const free={type:'free',cost:0,num:0}
+  function cut(a,d,w,h,p,q) {
+    let r=dim(a,w,h)-d
+    if(r===0){if(q!==free)err('分板尺寸有误');return p}
+    if(r<0||(r<=k&&q!==free))err('分板空间不足')
+    return {type:'cut',a,d,p,q,cost:p.cost+q.cost+dim(1-a,w,h),num:p.num+q.num+1}
+  }
+  const shorter=(x,y)=>!x||x.cost>y.cost||x.cost===y.cost&&x.num>y.num?y:x
+  // Pretrim a tight block or pass spare width/height into its children.
+  function flush(v,w,h) {
+    const memo=v.memo??=new Map(),key=w+','+h
+    if(memo.has(key))return memo.get(key)
+    let z
+    if(w>v.w)z=cut(0,v.w,w,h,flush(v,v.w,h),free)
+    if(h>v.h)z=shorter(z,cut(1,v.h,w,h,flush(v,w,v.h),free))
+    if(v.part!==undefined){
+      if(w===v.w&&h===v.h)z={type:'part',i:v.part,rotated:v.rotated,cost:0,num:0}
+    }else{
+      for(const [x,y]of [[v.x,v.y],[v.y,v.x]]){
+        const a=v.axis,d=dim(a,x.w,x.h)
+        z=shorter(z,cut(a,d,w,h,flush(x,a?w:d,a?d:h),flush(y,a?w:w-d-k,a?h-d-k:h)))
+      }
+    }
+    memo.set(key,z);return z
+  }
+  const ordinary=(m,w,h)=>dp[m].filter(v=>v.w<=w&&v.h<=h).reduce((p,v)=>shorter(p,flush(v,w,h)),null)
+  const fits=(m,w,h)=>!m||dp[m].some(v=>v.w<=w&&v.h<=h)
+  // Follow the path from stock to the distinguished offcut, compressing each
+  // sibling to the thinnest strip that fits. No split consisting only of
+  // waste can enlarge the distinguished leaf.
+  const seen=new Map()
+  function rescue(m,w,h) {
+    if(!m)return {value:w*h,tree:free}
+    let key=[m,w,h].join(',')
+    if(seen.has(key))return seen.get(key)
+    let value=0,tree=null
+    for(const b of subset[m]){
+      const rem=m-b
+      for(let a=0;a<2;a++){
+        let d=Infinity
+        for(const v of dp[b])if(v.w<=w&&v.h<=h)d=Math.min(d,dim(a,v.w,v.h))
+        const u=a?w:w-d-k,v=a?h-d-k:h
+        if(u<=0||v<=0||u*v-area[rem]<value||!fits(rem,u,v))continue
+        const t=rescue(rem,u,v)
+        if(t.value>=value&&t.value>0){
+          const z=cut(a,d,w,h,ordinary(b,a?w:d,a?d:h),t.tree)
+          tree=t.value>value?z:shorter(tree,z);value=t.value
+        }
+      }
+    }
+    if(!tree)tree=ordinary(m,w,h)
+    const result={tree,value}
+    seen.set(key,result);return result
+  }
+  let chosen,max=-1,len=Infinity
+  for(const a of subset[full])if(dp[a].length&&1+sheets[full-a]===sheets[full]&&W*H-area[a]>=max){
+    const p=rescue(a,W,H)
+    if(p.value<max)continue
+    let z=[p.tree]
+    for(let r=full-a;r;r-=group[r])z.push(ordinary(group[r],W,H))
+    const d=z.reduce((v,t)=>v+t.cost,0)
+    if(p.value>max||d<len){max=p.value;chosen=z;len=d}
+  }
+  const serial=Array(n).fill(0),units=a=>a.map(x=>x/scale)
+  let largest=[0,0,0,0],target=-1
+  const plans=chosen.map((root,index)=>{
+    const plan={free:[],parts:[],cuts:[]}
+    function visit(t,x,y,w,h){
+      if(t.type==='free'){
+        if(w*h===max&&target<0){largest=units([x,y,w,h]);target=index}
+        plan.free.push(units([x,y,w,h]))
+      }else if(t.type==='part'){
+        let i=t.i,p=parts[i]
+        plan.parts.push({id:(p.id||'item-'+(i+1))+'-'+(++serial[i]),index:i,label:p.label,
+          x:x/scale,y:y/scale,width:w/scale,height:h/scale,rotated:t.rotated})
+      }else{
+        const {a,d}=t,r=dim(a,w,h)-d
+        plan.cuts.push({axis:a?'Y':'X',rect:units([x,y,w,h]),at:(dim(a,x,y)+d)/scale,length:dim(1-a,w,h)/scale,kerf_used:Math.min(r,k)/scale})
+        visit(t.p,x,y,a?w:d,a?d:h)
+        if(r>k)visit(t.q,a?x:x+d+k,a?y+d+k:y,a?w:r-k,a?r-k:h)
+      }
+    }
+    visit(root,e,e,W,H)
+    return plan
+  })
+  if(serial.some((s,i)=>s!==parts[i].quantity)||max>0&&target===-1)err('回放校验失败')
+  return {plans,largest,target,area:max/(scale*scale),travel:len/scale,cuts:chosen.reduce((s,t)=>s+t.num,0),states:seen.size}
+}
+if(typeof module!=='undefined')module.exports=cutJob
+
+const jobs={"B01": {"parts": [{"id": "item-1", "label": "Cabinet side", "width": 23.25, "height": 34.5, "quantity": 2, "canRotate": false}, {"id": "item-2", "label": "Bottom", "width": 22.5, "height": 28.5, "quantity": 1, "canRotate": true}, {"id": "item-3", "label": "Adjustable shelf", "width": 21.875, "height": 28.375, "quantity": 2, "canRotate": true}, {"id": "item-4", "label": "Top stretcher", "width": 4, "height": 28.5, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 1, "partsPlaced": 7, "unplaced": 0, "partYieldPercent": 80.6186, "stockCostUsd": 74}, "name": "cabinet-sheet-sample"}, "B02": {"parts": [{"id": "item-1", "label": "Exact panel", "width": 46, "height": 46, "quantity": 1, "canRotate": false}], "stock": {"width": 48, "height": 48, "kerf": 0.125, "edgeTrim": 1, "price": 0}, "expected": {"sheets": 1, "placementOriginIn": [1, 1], "partYieldPercent": 91.8403}, "name": "trim-exact-fit"}, "P01": {"parts": [{"id": "B18-SIDE", "label": "Cabinet side", "width": 23.25, "height": 34.5, "quantity": 2, "canRotate": false}, {"id": "B18-BOTTOM", "label": "Bottom", "width": 22.5, "height": 16.5, "quantity": 1, "canRotate": true}, {"id": "B18-SHELF", "label": "Adjustable shelf", "width": 21.875, "height": 16.375, "quantity": 2, "canRotate": true}, {"id": "B18-STRETCHER", "label": "Top stretcher", "width": 4, "height": 16.5, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 1, "partsPlaced": 7, "unplaced": 0, "finishedPartAreaSqIn": 2823.90625, "partYieldPercent": 61.2827}, "name": "base-cabinet-18"}, "P02": {"parts": [{"id": "B36-SIDE", "label": "Cabinet side", "width": 23.25, "height": 34.5, "quantity": 2, "canRotate": false}, {"id": "B36-BOTTOM", "label": "Bottom", "width": 22.5, "height": 34.5, "quantity": 1, "canRotate": true}, {"id": "B36-SHELF", "label": "Adjustable shelf", "width": 21.875, "height": 34.375, "quantity": 1, "canRotate": true}, {"id": "B36-STRETCHER", "label": "Top stretcher", "width": 4, "height": 34.5, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 1, "partsPlaced": 6, "unplaced": 0, "finishedPartAreaSqIn": 3408.453125, "partYieldPercent": 73.9682}, "name": "base-cabinet-36-one-shelf"}, "P03": {"parts": [{"id": "W24-SIDE", "label": "Wall-cabinet side", "width": 11.25, "height": 30, "quantity": 2, "canRotate": false}, {"id": "W24-TB", "label": "Top / bottom", "width": 11.25, "height": 22.5, "quantity": 2, "canRotate": true}, {"id": "W24-SHELF", "label": "Adjustable shelf", "width": 10.875, "height": 22.375, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 1, "partsPlaced": 6, "unplaced": 0, "finishedPartAreaSqIn": 1667.90625, "partYieldPercent": 36.1959}, "name": "wall-cabinet-24"}, "P04": {"parts": [{"id": "W30-SIDE", "label": "Wall-cabinet side", "width": 11.25, "height": 30, "quantity": 2, "canRotate": false}, {"id": "W30-TB", "label": "Top / bottom", "width": 11.25, "height": 28.5, "quantity": 2, "canRotate": true}, {"id": "W30-SHELF", "label": "Adjustable shelf", "width": 10.875, "height": 28.375, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 1, "partsPlaced": 6, "unplaced": 0, "finishedPartAreaSqIn": 1933.40625, "partYieldPercent": 41.9576}, "name": "wall-cabinet-30"}, "P05": {"parts": [{"id": "BK48-SIDE", "label": "Bookcase side", "width": 11.25, "height": 72, "quantity": 2, "canRotate": false}, {"id": "BK48-TB", "label": "Top / bottom", "width": 11.25, "height": 46.5, "quantity": 2, "canRotate": true}, {"id": "BK48-SHELF", "label": "Adjustable shelf", "width": 10.875, "height": 46.375, "quantity": 4, "canRotate": true}, {"id": "BK48-RAIL", "label": "Front / back rail", "width": 3, "height": 46.5, "quantity": 2, "canRotate": true}], "stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "expected": {"sheets": 2, "partsPlaced": 10, "unplaced": 0, "finishedPartAreaSqIn": 4962.5625, "partYieldPercent": 53.8472}, "name": "bookcase-48x72"}, "D01": {"stock": {"width": 48, "height": 96, "kerf": 0.125, "edgeTrim": 0.25, "price": 74}, "parts": [{"id": "item-1", "label": "Cabinet side", "width": 23.25, "height": 34.5, "quantity": 2, "canRotate": false}, {"id": "item-2", "label": "Bottom", "width": 22.5, "height": 28.5, "quantity": 1, "canRotate": true}, {"id": "item-3", "label": "Adjustable shelf", "width": 21.875, "height": 28.375, "quantity": 2, "canRotate": true}, {"id": "item-4", "label": "Top stretcher", "width": 4, "height": 28.5, "quantity": 2, "canRotate": true}, {"id": "door", "label": "Cabinet door", "width": 18, "height": 30, "quantity": 1, "canRotate": false}]}},ref={"B01": [{"free": [[0.25, 94.25, 47.5, 1.5], [28.875, 90.125, 18.875, 4], [28.875, 86.0, 18.875, 4], [44.25, 57.5, 3.5, 28.375], [28.875, 34.875, 18.875, 22.5], [47.0, 0.25, 0.75, 34.5]], "parts": [{"id": "item-1-1", "label": "Cabinet side", "x": 0.25, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "item-1-2", "label": "Cabinet side", "x": 23.625, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "item-2-1", "label": "Bottom", "x": 0.25, "y": 34.875, "width": 28.5, "height": 22.5, "rotated": true}, {"id": "item-3-1", "label": "Adjustable shelf", "x": 0.25, "y": 57.5, "width": 21.875, "height": 28.375, "rotated": false}, {"id": "item-3-2", "label": "Adjustable shelf", "x": 22.25, "y": 57.5, "width": 21.875, "height": 28.375, "rotated": false}, {"id": "item-4-1", "label": "Top stretcher", "x": 0.25, "y": 86.0, "width": 28.5, "height": 4, "rotated": true}, {"id": "item-4-2", "label": "Top stretcher", "x": 0.25, "y": 90.125, "width": 28.5, "height": 4, "rotated": true}], "cuts": [{"part": "item-1-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 34.75, "length": 47.5, "kerf_used": 0.125}, {"part": "item-1-1", "rect": [0.25, 0.25, 47.5, 34.5], "axis": "X", "at": 23.5, "length": 34.5, "kerf_used": 0.125}, {"part": "item-1-2", "rect": [23.625, 0.25, 24.125, 34.5], "axis": "X", "at": 46.875, "length": 34.5, "kerf_used": 0.125}, {"part": "item-2-1", "rect": [0.25, 34.875, 47.5, 60.875], "axis": "Y", "at": 57.375, "length": 47.5, "kerf_used": 0.125}, {"part": "item-2-1", "rect": [0.25, 34.875, 47.5, 22.5], "axis": "X", "at": 28.75, "length": 22.5, "kerf_used": 0.125}, {"part": "item-3-1", "rect": [0.25, 57.5, 47.5, 38.25], "axis": "Y", "at": 85.875, "length": 47.5, "kerf_used": 0.125}, {"part": "item-3-1", "rect": [0.25, 57.5, 47.5, 28.375], "axis": "X", "at": 22.125, "length": 28.375, "kerf_used": 0.125}, {"part": "item-3-2", "rect": [22.25, 57.5, 25.5, 28.375], "axis": "X", "at": 44.125, "length": 28.375, "kerf_used": 0.125}, {"part": "item-4-1", "rect": [0.25, 86.0, 47.5, 9.75], "axis": "Y", "at": 90.0, "length": 47.5, "kerf_used": 0.125}, {"part": "item-4-1", "rect": [0.25, 86.0, 47.5, 4], "axis": "X", "at": 28.75, "length": 4, "kerf_used": 0.125}, {"part": "item-4-2", "rect": [0.25, 90.125, 47.5, 5.625], "axis": "Y", "at": 94.125, "length": 47.5, "kerf_used": 0.125}, {"part": "item-4-2", "rect": [0.25, 90.125, 47.5, 4], "axis": "X", "at": 28.75, "length": 4, "kerf_used": 0.125}]}], "B02": [{"free": [], "parts": [{"id": "item-1-1", "label": "Exact panel", "x": 1, "y": 1, "width": 46, "height": 46, "rotated": false}], "cuts": []}], "P01": [{"free": [[16.75, 51.5, 31.0, 44.25], [8.5, 73.5, 8.125, 22.25], [4.375, 90.125, 4, 5.625], [0.25, 90.125, 4, 5.625], [44.875, 34.875, 2.875, 16.5], [47.0, 0.25, 0.75, 34.5]], "parts": [{"id": "B18-SIDE-1", "label": "Cabinet side", "x": 0.25, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "B18-SIDE-2", "label": "Cabinet side", "x": 23.625, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "B18-BOTTOM-1", "label": "Bottom", "x": 0.25, "y": 34.875, "width": 22.5, "height": 16.5, "rotated": false}, {"id": "B18-SHELF-1", "label": "Adjustable shelf", "x": 22.875, "y": 34.875, "width": 21.875, "height": 16.375, "rotated": false}, {"id": "B18-SHELF-2", "label": "Adjustable shelf", "x": 0.25, "y": 51.5, "width": 16.375, "height": 21.875, "rotated": true}, {"id": "B18-STRETCHER-1", "label": "Top stretcher", "x": 0.25, "y": 73.5, "width": 4, "height": 16.5, "rotated": false}, {"id": "B18-STRETCHER-2", "label": "Top stretcher", "x": 4.375, "y": 73.5, "width": 4, "height": 16.5, "rotated": false}], "cuts": [{"part": "B18-SIDE-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 34.75, "length": 47.5, "kerf_used": 0.125}, {"part": "B18-SIDE-1", "rect": [0.25, 0.25, 47.5, 34.5], "axis": "X", "at": 23.5, "length": 34.5, "kerf_used": 0.125}, {"part": "B18-SIDE-2", "rect": [23.625, 0.25, 24.125, 34.5], "axis": "X", "at": 46.875, "length": 34.5, "kerf_used": 0.125}, {"part": "B18-BOTTOM-1", "rect": [0.25, 34.875, 47.5, 60.875], "axis": "Y", "at": 51.375, "length": 47.5, "kerf_used": 0.125}, {"part": "B18-BOTTOM-1", "rect": [0.25, 34.875, 47.5, 16.5], "axis": "X", "at": 22.75, "length": 16.5, "kerf_used": 0.125}, {"part": "B18-SHELF-1", "rect": [22.875, 34.875, 24.875, 16.5], "axis": "X", "at": 44.75, "length": 16.5, "kerf_used": 0.125}, {"part": "B18-SHELF-1", "rect": [22.875, 34.875, 21.875, 16.5], "axis": "Y", "at": 51.25, "length": 21.875, "kerf_used": 0.125}, {"part": "B18-SHELF-2", "rect": [0.25, 51.5, 47.5, 44.25], "axis": "X", "at": 16.625, "length": 44.25, "kerf_used": 0.125}, {"part": "B18-SHELF-2", "rect": [0.25, 51.5, 16.375, 44.25], "axis": "Y", "at": 73.375, "length": 16.375, "kerf_used": 0.125}, {"part": "B18-STRETCHER-1", "rect": [0.25, 73.5, 16.375, 22.25], "axis": "X", "at": 4.25, "length": 22.25, "kerf_used": 0.125}, {"part": "B18-STRETCHER-1", "rect": [0.25, 73.5, 4, 22.25], "axis": "Y", "at": 90.0, "length": 4, "kerf_used": 0.125}, {"part": "B18-STRETCHER-2", "rect": [4.375, 73.5, 12.25, 22.25], "axis": "X", "at": 8.375, "length": 22.25, "kerf_used": 0.125}, {"part": "B18-STRETCHER-2", "rect": [4.375, 73.5, 4, 22.25], "axis": "Y", "at": 90.0, "length": 4, "kerf_used": 0.125}]}], "P02": [{"free": [[30.5, 57.5, 17.25, 38.25], [26.375, 92.125, 4, 3.625], [22.25, 92.125, 4, 3.625], [0.25, 92.0, 21.875, 3.75], [34.875, 34.875, 12.875, 22.5], [47.0, 0.25, 0.75, 34.5]], "parts": [{"id": "B36-SIDE-1", "label": "Cabinet side", "x": 0.25, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "B36-SIDE-2", "label": "Cabinet side", "x": 23.625, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "B36-BOTTOM-1", "label": "Bottom", "x": 0.25, "y": 34.875, "width": 34.5, "height": 22.5, "rotated": true}, {"id": "B36-SHELF-1", "label": "Adjustable shelf", "x": 0.25, "y": 57.5, "width": 21.875, "height": 34.375, "rotated": false}, {"id": "B36-STRETCHER-1", "label": "Top stretcher", "x": 22.25, "y": 57.5, "width": 4, "height": 34.5, "rotated": false}, {"id": "B36-STRETCHER-2", "label": "Top stretcher", "x": 26.375, "y": 57.5, "width": 4, "height": 34.5, "rotated": false}], "cuts": [{"part": "B36-SIDE-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 34.75, "length": 47.5, "kerf_used": 0.125}, {"part": "B36-SIDE-1", "rect": [0.25, 0.25, 47.5, 34.5], "axis": "X", "at": 23.5, "length": 34.5, "kerf_used": 0.125}, {"part": "B36-SIDE-2", "rect": [23.625, 0.25, 24.125, 34.5], "axis": "X", "at": 46.875, "length": 34.5, "kerf_used": 0.125}, {"part": "B36-BOTTOM-1", "rect": [0.25, 34.875, 47.5, 60.875], "axis": "Y", "at": 57.375, "length": 47.5, "kerf_used": 0.125}, {"part": "B36-BOTTOM-1", "rect": [0.25, 34.875, 47.5, 22.5], "axis": "X", "at": 34.75, "length": 22.5, "kerf_used": 0.125}, {"part": "B36-SHELF-1", "rect": [0.25, 57.5, 47.5, 38.25], "axis": "X", "at": 22.125, "length": 38.25, "kerf_used": 0.125}, {"part": "B36-SHELF-1", "rect": [0.25, 57.5, 21.875, 38.25], "axis": "Y", "at": 91.875, "length": 21.875, "kerf_used": 0.125}, {"part": "B36-STRETCHER-1", "rect": [22.25, 57.5, 25.5, 38.25], "axis": "X", "at": 26.25, "length": 38.25, "kerf_used": 0.125}, {"part": "B36-STRETCHER-1", "rect": [22.25, 57.5, 4, 38.25], "axis": "Y", "at": 92.0, "length": 4, "kerf_used": 0.125}, {"part": "B36-STRETCHER-2", "rect": [26.375, 57.5, 21.375, 38.25], "axis": "X", "at": 30.375, "length": 38.25, "kerf_used": 0.125}, {"part": "B36-STRETCHER-2", "rect": [26.375, 57.5, 4, 38.25], "axis": "Y", "at": 92.0, "length": 4, "kerf_used": 0.125}]}], "P03": [{"free": [[11.625, 33.625, 36.125, 62.125], [34.125, 22.625, 13.625, 10.875], [34.125, 11.625, 13.625, 10.875], [34.25, 0.25, 13.5, 11.25], [0.25, 83.125, 11.25, 12.625]], "parts": [{"id": "W24-SIDE-1", "label": "Wall-cabinet side", "x": 0.25, "y": 0.25, "width": 11.25, "height": 30, "rotated": false}, {"id": "W24-SIDE-2", "label": "Wall-cabinet side", "x": 0.25, "y": 30.375, "width": 11.25, "height": 30, "rotated": false}, {"id": "W24-TB-1", "label": "Top / bottom", "x": 0.25, "y": 60.5, "width": 11.25, "height": 22.5, "rotated": false}, {"id": "W24-TB-2", "label": "Top / bottom", "x": 11.625, "y": 0.25, "width": 22.5, "height": 11.25, "rotated": true}, {"id": "W24-SHELF-1", "label": "Adjustable shelf", "x": 11.625, "y": 11.625, "width": 22.375, "height": 10.875, "rotated": true}, {"id": "W24-SHELF-2", "label": "Adjustable shelf", "x": 11.625, "y": 22.625, "width": 22.375, "height": 10.875, "rotated": true}], "cuts": [{"part": "W24-SIDE-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "X", "at": 11.5, "length": 95.5, "kerf_used": 0.125}, {"part": "W24-SIDE-1", "rect": [0.25, 0.25, 11.25, 95.5], "axis": "Y", "at": 30.25, "length": 11.25, "kerf_used": 0.125}, {"part": "W24-SIDE-2", "rect": [0.25, 30.375, 11.25, 65.375], "axis": "Y", "at": 60.375, "length": 11.25, "kerf_used": 0.125}, {"part": "W24-TB-1", "rect": [0.25, 60.5, 11.25, 35.25], "axis": "Y", "at": 83.0, "length": 11.25, "kerf_used": 0.125}, {"part": "W24-TB-2", "rect": [11.625, 0.25, 36.125, 95.5], "axis": "Y", "at": 11.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W24-TB-2", "rect": [11.625, 0.25, 36.125, 11.25], "axis": "X", "at": 34.125, "length": 11.25, "kerf_used": 0.125}, {"part": "W24-SHELF-1", "rect": [11.625, 11.625, 36.125, 84.125], "axis": "Y", "at": 22.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W24-SHELF-1", "rect": [11.625, 11.625, 36.125, 10.875], "axis": "X", "at": 34.0, "length": 10.875, "kerf_used": 0.125}, {"part": "W24-SHELF-2", "rect": [11.625, 22.625, 36.125, 73.125], "axis": "Y", "at": 33.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W24-SHELF-2", "rect": [11.625, 22.625, 36.125, 10.875], "axis": "X", "at": 34.0, "length": 10.875, "kerf_used": 0.125}]}], "P04": [{"free": [[11.625, 33.625, 36.125, 62.125], [40.125, 22.625, 7.625, 10.875], [40.125, 11.625, 7.625, 10.875], [40.25, 0.25, 7.5, 11.25], [0.25, 89.125, 11.25, 6.625]], "parts": [{"id": "W30-SIDE-1", "label": "Wall-cabinet side", "x": 0.25, "y": 0.25, "width": 11.25, "height": 30, "rotated": false}, {"id": "W30-SIDE-2", "label": "Wall-cabinet side", "x": 0.25, "y": 30.375, "width": 11.25, "height": 30, "rotated": false}, {"id": "W30-TB-1", "label": "Top / bottom", "x": 0.25, "y": 60.5, "width": 11.25, "height": 28.5, "rotated": false}, {"id": "W30-TB-2", "label": "Top / bottom", "x": 11.625, "y": 0.25, "width": 28.5, "height": 11.25, "rotated": true}, {"id": "W30-SHELF-1", "label": "Adjustable shelf", "x": 11.625, "y": 11.625, "width": 28.375, "height": 10.875, "rotated": true}, {"id": "W30-SHELF-2", "label": "Adjustable shelf", "x": 11.625, "y": 22.625, "width": 28.375, "height": 10.875, "rotated": true}], "cuts": [{"part": "W30-SIDE-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "X", "at": 11.5, "length": 95.5, "kerf_used": 0.125}, {"part": "W30-SIDE-1", "rect": [0.25, 0.25, 11.25, 95.5], "axis": "Y", "at": 30.25, "length": 11.25, "kerf_used": 0.125}, {"part": "W30-SIDE-2", "rect": [0.25, 30.375, 11.25, 65.375], "axis": "Y", "at": 60.375, "length": 11.25, "kerf_used": 0.125}, {"part": "W30-TB-1", "rect": [0.25, 60.5, 11.25, 35.25], "axis": "Y", "at": 89.0, "length": 11.25, "kerf_used": 0.125}, {"part": "W30-TB-2", "rect": [11.625, 0.25, 36.125, 95.5], "axis": "Y", "at": 11.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W30-TB-2", "rect": [11.625, 0.25, 36.125, 11.25], "axis": "X", "at": 40.125, "length": 11.25, "kerf_used": 0.125}, {"part": "W30-SHELF-1", "rect": [11.625, 11.625, 36.125, 84.125], "axis": "Y", "at": 22.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W30-SHELF-1", "rect": [11.625, 11.625, 36.125, 10.875], "axis": "X", "at": 40.0, "length": 10.875, "kerf_used": 0.125}, {"part": "W30-SHELF-2", "rect": [11.625, 22.625, 36.125, 73.125], "axis": "Y", "at": 33.5, "length": 36.125, "kerf_used": 0.125}, {"part": "W30-SHELF-2", "rect": [11.625, 22.625, 36.125, 10.875], "axis": "X", "at": 40.0, "length": 10.875, "kerf_used": 0.125}]}], "P05": [{"free": [[45.375, 46.75, 2.375, 49.0], [34.375, 93.25, 10.875, 2.5], [45.375, 0.25, 2.375, 46.375], [23.0, 93.5, 11.25, 2.25], [11.625, 72.375, 11.25, 23.375], [0.25, 72.375, 11.25, 23.375]], "parts": [{"id": "BK48-SIDE-1", "label": "Bookcase side", "x": 0.25, "y": 0.25, "width": 11.25, "height": 72, "rotated": false}, {"id": "BK48-SIDE-2", "label": "Bookcase side", "x": 11.625, "y": 0.25, "width": 11.25, "height": 72, "rotated": false}, {"id": "BK48-TB-1", "label": "Top / bottom", "x": 23.0, "y": 0.25, "width": 11.25, "height": 46.5, "rotated": false}, {"id": "BK48-TB-2", "label": "Top / bottom", "x": 23.0, "y": 46.875, "width": 11.25, "height": 46.5, "rotated": false}, {"id": "BK48-SHELF-1", "label": "Adjustable shelf", "x": 34.375, "y": 0.25, "width": 10.875, "height": 46.375, "rotated": false}, {"id": "BK48-SHELF-2", "label": "Adjustable shelf", "x": 34.375, "y": 46.75, "width": 10.875, "height": 46.375, "rotated": false}], "cuts": [{"part": "BK48-SIDE-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "X", "at": 11.5, "length": 95.5, "kerf_used": 0.125}, {"part": "BK48-SIDE-1", "rect": [0.25, 0.25, 11.25, 95.5], "axis": "Y", "at": 72.25, "length": 11.25, "kerf_used": 0.125}, {"part": "BK48-SIDE-2", "rect": [11.625, 0.25, 36.125, 95.5], "axis": "X", "at": 22.875, "length": 95.5, "kerf_used": 0.125}, {"part": "BK48-SIDE-2", "rect": [11.625, 0.25, 11.25, 95.5], "axis": "Y", "at": 72.25, "length": 11.25, "kerf_used": 0.125}, {"part": "BK48-TB-1", "rect": [23.0, 0.25, 24.75, 95.5], "axis": "X", "at": 34.25, "length": 95.5, "kerf_used": 0.125}, {"part": "BK48-TB-1", "rect": [23.0, 0.25, 11.25, 95.5], "axis": "Y", "at": 46.75, "length": 11.25, "kerf_used": 0.125}, {"part": "BK48-TB-2", "rect": [23.0, 46.875, 11.25, 48.875], "axis": "Y", "at": 93.375, "length": 11.25, "kerf_used": 0.125}, {"part": "BK48-SHELF-1", "rect": [34.375, 0.25, 13.375, 95.5], "axis": "Y", "at": 46.625, "length": 13.375, "kerf_used": 0.125}, {"part": "BK48-SHELF-1", "rect": [34.375, 0.25, 13.375, 46.375], "axis": "X", "at": 45.25, "length": 46.375, "kerf_used": 0.125}, {"part": "BK48-SHELF-2", "rect": [34.375, 46.75, 13.375, 49.0], "axis": "X", "at": 45.25, "length": 49.0, "kerf_used": 0.125}, {"part": "BK48-SHELF-2", "rect": [34.375, 46.75, 10.875, 49.0], "axis": "Y", "at": 93.125, "length": 10.875, "kerf_used": 0.125}]}, {"free": [[0.25, 28.5, 47.5, 67.25], [46.875, 25.375, 0.875, 3], [46.875, 22.25, 0.875, 3], [46.75, 11.25, 1.0, 10.875], [46.75, 0.25, 1.0, 10.875]], "parts": [{"id": "BK48-SHELF-3", "label": "Adjustable shelf", "x": 0.25, "y": 0.25, "width": 46.375, "height": 10.875, "rotated": true}, {"id": "BK48-SHELF-4", "label": "Adjustable shelf", "x": 0.25, "y": 11.25, "width": 46.375, "height": 10.875, "rotated": true}, {"id": "BK48-RAIL-1", "label": "Front / back rail", "x": 0.25, "y": 22.25, "width": 46.5, "height": 3, "rotated": true}, {"id": "BK48-RAIL-2", "label": "Front / back rail", "x": 0.25, "y": 25.375, "width": 46.5, "height": 3, "rotated": true}], "cuts": [{"part": "BK48-SHELF-3", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 11.125, "length": 47.5, "kerf_used": 0.125}, {"part": "BK48-SHELF-3", "rect": [0.25, 0.25, 47.5, 10.875], "axis": "X", "at": 46.625, "length": 10.875, "kerf_used": 0.125}, {"part": "BK48-SHELF-4", "rect": [0.25, 11.25, 47.5, 84.5], "axis": "Y", "at": 22.125, "length": 47.5, "kerf_used": 0.125}, {"part": "BK48-SHELF-4", "rect": [0.25, 11.25, 47.5, 10.875], "axis": "X", "at": 46.625, "length": 10.875, "kerf_used": 0.125}, {"part": "BK48-RAIL-1", "rect": [0.25, 22.25, 47.5, 73.5], "axis": "Y", "at": 25.25, "length": 47.5, "kerf_used": 0.125}, {"part": "BK48-RAIL-1", "rect": [0.25, 22.25, 47.5, 3], "axis": "X", "at": 46.75, "length": 3, "kerf_used": 0.125}, {"part": "BK48-RAIL-2", "rect": [0.25, 25.375, 47.5, 70.375], "axis": "Y", "at": 28.375, "length": 47.5, "kerf_used": 0.125}, {"part": "BK48-RAIL-2", "rect": [0.25, 25.375, 47.5, 3], "axis": "X", "at": 46.75, "length": 3, "kerf_used": 0.125}]}], "D01": [{"free": [[22.25, 86.0, 25.5, 9.75], [44.25, 57.5, 3.5, 28.375], [0.25, 86.0, 21.875, 9.75], [28.875, 34.875, 18.875, 22.5], [47.0, 0.25, 0.75, 34.5]], "parts": [{"id": "item-1-1", "label": "Cabinet side", "x": 0.25, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "item-1-2", "label": "Cabinet side", "x": 23.625, "y": 0.25, "width": 23.25, "height": 34.5, "rotated": false}, {"id": "item-2-1", "label": "Bottom", "x": 0.25, "y": 34.875, "width": 28.5, "height": 22.5, "rotated": true}, {"id": "item-3-1", "label": "Adjustable shelf", "x": 0.25, "y": 57.5, "width": 21.875, "height": 28.375, "rotated": false}, {"id": "item-3-2", "label": "Adjustable shelf", "x": 22.25, "y": 57.5, "width": 21.875, "height": 28.375, "rotated": false}], "cuts": [{"part": "item-1-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 34.75, "length": 47.5, "kerf_used": 0.125}, {"part": "item-1-1", "rect": [0.25, 0.25, 47.5, 34.5], "axis": "X", "at": 23.5, "length": 34.5, "kerf_used": 0.125}, {"part": "item-1-2", "rect": [23.625, 0.25, 24.125, 34.5], "axis": "X", "at": 46.875, "length": 34.5, "kerf_used": 0.125}, {"part": "item-2-1", "rect": [0.25, 34.875, 47.5, 60.875], "axis": "Y", "at": 57.375, "length": 47.5, "kerf_used": 0.125}, {"part": "item-2-1", "rect": [0.25, 34.875, 47.5, 22.5], "axis": "X", "at": 28.75, "length": 22.5, "kerf_used": 0.125}, {"part": "item-3-1", "rect": [0.25, 57.5, 47.5, 38.25], "axis": "X", "at": 22.125, "length": 38.25, "kerf_used": 0.125}, {"part": "item-3-1", "rect": [0.25, 57.5, 21.875, 38.25], "axis": "Y", "at": 85.875, "length": 21.875, "kerf_used": 0.125}, {"part": "item-3-2", "rect": [22.25, 57.5, 25.5, 38.25], "axis": "Y", "at": 85.875, "length": 25.5, "kerf_used": 0.125}, {"part": "item-3-2", "rect": [22.25, 57.5, 25.5, 28.375], "axis": "X", "at": 44.125, "length": 28.375, "kerf_used": 0.125}]}, {"free": [[0.25, 30.375, 47.5, 65.375], [18.375, 8.5, 29.375, 21.75], [47.0, 4.375, 0.75, 4], [47.0, 0.25, 0.75, 4]], "parts": [{"id": "door-1", "label": "Cabinet door", "x": 0.25, "y": 0.25, "width": 18, "height": 30, "rotated": false}, {"id": "item-4-1", "label": "Top stretcher", "x": 18.375, "y": 0.25, "width": 28.5, "height": 4, "rotated": true}, {"id": "item-4-2", "label": "Top stretcher", "x": 18.375, "y": 4.375, "width": 28.5, "height": 4, "rotated": true}], "cuts": [{"part": "door-1", "rect": [0.25, 0.25, 47.5, 95.5], "axis": "Y", "at": 30.25, "length": 47.5, "kerf_used": 0.125}, {"part": "door-1", "rect": [0.25, 0.25, 47.5, 30], "axis": "X", "at": 18.25, "length": 30, "kerf_used": 0.125}, {"part": "item-4-1", "rect": [18.375, 0.25, 29.375, 30], "axis": "Y", "at": 4.25, "length": 29.375, "kerf_used": 0.125}, {"part": "item-4-1", "rect": [18.375, 0.25, 29.375, 4], "axis": "X", "at": 46.875, "length": 4, "kerf_used": 0.125}, {"part": "item-4-2", "rect": [18.375, 4.375, 29.375, 25.875], "axis": "Y", "at": 8.375, "length": 29.375, "kerf_used": 0.125}, {"part": "item-4-2", "rect": [18.375, 4.375, 29.375, 4], "axis": "X", "at": 46.875, "length": 4, "kerf_used": 0.125}]}]}
+const $=s=>document.getElementById(s),fmt=n=>String(+Number(n).toFixed(5)),sq=n=>String(+Number(n).toFixed(2)),pair=a=>a.map(fmt).join(' × ')
+const names={B01:'橱柜示例',D01:'橱柜再加门板',P01:'18英寸地柜',P02:'36英寸地柜',P03:'24英寸吊柜',P04:'30英寸吊柜',P05:'48英寸书架',B02:'整板贴合测试'}
+const map={'Cabinet door':'门板','Cabinet side':'侧板','Bottom':'底板','Adjustable shelf':'层板','Top stretcher':'顶撑','Wall-cabinet side':'吊柜侧板','Top / bottom':'顶底板','Front / back rail':'前后横档','Bookcase side':'书架侧板','Exact panel':'整板'}
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;')
+let id='B01',job,result,unit='英寸',page=0,step=0,timer,inputs=[],draft=[]
+for(let [k,v]of Object.entries(names))$('sample').add(new Option(k+' · '+v,k))
+function prepare(k) {
+ $('sample').value=k
+ const j=structuredClone(jobs[k]);for(let p of j.parts)p.label=map[p.label]||p.label
+ apply(j,cutJob(j),k,'英寸')
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='逐刀演示'}
+function apply(j,r,k,u){
+ pause();job=j;result=r;id=k;unit=u;step=0;page=0
+ $('edits').hidden=true
+ if(!k&&!$('sample').querySelector('[value=""]'))$('sample').add(new Option('我的开料单',''))
+ if(k&&$('sample').querySelector('[value=""]'))$('sample').querySelector('[value=""]').remove()
+ $('sample').value=k
+ $('sheet').replaceChildren(...r.plans.map((p,i)=>new Option('第 '+(i+1)+' / '+r.plans.length+' 张',i)))
+ $('sheet').disabled=r.plans.length===1
+ const s=job.stock,v=k?ref[k].flatMap(x=>x.free):[],b=Math.max(0,...v.map(a=>a[2]*a[3]))
+ const baseCuts=k?ref[k].flatMap(x=>x.cuts):[],baseLength=baseCuts.reduce((s,c)=>s+c.length,0)
+ $('material').textContent='原板 '+pair([s.width,s.height])+' '+u+'，每边修去 '+fmt(s.edgeTrim)+'，锯缝 '+fmt(s.kerf)+'。图中数字为成品实际放置方向的宽和长。'
+ const stat=(a,b,c='')=>'<div class="'+c+'"><small>'+a+'</small><strong>'+b+'</strong></div>'
+ $('stats').innerHTML=stat('成品 / 购板',job.parts.reduce((v,p)=>v+p.quantity,0)+' 件 / '+r.plans.length+' 张')+stat('最大整块 · 平方'+u,sq(r.area),'em')+(k==='D01'?stat('比原程序少买','1 张','em'):b?stat('比原切法多留','+'+((r.area/b-1)*100).toFixed(1)+'%','em'):stat('总刀数',r.cuts))+stat('内部锯程 · '+u,fmt(r.travel))
+ $('caption').innerHTML=k==='D01'?'<h2>同样八件，买两张还是一张？</h2><p>给B01加一扇纹理固定的18 × 30英寸门板。SawNest原程序用了两张板，保留了大片余料。新排法把所有零件放在一张板上，切11刀。</p><p class="b">按示例每张74美元，购板费从148降到74美元。</p><button id="backdoor">看原来七件的切法</button>':b?'<h2>'+baseCuts.length+' 刀 → '+r.cuts+' 刀</h2><p>原切法走锯 '+fmt(baseLength)+' '+u+'，最大余料 '+sq(b)+' 平方'+u+'。</p>'+(k==='B01'?'<p class="b">现在够切一扇 18 × 30 英寸的门板。原余料的长边只有 22.5 英寸。</p><button id="adddoor" class="main">加一扇门，重算购板数 →</button>':''):'<h2>排板结果</h2><p>'+(r.area?'最大余料在第 '+(r.target+1)+' 张，尺寸为 '+pair(r.largest.slice(2))+' '+unit+'。':'当前切法用完了整张可用板面。')+'</p>'
+ if(k==='B01')$('adddoor').onclick=()=>prepare('D01')
+ if(k==='D01')$('backdoor').onclick=()=>prepare('B01')
+ paint()
+}
+function make(p,j,run,save=false){
+ const {width:W,height:H}=job.stock,X=unit==='毫米'?1:25.4
+ let text='',z=0,base=Math.max(W/34,H/68)
+ function rect(a,fill,edge='#607e8e',line=.065,extra=''){
+   text+='<rect x="'+a[0]+'" y="'+a[1]+'" width="'+a[2]+'" height="'+a[3]+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+line*base+'" '+extra+'/>'
+ }
+ function label([x,y,w,h],name,fg,sub=''){
+   if(Math.min(w,h)<base*.75)return
+   let b=h>w*2.2,s=b?h:w,r=b?w:h
+   const dx=x+w/2,dy=y+h/2,f=Math.min(base*2.04,r*.69,s/(name.length*.9+1)),has=sub&&r>f*2.6&&s>sub.length*base*.55
+   if(f<.65*base)return
+   text+='<g transform="translate('+dx+' '+dy+') rotate('+(b?-90:0)+')" fill="'+fg+'" text-anchor="middle"><text font-size="'+f+'" font-weight="bold" y="'+(has?-.15:.34)*f+'">'+esc(name)+'</text>'
+   if(has)text+='<text font-size="'+f*.81+'" y="'+f+'" >'+esc(sub)+'</text>'
+   text+='</g>'
+ }
+ rect([0,0,W,H],'#b2bfc3','#506776')
+ let big=p.free.reduce((c,a)=>a[2]*a[3]>z?(z=a[2]*a[3],a):c,null)
+ for(let a of p.free){
+   rect(a,a===big?'#9dd8c9':'#f0f2f2',a===big?'#00675d':'#c7d0d5')
+   if(a===big)label(a,'整块余料','#004f47',pair(a.slice(2)))
+ }
+ for(let q of p.parts){
+   let a=[q.x,q.y,q.width,q.height],i=q.index??job.parts.findIndex(v=>q.id.startsWith(v.id+'-'))
+   rect(a,q.id.startsWith('door-')?'#ffdfa5':'#d4e5ee','#607e8e');label(a,(i>=0?job.parts[i].label:map[q.label]||q.label)+(q.rotated?' ↻':''),'#15384f',pair(a.slice(2)))
+ }
+ if(run){
+  let c=p.cuts[run-1],a=c.rect
+  rect(a,'none','#bc4c1f',.17,'stroke-dasharray="'+base*.55+' '+base*.38+'"')
+  let x=c.axis==='X'
+  rect([x?c.at:a[0],x?a[1]:c.at,x?c.kerf_used:a[2],x?a[3]:c.kerf_used],'#bc4c1f','#bc4c1f',.29)
+ }
+ const xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(W*X)+'mm" height="'+fmt(H*X)+'mm" viewBox="0 0 '+W+' '+H+'" font-family="Arial, PingFang SC, sans-serif" role="img" aria-label="'+esc(j)+'"><title>'+esc(j)+' · '+unit+'</title>'+text+'</svg>'
+ if(save)return xml
+ return '<figure><figcaption><b>'+j+'</b><span class="soft">'+(big?pair(big.slice(2)):'整板用完')+'</span></figcaption>'+xml+'</figure>'
+}
+function paint(){
+ const p=result.plans[page],n=p.cuts.length
+ $('paper').className=id==='D01'?'door':''
+ $('paper').innerHTML=id==='D01'?make(ref[id][0],'原方案 ①',0)+make(ref[id][1],'原方案 ②',0)+make(p,'新方案',step):(id?make(ref[id][page],'原切法',0):'')+make(p,'留整板',step)
+ $('move').max=n;$('move').value=step;$('move').disabled=!n;$('prev').disabled=!step;$('next').disabled=step===n;$('play').disabled=!n
+ const c=p.cuts[step-1]
+ $('detail').innerHTML=c?'<b>第 '+step+' / '+n+' 刀</b>　'+(c.axis==='X'?'沿竖向切，距子板左边 ':'沿横向切，距子板上边 ')+fmt(c.at-c.rect[c.axis==='X'?0:1])+' '+unit+'。<br>虚线框内子板 '+pair(c.rect.slice(2))+'，走锯 '+fmt(c.length)+'，锯缝从保留边向'+(c.axis==='X'?'右':'下')+'扣 '+fmt(c.kerf_used)+'。':(n?'拖动滑块，橙线标出这一步要切的位置，虚线框标出要拿的子板。':'四边修完即为成品。')
+ $('key').innerHTML=job.parts.map((q,i)=>{let count=p.parts.filter(z=>z.index===i).length;return count?'<p>'+esc(q.label)+'　'+pair([q.width,q.height])+'　× '+count+' 件　'+(q.canRotate?'可旋转':'固定方向')+'</p>':''}).join('')
+}
+function save(name,data,mime){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('svg').onclick=()=>save((id||'板材')+'-'+(page+1)+'.svg',make(result.plans[page],'排板图 '+(page+1),0,true),'image/svg+xml')
+$('csv').onclick=()=>save((id||'板材')+'-刀序.csv','\uFEFF单位,板号,刀序,子板X,子板Y,子板宽,子板长,保留边坐标轴,保留边全局坐标,距子板左或上边,锯程,锯缝实耗\r\n'+result.plans.flatMap((p,j)=>p.cuts.map((c,i)=>[unit,j+1,i+1,...c.rect,c.axis,c.at,fmt(c.at-c.rect[c.axis==='X'?0:1]),c.length,c.kerf_used].join(','))).join('\r\n'),'text/csv')
+$('reset').onclick=()=>{pause();step=0;paint()}
+$('move').oninput=e=>{pause();step=+e.target.value;paint()}
+$('next').onclick=()=>{pause();step++;paint()}
+$('prev').onclick=()=>{pause();step--;paint()}
+$('play').onclick=()=>{if(timer)return pause()
+ const n=result.plans[page].cuts.length
+ if(step===n)step=0
+ function tick(){step++;paint();if(step===n)pause()}
+ timer=setInterval(tick,1100);$('play').textContent='暂停';tick()
+}
+$('sample').onchange=e=>{if(e.target.value)prepare(e.target.value)}
+$('sheet').onchange=e=>{pause();page=+e.target.value;step=0;paint()}
+function field(value,type='text'){
+ let a=document.createElement('input');a.type=type;a.value=value
+ if(type==='number'){a.step='any';a.min='0';a.inputMode='decimal';a.required=true}
+ return a
+}
+function add(p){
+ let div=document.createElement('div'),a=field(p.label),b=field(p.width,'number'),c=field(p.height,'number'),d=field(p.quantity,'number'),t=field('','checkbox')
+ a.maxLength=12;t.checked=p.canRotate;d.step=1;d.min=1
+ div.className='part';let x=document.createElement('button');x.textContent='×';x.ariaLabel='删去这行'
+ let row=[a,b,c,d,t];row.forEach((f,i)=>f.ariaLabel=['名称','成品宽','成品长','数量','允许旋转'][i])
+ x.onclick=()=>{div.remove();draft=draft.filter(v=>v!==row)}
+ draft.push(row);div.append(...row,x);$('pieces').append(div)
+}
+function edit(j,u){
+ pause();$('notice').textContent='';$('edits').hidden=false;$('unit').value=u
+ inputs=[];draft=[];$('stock').replaceChildren();$('pieces').replaceChildren()
+ for(let [i,k] of ['width','height','edgeTrim','kerf'].entries()){
+  let input=field(j.stock[k],'number'),label=document.createElement('label')
+  label.append(['原板宽','原板长','每边修去','锯缝宽'][i],input);$('stock').append(label);inputs.push(input)
+ }
+ j.parts.forEach(add)
+}
+$('edit').onclick=()=>edit(job,unit)
+$('metric').onclick=()=>edit({stock:{width:1220,height:2440,edgeTrim:6,kerf:3},parts:[{label:'侧板',width:550,height:880,quantity:2,canRotate:false},{label:'底板',width:700,height:550,quantity:1,canRotate:true},{label:'搁板',width:698,height:500,quantity:2,canRotate:true},{label:'横档',width:100,height:700,quantity:2,canRotate:true}]},'毫米')
+$('add').onclick=()=>add({label:'板件',width:1,height:1,quantity:1,canRotate:true})
+$('close').onclick=()=>$('edits').hidden=true
+$('submit').onclick=()=>{try{
+ if([...$('edits').querySelectorAll('input')].some(p=>!p.checkValidity()))throw Error('请核对长、宽和数量')
+ let [width,height,edgeTrim,kerf]=inputs.map(f=>+f.value)
+ let j={stock:{width,height,edgeTrim,kerf},parts:draft.map(([a,b,c,d,t])=>({label:a.value.trim()||'板件',width:+b.value,height:+c.value,quantity:+d.value,canRotate:t.checked}))}
+ apply(j,cutJob(j),'',$('unit').value)
+}catch(e){$('notice').textContent=e.message}}
+prepare('B01')
+</script></body></html>

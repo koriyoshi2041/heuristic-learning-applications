@@ -1,0 +1,320 @@
+{
+  "B01": {
+    "parts": [
+      {
+        "id": "item-1",
+        "label": "Cabinet side",
+        "width": 23.25,
+        "height": 34.5,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "item-2",
+        "label": "Bottom",
+        "width": 22.5,
+        "height": 28.5,
+        "quantity": 1,
+        "canRotate": true
+      },
+      {
+        "id": "item-3",
+        "label": "Adjustable shelf",
+        "width": 21.875,
+        "height": 28.375,
+        "quantity": 2,
+        "canRotate": true
+      },
+      {
+        "id": "item-4",
+        "label": "Top stretcher",
+        "width": 4,
+        "height": 28.5,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 1,
+      "partsPlaced": 7,
+      "unplaced": 0,
+      "partYieldPercent": 80.6186,
+      "stockCostUsd": 74
+    },
+    "name": "cabinet-sheet-sample"
+  },
+  "B02": {
+    "parts": [
+      {
+        "id": "item-1",
+        "label": "Exact panel",
+        "width": 46,
+        "height": 46,
+        "quantity": 1,
+        "canRotate": false
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 48,
+      "kerf": 0.125,
+      "edgeTrim": 1,
+      "price": 0
+    },
+    "expected": {
+      "sheets": 1,
+      "placementOriginIn": [
+        1,
+        1
+      ],
+      "partYieldPercent": 91.8403
+    },
+    "name": "trim-exact-fit"
+  },
+  "P01": {
+    "parts": [
+      {
+        "id": "B18-SIDE",
+        "label": "Cabinet side",
+        "width": 23.25,
+        "height": 34.5,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "B18-BOTTOM",
+        "label": "Bottom",
+        "width": 22.5,
+        "height": 16.5,
+        "quantity": 1,
+        "canRotate": true
+      },
+      {
+        "id": "B18-SHELF",
+        "label": "Adjustable shelf",
+        "width": 21.875,
+        "height": 16.375,
+        "quantity": 2,
+        "canRotate": true
+      },
+      {
+        "id": "B18-STRETCHER",
+        "label": "Top stretcher",
+        "width": 4,
+        "height": 16.5,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 1,
+      "partsPlaced": 7,
+      "unplaced": 0,
+      "finishedPartAreaSqIn": 2823.90625,
+      "partYieldPercent": 61.2827
+    },
+    "name": "base-cabinet-18"
+  },
+  "P02": {
+    "parts": [
+      {
+        "id": "B36-SIDE",
+        "label": "Cabinet side",
+        "width": 23.25,
+        "height": 34.5,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "B36-BOTTOM",
+        "label": "Bottom",
+        "width": 22.5,
+        "height": 34.5,
+        "quantity": 1,
+        "canRotate": true
+      },
+      {
+        "id": "B36-SHELF",
+        "label": "Adjustable shelf",
+        "width": 21.875,
+        "height": 34.375,
+        "quantity": 1,
+        "canRotate": true
+      },
+      {
+        "id": "B36-STRETCHER",
+        "label": "Top stretcher",
+        "width": 4,
+        "height": 34.5,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 1,
+      "partsPlaced": 6,
+      "unplaced": 0,
+      "finishedPartAreaSqIn": 3408.453125,
+      "partYieldPercent": 73.9682
+    },
+    "name": "base-cabinet-36-one-shelf"
+  },
+  "P03": {
+    "parts": [
+      {
+        "id": "W24-SIDE",
+        "label": "Wall-cabinet side",
+        "width": 11.25,
+        "height": 30,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "W24-TB",
+        "label": "Top / bottom",
+        "width": 11.25,
+        "height": 22.5,
+        "quantity": 2,
+        "canRotate": true
+      },
+      {
+        "id": "W24-SHELF",
+        "label": "Adjustable shelf",
+        "width": 10.875,
+        "height": 22.375,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 1,
+      "partsPlaced": 6,
+      "unplaced": 0,
+      "finishedPartAreaSqIn": 1667.90625,
+      "partYieldPercent": 36.1959
+    },
+    "name": "wall-cabinet-24"
+  },
+  "P04": {
+    "parts": [
+      {
+        "id": "W30-SIDE",
+        "label": "Wall-cabinet side",
+        "width": 11.25,
+        "height": 30,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "W30-TB",
+        "label": "Top / bottom",
+        "width": 11.25,
+        "height": 28.5,
+        "quantity": 2,
+        "canRotate": true
+      },
+      {
+        "id": "W30-SHELF",
+        "label": "Adjustable shelf",
+        "width": 10.875,
+        "height": 28.375,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 1,
+      "partsPlaced": 6,
+      "unplaced": 0,
+      "finishedPartAreaSqIn": 1933.40625,
+      "partYieldPercent": 41.9576
+    },
+    "name": "wall-cabinet-30"
+  },
+  "P05": {
+    "parts": [
+      {
+        "id": "BK48-SIDE",
+        "label": "Bookcase side",
+        "width": 11.25,
+        "height": 72,
+        "quantity": 2,
+        "canRotate": false
+      },
+      {
+        "id": "BK48-TB",
+        "label": "Top / bottom",
+        "width": 11.25,
+        "height": 46.5,
+        "quantity": 2,
+        "canRotate": true
+      },
+      {
+        "id": "BK48-SHELF",
+        "label": "Adjustable shelf",
+        "width": 10.875,
+        "height": 46.375,
+        "quantity": 4,
+        "canRotate": true
+      },
+      {
+        "id": "BK48-RAIL",
+        "label": "Front / back rail",
+        "width": 3,
+        "height": 46.5,
+        "quantity": 2,
+        "canRotate": true
+      }
+    ],
+    "stock": {
+      "width": 48,
+      "height": 96,
+      "kerf": 0.125,
+      "edgeTrim": 0.25,
+      "price": 74
+    },
+    "expected": {
+      "sheets": 2,
+      "partsPlaced": 10,
+      "unplaced": 0,
+      "finishedPartAreaSqIn": 4962.5625,
+      "partYieldPercent": 53.8472
+    },
+    "name": "bookcase-48x72"
+  }
+}
