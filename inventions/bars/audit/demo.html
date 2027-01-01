@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写字机K · 23根杆怎么装</title>
+<style>
+:root{font:15px/1.6 system-ui,sans-serif;color:#173a4a;background:#fbfcfb;--blue:#075a78;--em:#ad480c;font-variant-numeric:tabular-nums}
+body{margin:24px auto;max-width:980px;padding:0 4%}
+main{border-top:3px solid var(--blue)}h1{font-size:clamp(23px,4vw,32px);margin:12px 0 3px}p{color:#43626d;margin:3px 0 12px}
+button,select{background:white;padding:6px 10px;border:1px solid #9cadb5;border-radius:4px;color:var(--blue);font:inherit;cursor:pointer}
+button:hover,button:focus{background:#e4eff1}
+nav,.controls,.stat{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+nav{border-block:1px solid #cddddd;padding:10px 0}
+.controls{margin:13px 0}.controls label{display:flex;align-items:center;gap:8px;flex:auto}output{min-width:4em}input{flex:auto;min-width:60px;accent-color:#075a78}
+svg{display:block;width:100%;height:clamp(285px,47vh,490px);border-bottom:1px solid #cddddd}
+strong{color:var(--em)}small{color:#49646f}#stats{justify-content:space-between;padding-top:6px}
+#note{line-height:1.8;background:#f0f5f5;padding:10px 14px}
+@media(max-width:560px){body{margin-top:8px}nav,.controls{gap:6px}button,select{font-size:13px;padding:5px}.controls label{width:100%}.stat{font-size:13px}}
+</style>
+<main><h1>写一个K，23根杆怎么装？</h1>
+<p>先看橙色的两根杆。原布局里它们在同一层相交。切换到重新分层，看它们如何错开。</p>
+<nav><select id="model" aria-label="杆长"><option value="0">公开尺寸</option><option value="1">新尺寸</option><option value="2">紧凑尺寸</option></select>
+<select id="layout" aria-label="布局"><option value="0">原层号</option><option value="1">重新分层</option></select>
+<button id="witness">回到相交处</button><button id="thin">接近死点</button><button id="play">转一圈</button></nav>
+<div class="stat" id="stats"></div>
+<svg id="view" role="img" aria-label="连杆分层装配示意图"></svg>
+<div class="controls">
+<label>曲柄角<input type="range" min="0" max="360" step=".001" id="angle" value="295.488"><output id="deg"></output></label>
+<label>分层放大<input type="range" min="1" max="25" value="10" step="1" id="explode"><output id="zoom"></output></label>
+<label>俯视角<input type="range" min="0" max="90" value="34" id="tilt"><output id="elev"></output></label>
+</div>
+<p id="note"></p>
+<small>橙色为当前对照杆，蓝色为其余杆，深灰细线为贯通销。转轴0固定在底座，笔由14号销伸出。图中笔画和铰点为识别加粗，层间距可放大。标称杆宽4毫米、厚1毫米，销径2毫米，层距2毫米。</small></main>
+<script>
+const D=[{"xy": [[0.0, 0.0], [21.195248755626793, 0.0], [-236.98694810645787, 293.53133290914724], [82.669441725146, 81.04676812388793], [-137.2366384131372, -65.49255565268689], [-85.81908173821958, 12.37825235105474], [190.0526784307064, 114.99120243545015], [25.30678271391342, 115.01043363832717], [93.92357004358693, 87.00717303562446], [144.0915613525832, 5.291544405386645], [62.27393550649343, -47.64126528910652], [169.08777842161004, 174.30246813212693], [-184.38019204913346, -15.400318649328064], [-82.36402933529742, 126.66793914013117], [-90.68676888353367, 0.9005592590930505]], "steps": [[3, 1, 2, -1.0, 1, 4], [4, 1, 3, 1.0, 2, 7], [5, 2, 3, -1.0, 5, 8], [6, 4, 5, -1.0, 10, 12], [8, 4, 5, -1.0, 11, 13], [9, 2, 6, -1.0, 6, 14], [10, 1, 3, -1.0, 3, 9], [11, 7, 8, 1.0, 16, 17], [12, 9, 11, 1.0, 18, 20], [13, 10, 12, -1.0, 19, 21], [14, 6, 13, 1.0, 15, 22]], "edges": [[0, 1], [1, 3], [1, 4], [1, 10], [2, 3], [2, 5], [2, 9], [3, 4], [3, 5], [3, 10], [4, 6], [4, 8], [5, 6], [5, 8], [6, 9], [6, 14], [7, 11], [8, 11], [9, 12], [10, 13], [11, 12], [12, 13], [13, 14]], "levels": [0, 2, 3, 4, 3, 5, 12, 1, 4, 5, 8, 9, 7, 8, 10, 13, 0, 12, 11, 6, 10, 4, 11], "old": [3, 4, 5, 6, 1, 4, 9, 6, 3, 5, 0, 8, 1, 0, 10, 7, 0, 5, 11, 2, 10, 3, 8], "fixed": [0, 2, 7], "angles": [1.8009006105316294, 193.7768927158439], "lengths": [21.1952487556268, 101.7234241685805, 171.43493727293824, 62.90587145507845, 383.8357693495428, 319.21588076038887, 477.81063827442875, 264.25831584773425, 181.94435302396423, 130.29423094526894, 373.7548445889725, 276.9317772011092, 294.337638747959, 194.61987738178127, 118.93880466433907, 303.03681647400504, 155.5265896273387, 115.1960362472613, 329.1228432963492, 226.5035090728815, 401.1567691830172, 174.9019363134328, 126.04246044777582], "label": "公开尺寸", "conflicts": 9, "arcs": 870}, {"xy": [[0.0, 0.0], [34.16963669424081, 0.0], [104.55014933191377, 916.8956985999424], [156.82077700829487, 118.04429323228244], [-203.38220146823664, 229.84587702684325], [-87.42427867219563, 489.63309946192913], [44.46085547696125, -58.571476603174126], [105.21089510072309, 90.03219253426711], [136.64270471692822, -170.930927841905], [-7.217668319516219, -48.81989686709574], [158.962523046896, -40.54622575455888], [363.1364928495692, -160.6407474906128], [-64.1078224997375, -1.703880481412988], [24.585181670782838, 374.30079394472455], [-77.03368773482471, 208.92617068563254]], "steps": [[3, 1, 2, -1.0, 1, 4], [4, 1, 3, 1.0, 2, 7], [5, 2, 3, -1.0, 5, 8], [6, 4, 5, -1.0, 10, 12], [8, 4, 5, -1.0, 11, 13], [9, 2, 6, -1.0, 6, 14], [10, 1, 3, -1.0, 3, 9], [11, 7, 8, 1.0, 16, 17], [12, 9, 11, 1.0, 18, 20], [13, 10, 12, -1.0, 19, 21], [14, 6, 13, 1.0, 15, 22]], "edges": [[0, 1], [1, 3], [1, 4], [1, 10], [2, 3], [2, 5], [2, 9], [3, 4], [3, 5], [3, 10], [4, 6], [4, 8], [5, 6], [5, 8], [6, 9], [6, 14], [7, 11], [8, 11], [9, 12], [10, 13], [11, 12], [12, 13], [13, 14]], "levels": [0, 2, 1, 3, 0, 3, 6, 3, 4, 6, 9, 4, 5, 9, 8, 10, 1, 0, 7, 7, 11, 8, 11], "old": [3, 4, 5, 6, 1, 4, 9, 6, 3, 5, 0, 8, 1, 0, 10, 7, 0, 5, 11, 2, 10, 3, 8], "fixed": [0, 2, 7], "angles": [-28.618025528155833, 167.58404255237417], "lengths": [34.16963669424081, 170.22854456596534, 330.5450090390273, 131.21456057605178, 800.5596707151616, 468.40955330744004, 972.161846808863, 377.1548486263127, 444.6727877209711, 158.6049803398668, 380.2772025126974, 525.5844215223972, 563.8456755427505, 697.5319685956783, 52.5905231874735, 293.79570339827524, 359.67003883395216, 226.72742197258762, 73.86750735408144, 436.0680217909703, 455.8493530685306, 386.3236521093391, 194.10090323684884], "label": "新尺寸", "conflicts": 12, "arcs": 516}, {"xy": [[0.0, 0.0], [24.53830710983165, 0.0], [47.83845609819333, 433.3603885559116], [101.96691288429993, 92.35367064806029], [-98.43055501004181, 135.06511561264978], [-53.07334010217014, 254.50337824826798], [62.61758026879571, -2.2724564672589778], [92.27575781279621, 39.88512750882877], [99.04487472198615, -40.22405694319446], [23.513152059490764, -7.132948695522047], [104.88032860624895, -25.095798033628185], [260.6227217520283, 20.076079556836547], [-4.400246339106539, 16.878190772501576], [44.95471095238864, 277.63557464255683], [-36.00853574135591, 133.62368390075358]], "steps": [[3, 1, 2, -1.0, 1, 4], [4, 1, 3, 1.0, 2, 7], [5, 2, 3, -1.0, 5, 8], [6, 4, 5, -1.0, 10, 12], [8, 4, 5, -1.0, 11, 13], [9, 2, 6, -1.0, 6, 14], [10, 1, 3, -1.0, 3, 9], [11, 7, 8, 1.0, 16, 17], [12, 9, 11, 1.0, 18, 20], [13, 10, 12, -1.0, 19, 21], [14, 6, 13, 1.0, 15, 22]], "edges": [[0, 1], [1, 3], [1, 4], [1, 10], [2, 3], [2, 5], [2, 9], [3, 4], [3, 5], [3, 10], [4, 6], [4, 8], [5, 6], [5, 8], [6, 9], [6, 14], [7, 11], [8, 11], [9, 12], [10, 13], [11, 12], [12, 13], [13, 14]], "levels": [0, 2, 1, 3, 1, 2, 4, 0, 3, 4, 9, 11, 8, 9, 7, 10, 0, 1, 5, 5, 6, 7, 11], "old": [3, 4, 5, 6, 1, 4, 9, 6, 3, 5, 0, 8, 1, 0, 10, 7, 0, 5, 11, 2, 10, 3, 8], "fixed": [0, 2, 7], "angles": [-31.335596937078762, 178.78689209811384], "lengths": [24.53830710983165, 120.51717501812102, 182.65794947528263, 84.17030056424557, 345.2759352928181, 205.36070887239418, 441.1644824546516, 204.8985423799469, 224.34350385277813, 117.48559777598199, 211.6556415066579, 264.0508272343823, 281.6349025780306, 331.6688293099396, 39.405338347458624, 167.91328633008902, 169.5084028841091, 172.46306013980526, 36.81973151330269, 308.6055146195606, 265.04226098588816, 265.3871229958241, 165.21038705305793], "label": "新尺寸", "conflicts": 13, "arcs": 333}],$=id=>document.getElementById(id),rad=Math.PI/180;
+if(D.length===1)$('model').options[1].disabled=true;
+let mode='layers',clock=null;
+function solve(d,t){
+let p=d.xy.map(a=>[...a]);p[1]=[d.lengths[0]*Math.cos(t),d.lengths[0]*Math.sin(t)];
+let nearest=180,watch=0;
+for(let [k,i,j,h,e,f]of d.steps){
+const a=d.lengths[e],b=d.lengths[f],x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],r=Math.hypot(x,y);
+const u=(r*r+a*a-b*b)/(2*r*r),v=h*Math.sqrt((a+b-r)*(a+b+r)*(r-Math.abs(a-b))*(r+Math.abs(a-b)))/(2*r*r);
+p[k]=[p[i][0]+u*x-v*y,p[i][1]+u*y+v*x];
+let angle=Math.atan2(2*r*r*Math.abs(v),Math.abs(a*a+b*b-r*r))/rad;
+if(angle<nearest){watch=k;nearest=angle}
+}return {p,nearest,watch}
+}
+for(let d of D){
+let phase=0,lo=180,group=[];
+for(let t=0;t<360;t+=.25){
+let result=solve(d,t*rad); if(result.nearest<lo){lo=result.nearest;phase=t}
+if(Number.isInteger(t))group.push(...result.p);
+}
+d.phase=phase;
+let xs=group.map(p=>p[0]),ys=group.map(p=>p[1]);
+d.box=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
+}
+function render(){
+let d=D[+$('model').value],layout=+$('layout').value,Z=layout?d.levels:d.old;
+let theta=+$('angle').value,t=+$('tilt').value*rad,stretch=+$('explode').value;
+let {p,watch,nearest}=solve(d,theta*rad),H=Math.max(...Z)+1;
+let mark=mode==='layers'?[4,12]:d.steps.find(s=>s[0]===watch).slice(-2);
+let [xmin,xmax,ymin,ymax]=d.box,svg=$('view'),w=svg.clientWidth,h=svg.clientHeight;
+let yz=y=>y*Math.sin(t),zz=z=>z*2*stretch*Math.cos(t);
+let scale=Math.min((w-66)/(xmax-xmin),(h-51)/(yz(ymax-ymin)+zz(H+1)));
+let xy=(i,z)=>[w/2+scale*(p[i][0]-(xmax+xmin)/2),h/2-scale*(yz(p[i][1]-(ymin+ymax)/2)+zz(z-(H-1)/2))];
+let out='';
+function segment(i,j,a,b,c,l,label){
+let A=xy(i,a),B=xy(j,b);
+out+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="'+c+'" stroke-width="'+l+'" stroke-linecap="round"><title>'+label+'</title></line>'
+}
+let labels=[];
+for(let i=0;i<p.length;i++){
+let hs=Z.filter((_,e)=>d.edges[e].includes(i)),bottom=d.fixed.includes(i)?-1:Math.min(...hs),top=i===14?H:Math.max(...hs);
+segment(i,i,bottom,top,'#59717b',1.35,'销 '+i);
+}
+for(let flagged of [false,true])for(let l=0;l<H;l++)for(let e=0;e<Z.length;e++){
+if(Z[e]!==l||mark.includes(e)!==flagged)continue;
+let [i,j]=d.edges[e],ink=flagged?'#b94b0d':'#397a91';
+segment(i,j,l,l,'#fcfcfc',flagged?7:4.8,'');
+segment(i,j,l,l,ink,flagged?5:2.5,'杆 '+i+'–'+j+'，层 '+l+'，'+d.lengths[e].toFixed(3)+' mm');
+for(let k of [i,j]){
+let [x,y]=xy(k,l);
+out+='<circle cx="'+x+'" cy="'+y+'" r="'+(flagged?4:2.4)+'" fill="white" stroke="'+ink+'" stroke-width="1.7"/>';
+if(flagged)labels.push('<text x="'+(x+6)+'" y="'+(y-6)+'" fill="#8f330c" stroke="white" paint-order="stroke" stroke-width="3" font-weight="600" font-size="13">'+k+'</text>');
+}}
+svg.innerHTML=out+labels.join('');
+$('deg').textContent=theta.toFixed(2)+'°';$('zoom').textContent=stretch+'×';$('elev').textContent=$('tilt').value+'°';
+$('stats').innerHTML='<span>'+H+'层 · 层号从0开始</span><span>最小夹角 <strong>'+nearest.toFixed(3)+'°</strong>　节点 '+watch+'</span>';
+$('note').textContent=mark.map(e=>'杆'+d.edges[e].join('–')+'在第'+Z[e]+'层').join('，')+'。'+(layout?'新布局的非连接零件在整圈内至少相隔1毫米。':'采用原层号时，按此处的固定柱和笔杆设置，整圈采样发现'+d.conflicts+'对接触。');
+}
+function stop(){cancelAnimationFrame(clock);clock=null;$('play').textContent='转一圈'}
+$('play').onclick=()=>{if(clock){stop();return}let a=+$('angle').value,start=performance.now();function step(t){let r=Math.min(1,(t-start)/18000);$('angle').value=(a+r*360)%360;render();if(r<1)clock=requestAnimationFrame(step);else stop()}$('play').textContent='暂停';clock=requestAnimationFrame(step)};
+$('witness').onclick=()=>{stop();mode='layers';$('model').value=0;$('angle').value=295.488;$('layout').value=0;render()};
+$('thin').onclick=()=>{stop();mode='thin';$('angle').value=+$('model').value===0?58.656:D[+$('model').value].phase;render()};
+for(let s of ['angle','tilt','explode','layout','model'])$(s).oninput=()=>{if(s==='angle')stop();if(s==='model')$('layout').value=1;render()};
+window.onresize=render;render()
+</script></html>

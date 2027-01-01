@@ -1,0 +1,2 @@
+letter,links,fixed,levels,intervals,ink_angle_deg,mm_per_unit,max_span_mm,bad_samples,length_residual_mm,loop_mm,nearest_joint,interior_deg,near_phase_deg,gap_joint,gap_mm
+K,23,3,12,65536,210.1224890351926,24.53830710983165,562.9836639267196,0,2.6153273797111946e-13,1.089719741546331e-14,9,3.68504351896508,83.6993408203125,9,0.07479854947513231
