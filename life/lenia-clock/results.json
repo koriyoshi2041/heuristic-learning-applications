@@ -1,0 +1,172 @@
+{
+  "settings": [
+    {
+      "phase": 0,
+      "setting": 0.0,
+      "samples": 4097,
+      "errors": 0,
+      "changes": 4096,
+      "wrong_transitions": 0,
+      "threshold_margin": 0.058757236873538274,
+      "largest_deviation_from_reference_after_1024": 1.4521717162097048e-13,
+      "row_difference": 0.0,
+      "first_stable_sample": 0,
+      "first_observed_states": [
+        "00",
+        "01",
+        "11",
+        "10",
+        "00"
+      ]
+    },
+    {
+      "phase": 1,
+      "setting": 0.325,
+      "samples": 4097,
+      "errors": 0,
+      "changes": 4096,
+      "wrong_transitions": 0,
+      "threshold_margin": 0.02179541389309768,
+      "largest_deviation_from_reference_after_1024": 2.0089485630592208e-13,
+      "row_difference": 0.0,
+      "first_stable_sample": 56,
+      "first_observed_states": [
+        "01",
+        "11",
+        "10",
+        "00",
+        "01"
+      ]
+    },
+    {
+      "phase": 2,
+      "setting": 0.31,
+      "samples": 4097,
+      "errors": 0,
+      "changes": 4096,
+      "wrong_transitions": 0,
+      "threshold_margin": 0.05875723682233603,
+      "largest_deviation_from_reference_after_1024": 2.173261570703744e-13,
+      "row_difference": 0.0,
+      "first_stable_sample": 48,
+      "first_observed_states": [
+        "11",
+        "10",
+        "00",
+        "01",
+        "11"
+      ]
+    },
+    {
+      "phase": 3,
+      "setting": 0.275,
+      "samples": 4097,
+      "errors": 0,
+      "changes": 4096,
+      "wrong_transitions": 0,
+      "threshold_margin": 0.05875723616329936,
+      "largest_deviation_from_reference_after_1024": 1.9673151996357774e-13,
+      "row_difference": 0.0,
+      "first_stable_sample": 8,
+      "first_observed_states": [
+        "10",
+        "00",
+        "01",
+        "11",
+        "10"
+      ]
+    }
+  ],
+  "controls": {
+    "main": {
+      "height": 32,
+      "steps": 32768,
+      "delta": 0.0,
+      "column": 12,
+      "changed_rows": 1,
+      "samples": 4097,
+      "first_error": -1,
+      "first_row_difference_over_1e_4": -1,
+      "changes": 4096,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 2.1055379662016094e-13,
+      "threshold_margin": 0.058757236873532015,
+      "last_transverse_difference": 0.0
+    },
+    "one": {
+      "height": 32,
+      "steps": 4096,
+      "delta": 1e-09,
+      "column": 12,
+      "changed_rows": 1,
+      "samples": 513,
+      "first_error": 120,
+      "first_row_difference_over_1e_4": 60,
+      "changes": 15,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 1.0,
+      "threshold_margin": 0.017903806815686443,
+      "last_transverse_difference": 1.0
+    },
+    "band": {
+      "height": 32,
+      "steps": 4096,
+      "delta": 0.005,
+      "column": 12,
+      "changed_rows": 32,
+      "samples": 513,
+      "first_error": -1,
+      "first_row_difference_over_1e_4": -1,
+      "changes": 512,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 0.032304492406786844,
+      "threshold_margin": 0.01877234960362882,
+      "last_transverse_difference": 0.0
+    },
+    "narrow-one": {
+      "height": 3,
+      "steps": 32768,
+      "delta": 0.001,
+      "column": 12,
+      "changed_rows": 1,
+      "samples": 4097,
+      "first_error": -1,
+      "first_row_difference_over_1e_4": 0,
+      "changes": 4096,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 0.08941183581577129,
+      "threshold_margin": 0.02065152012815223,
+      "last_transverse_difference": 2.5620616739274737e-12
+    },
+    "narrow-two": {
+      "height": 3,
+      "steps": 32768,
+      "delta": 0.01,
+      "column": 12,
+      "changed_rows": 1,
+      "samples": 4097,
+      "first_error": -1,
+      "first_row_difference_over_1e_4": 0,
+      "changes": 4096,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 0.03419499910050858,
+      "threshold_margin": 0.018880352021333993,
+      "last_transverse_difference": 6.397293805804338e-11
+    },
+    "narrow-three": {
+      "height": 3,
+      "steps": 32768,
+      "delta": 0.01,
+      "column": 11,
+      "changed_rows": 1,
+      "samples": 4097,
+      "first_error": -1,
+      "first_row_difference_over_1e_4": 0,
+      "changes": 4096,
+      "two_bit_changes": 0,
+      "repeated_wave_max_error": 0.026213198990721553,
+      "threshold_margin": 0.0560118203257839,
+      "last_transverse_difference": 7.024545178868635e-08
+    }
+  }
+}

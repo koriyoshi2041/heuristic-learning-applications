@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gray clock · Lenia</title>
+<style>
+:root{--ink:#102d39;--teal:#008376;--red:#e25c33;--warm:#f8f6ed;--rule:#cdd4cb;--fade:#597075;--u:min(1vw,1.72vh);font:540 calc(var(--u)*1.26) "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--warm);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-items:center}
+main{width:min(91vw,158vh);margin:auto;padding:1.3em 0}
+.flex,header,section,footer,.controls,.group,nav,.digits,.status,.labels{display:flex;align-items:center;gap:1em}
+header,footer,nav,.labels,.status{justify-content:space-between}
+h1{font-size:3.48em;font-weight:660;letter-spacing:-.066em;line-height:1;margin:0}
+h1 i{font-style:normal;color:var(--red)}header{margin-bottom:1.45em}
+button{color:inherit;border:0;padding:0;font:inherit;cursor:pointer;background:transparent;touch-action:manipulation}
+button:hover{color:var(--red)}button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.group{border:1px solid var(--rule);border-radius:100em;gap:.1em;padding:.19em}
+.group button{padding:.51em .99em;border-radius:12em;font-weight:580}
+.group .on,#play{color:var(--warm);background:var(--ink)}
+section{gap:3.3em;border-block:1px solid var(--rule);padding:1.4em 0 1.35em;align-items:stretch}
+article{flex:1.44;min-width:0}aside{flex:1.02;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+canvas{display:block;width:100%;height:auto}
+#field{aspect-ratio:1.65;cursor:crosshair;touch-action:manipulation}
+#scope{aspect-ratio:4.4}
+.labels{padding-top:.75em;color:var(--fade);font-size:.93em;font-weight:510}
+.status{height:1.5em;color:var(--fade)}
+.status strong{color:var(--ink);font-weight:600}
+#status::before{content:'';display:inline-block;background:var(--teal);width:.62em;height:.62em;margin-right:.5em;border-radius:50%;vertical-align:.04em}
+#status.fail{color:var(--red)}#status.fail::before{background:var(--red)}
+.digits{font-size:10.5em;font-weight:560;letter-spacing:-.07em;gap:.04em;justify-content:center;line-height:.91;margin-left:-.08em}
+#A{color:var(--teal)}#B{color:var(--red)}
+#rail{display:flex;justify-content:space-between;align-items:center;gap:.4em;padding:.3em 0}
+#rail b{font-size:1.1em;width:3.15em;text-align:center;font-weight:570;letter-spacing:.03em;padding:.41em .24em;border-radius:54em;border:1px solid var(--rule)}
+#rail b.hot{color:var(--warm);background:var(--ink);border-color:var(--ink)}
+#rail em{font-style:normal;color:#879898}
+footer{padding-top:1.15em}.controls{gap:1.35em}#play{min-width:6em;padding:.66em 1em;border-radius:100em}
+#pulse{border:1px solid var(--red);color:var(--red);padding:.58em 1em;border-radius:50em}
+#pulse:hover{color:var(--warm);background:var(--red)}
+#shape{font-size:.94em}
+nav{margin-top:1.4em;font-size:.88em;color:var(--fade);align-items:start}
+summary{cursor:pointer}details p{font-size:max(1em,14px);max-width:54em;line-height:1.55}
+#message{text-align:right;flex-shrink:0}
+@media (max-aspect-ratio:1/1){
+:root{font-size:3.57vw}main{width:91vw}header{align-items:start;flex-direction:column;gap:1em;margin:0 0 .9em}
+h1{font-size:2.8em}.group button{padding:.55em .88em}section{display:block;padding:.85em 0}
+#field{aspect-ratio:1.75}
+aside{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:.55em .75em;margin-top:1.25em}
+.status{grid-column:span 2}.digits{font-size:5.3em}#scope{aspect-ratio:2.65}#rail{grid-column:span 2}
+footer{flex-wrap:wrap;padding-top:.8em;gap:.8em}.controls{gap:1.1em}footer>.flex{flex:1 1 100%;justify-content:space-between}
+nav{font-size:.9em;display:block}#message{text-align:left;margin-top:.75em}
+}
+</style>
+<main>
+<header><h1>Gray clock<i>.</i></h1>
+<div class="flex">Start at<div id="phases" class="group"><button>00</button><button>01</button><button>11</button><button>10</button></div></div></header>
+<section>
+<article><canvas id="field" role="img" aria-label="Live Lenia cells. Tap any cell to add a pulse."></canvas>
+<div class="labels"><span id="size">32 × 32 cells</span><span id="step">Step 0</span></div></article>
+<aside>
+<div class="status"><span id="status">In phase</span><strong id="cycles">0 cycles</strong></div>
+<div class="digits"><span id="A">0</span><span id="B">0</span></div>
+<canvas id="scope" role="img" aria-label="Live activity of the two read cells and the 0.11 threshold"></canvas>
+<div id="rail"><b>00</b><em>→</em><b>01</b><em>→</em><b>11</b><em>→</em><b>10</b><em>↺</em></div>
+</aside></section>
+<footer>
+<div class="controls"><button id="play">Pause</button><button id="reset">Reset</button><button id="tick">+8 steps</button><button id="fast">1×</button></div>
+<div class="flex"><div class="group" id="shape"><button>32 rows</button><button>3 rows</button></div><button id="pulse">Nudge one cell</button></div>
+</footer>
+<nav>
+<details><summary>How it works</summary>
+<p>The two digits are live readings of row 0, columns 12 and 14. Each digit lights up above 0.11. Follow the two colored curves across the dashed threshold. In a clean run, the digits follow a four-state Gray code. Every transition changes just one digit.</p>
+<p>Pick a starting phase. It changes only the initial intensity of column 26. Both read cells start empty. After 512 warm-up steps, the field runs on its own. No pulse train drives it. The phase check samples both digits every eight steps. The cycle counter credits four successive forward transitions.</p>
+<p>Try a nudge. It restarts the 00 seed with one extra pulse in row 0, column 12. The 32-row test adds 10⁻⁹. The 3-row test adds 0.01. In the 32-row field the pulse can break the rhythm. In the 3-row field the same 25 × 25 kernel wraps across the short dimension several times. Try the default 00 phase in both. Tap the field to add 0.01 at the current step, capped at 1.</p>
+<p>Each row is rendered at full width. Cell intensity is the only simulated quantity. The green and orange outlines mark the two read cells. The preview uses the Orbium kernel and growth rule on a periodic grid. All updates are calculated here. Time is shown in Lenia steps.</p></details>
+<span id="message">Two cells · One threshold</span>
+</nav></main>
+<script>
+const cfg={"kernel": [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.645186547922531e-07, 5.387474637617835e-06, 1.5450202080269974e-05, 2.580421131172736e-05, 3.016355484859995e-05, 2.580421131172736e-05, 1.5450202080269974e-05, 5.387474637617835e-06, 5.645186547922531e-07, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.7501731311723545e-06, 2.192065352508665e-05, 7.685643837601353e-05, 0.00016040521186296548, 0.0002491946223639009, 0.00031604099756130414, 0.0003407597272672475, 0.00031604099756130414, 0.0002491946223639009, 0.00016040521186296548, 7.685643837601353e-05, 2.192065352508665e-05, 1.7501731311723545e-06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 5.513479370285289e-08, 1.2799589406733612e-05, 8.625508714591789e-05, 0.0002491946223639009, 0.0004837669330341155, 0.0007419290754512289, 0.0009697784851584496, 0.0011239877864386001, 0.001178263861273438, 0.0011239877864386001, 0.0009697784851584496, 0.0007419290754512289, 0.0004837669330341155, 0.0002491946223639009, 8.625508714591789e-05, 1.2799589406733612e-05, 5.513479370285289e-08, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 2.0919961553482865e-07, 2.580421131172736e-05, 0.00016040521186296548, 0.00045250112122620796, 0.0008742459257252695, 0.0013495003870281899, 0.001794889619497197, 0.0021467028408402567, 0.0023681198058586655, 0.002443247942736602, 0.0023681198058586655, 0.0021467028408402567, 0.001794889619497197, 0.0013495003870281899, 0.0008742459257252695, 0.00045250112122620796, 0.00016040521186296548, 2.580421131172736e-05, 2.0919961553482865e-07, 0.0, 0.0, 0.0], [0.0, 0.0, 5.513479370285289e-08, 2.580421131172736e-05, 0.0001927117000280274, 0.0005858695514649793, 0.001178263861273438, 0.0018632541570113897, 0.002518911072605089, 0.0030562053207101947, 0.003435064354562556, 0.003653405823382604, 0.003723895660320989, 0.003653405823382604, 0.003435064354562556, 0.0030562053207101947, 0.002518911072605089, 0.0018632541570113897, 0.001178263861273438, 0.0005858695514649793, 0.0001927117000280274, 2.580421131172736e-05, 5.513479370285289e-08, 0.0, 0.0], [0.0, 0.0, 1.2799589406733612e-05, 0.00016040521186296548, 0.0005858695514649793, 0.001291039321161599, 0.0021467028408402567, 0.002979294229147924, 0.003653405823382604, 0.004112509723634236, 0.004373811066615549, 0.004493693838022604, 0.00452641844946804, 0.004493693838022604, 0.004373811066615549, 0.004112509723634236, 0.003653405823382604, 0.002979294229147924, 0.0021467028408402567, 0.001291039321161599, 0.0005858695514649793, 0.00016040521186296548, 1.2799589406733612e-05, 0.0, 0.0], [0.0, 1.7501731311723545e-06, 8.625508714591789e-05, 0.00045250112122620796, 0.001178263861273438, 0.0021467028408402567, 0.0031328910068943294, 0.003926477087151486, 0.0044172059674587125, 0.004616162799171522, 0.004621663547944754, 0.00455923237735047, 0.00452641844946804, 0.00455923237735047, 0.004621663547944754, 0.004616162799171522, 0.0044172059674587125, 0.003926477087151486, 0.0031328910068943294, 0.0021467028408402567, 0.001178263861273438, 0.00045250112122620796, 8.625508714591789e-05, 1.7501731311723545e-06, 0.0], [0.0, 2.192065352508665e-05, 0.0002491946223639009, 0.0008742459257252695, 0.0018632541570113897, 0.002979294229147924, 0.003926477087151486, 0.004493693838022604, 0.004631039367843688, 0.0044418240478499805, 0.004113349084437892, 0.0038320237440181907, 0.003723895660320991, 0.0038320237440181907, 0.004113349084437892, 0.0044418240478499805, 0.004631039367843688, 0.004493693838022604, 0.003926477087151486, 0.002979294229147924, 0.0018632541570113897, 0.0008742459257252695, 0.0002491946223639009, 2.192065352508665e-05, 0.0], [5.645186547922531e-07, 7.685643837601353e-05, 0.0004837669330341155, 0.0013495003870281899, 0.002518911072605089, 0.003653405823382604, 0.0044172059674587125, 0.004631039367843688, 0.004330979109336539, 0.003723895660320991, 0.0030773621090803543, 0.0026103550991133004, 0.002443247942736602, 0.0026103550991133004, 0.0030773621090803543, 0.003723895660320991, 0.004330979109336539, 0.004631039367843688, 0.0044172059674587125, 0.003653405823382604, 0.002518911072605089, 0.0013495003870281899, 0.0004837669330341155, 7.685643837601353e-05, 5.645186547922531e-07], [5.387474637617835e-06, 0.00016040521186296548, 0.0007419290754512289, 0.001794889619497197, 0.0030562053207101947, 0.004112509723634236, 0.004616162799171522, 0.0044418240478499805, 0.003723895660320991, 0.002772012761393881, 0.0019148265684275519, 0.0013624977134438522, 0.001178263861273438, 0.0013624977134438522, 0.0019148265684275519, 0.002772012761393881, 0.003723895660320991, 0.0044418240478499805, 0.004616162799171522, 0.004112509723634236, 0.0030562053207101947, 0.001794889619497197, 0.0007419290754512289, 0.00016040521186296548, 5.387474637617835e-06], [1.5450202080269974e-05, 0.0002491946223639009, 0.0009697784851584496, 0.0021467028408402567, 0.003435064354562556, 0.004373811066615549, 0.004621663547944754, 0.004113349084437892, 0.0030773621090803543, 0.0019148265684275519, 0.0009965290711441699, 0.00048818151739463784, 0.0003407597272672475, 0.00048818151739463784, 0.0009965290711441699, 0.0019148265684275519, 0.0030773621090803543, 0.004113349084437892, 0.004621663547944754, 0.004373811066615549, 0.003435064354562556, 0.0021467028408402567, 0.0009697784851584496, 0.0002491946223639009, 1.5450202080269974e-05], [2.580421131172736e-05, 0.00031604099756130414, 0.0011239877864386001, 0.0023681198058586655, 0.003653405823382604, 0.004493693838022604, 0.00455923237735047, 0.0038320237440181907, 0.0026103550991133004, 0.0013624977134438522, 0.00048818151739463784, 0.00010483821195586886, 3.0163554848600024e-05, 0.00010483821195586886, 0.00048818151739463784, 0.0013624977134438522, 0.0026103550991133004, 0.0038320237440181907, 0.00455923237735047, 0.004493693838022604, 0.003653405823382604, 0.0023681198058586655, 0.0011239877864386001, 0.00031604099756130414, 2.580421131172736e-05], [3.016355484859995e-05, 0.0003407597272672475, 0.001178263861273438, 0.002443247942736602, 0.003723895660320989, 0.00452641844946804, 0.00452641844946804, 0.003723895660320991, 0.002443247942736602, 0.001178263861273438, 0.0003407597272672475, 3.0163554848600024e-05, 0.0, 3.0163554848600024e-05, 0.0003407597272672475, 0.001178263861273438, 0.002443247942736602, 0.003723895660320991, 0.00452641844946804, 0.00452641844946804, 0.003723895660320989, 0.002443247942736602, 0.001178263861273438, 0.0003407597272672475, 3.016355484859995e-05], [2.580421131172736e-05, 0.00031604099756130414, 0.0011239877864386001, 0.0023681198058586655, 0.003653405823382604, 0.004493693838022604, 0.00455923237735047, 0.0038320237440181907, 0.0026103550991133004, 0.0013624977134438522, 0.00048818151739463784, 0.00010483821195586886, 3.0163554848600024e-05, 0.00010483821195586886, 0.00048818151739463784, 0.0013624977134438522, 0.0026103550991133004, 0.0038320237440181907, 0.00455923237735047, 0.004493693838022604, 0.003653405823382604, 0.0023681198058586655, 0.0011239877864386001, 0.00031604099756130414, 2.580421131172736e-05], [1.5450202080269974e-05, 0.0002491946223639009, 0.0009697784851584496, 0.0021467028408402567, 0.003435064354562556, 0.004373811066615549, 0.004621663547944754, 0.004113349084437892, 0.0030773621090803543, 0.0019148265684275519, 0.0009965290711441699, 0.00048818151739463784, 0.0003407597272672475, 0.00048818151739463784, 0.0009965290711441699, 0.0019148265684275519, 0.0030773621090803543, 0.004113349084437892, 0.004621663547944754, 0.004373811066615549, 0.003435064354562556, 0.0021467028408402567, 0.0009697784851584496, 0.0002491946223639009, 1.5450202080269974e-05], [5.387474637617835e-06, 0.00016040521186296548, 0.0007419290754512289, 0.001794889619497197, 0.0030562053207101947, 0.004112509723634236, 0.004616162799171522, 0.0044418240478499805, 0.003723895660320991, 0.002772012761393881, 0.0019148265684275519, 0.0013624977134438522, 0.001178263861273438, 0.0013624977134438522, 0.0019148265684275519, 0.002772012761393881, 0.003723895660320991, 0.0044418240478499805, 0.004616162799171522, 0.004112509723634236, 0.0030562053207101947, 0.001794889619497197, 0.0007419290754512289, 0.00016040521186296548, 5.387474637617835e-06], [5.645186547922531e-07, 7.685643837601353e-05, 0.0004837669330341155, 0.0013495003870281899, 0.002518911072605089, 0.003653405823382604, 0.0044172059674587125, 0.004631039367843688, 0.004330979109336539, 0.003723895660320991, 0.0030773621090803543, 0.0026103550991133004, 0.002443247942736602, 0.0026103550991133004, 0.0030773621090803543, 0.003723895660320991, 0.004330979109336539, 0.004631039367843688, 0.0044172059674587125, 0.003653405823382604, 0.002518911072605089, 0.0013495003870281899, 0.0004837669330341155, 7.685643837601353e-05, 5.645186547922531e-07], [0.0, 2.192065352508665e-05, 0.0002491946223639009, 0.0008742459257252695, 0.0018632541570113897, 0.002979294229147924, 0.003926477087151486, 0.004493693838022604, 0.004631039367843688, 0.0044418240478499805, 0.004113349084437892, 0.0038320237440181907, 0.003723895660320991, 0.0038320237440181907, 0.004113349084437892, 0.0044418240478499805, 0.004631039367843688, 0.004493693838022604, 0.003926477087151486, 0.002979294229147924, 0.0018632541570113897, 0.0008742459257252695, 0.0002491946223639009, 2.192065352508665e-05, 0.0], [0.0, 1.7501731311723545e-06, 8.625508714591789e-05, 0.00045250112122620796, 0.001178263861273438, 0.0021467028408402567, 0.0031328910068943294, 0.003926477087151486, 0.0044172059674587125, 0.004616162799171522, 0.004621663547944754, 0.00455923237735047, 0.00452641844946804, 0.00455923237735047, 0.004621663547944754, 0.004616162799171522, 0.0044172059674587125, 0.003926477087151486, 0.0031328910068943294, 0.0021467028408402567, 0.001178263861273438, 0.00045250112122620796, 8.625508714591789e-05, 1.7501731311723545e-06, 0.0], [0.0, 0.0, 1.2799589406733612e-05, 0.00016040521186296548, 0.0005858695514649793, 0.001291039321161599, 0.0021467028408402567, 0.002979294229147924, 0.003653405823382604, 0.004112509723634236, 0.004373811066615549, 0.004493693838022604, 0.00452641844946804, 0.004493693838022604, 0.004373811066615549, 0.004112509723634236, 0.003653405823382604, 0.002979294229147924, 0.0021467028408402567, 0.001291039321161599, 0.0005858695514649793, 0.00016040521186296548, 1.2799589406733612e-05, 0.0, 0.0], [0.0, 0.0, 5.513479370285289e-08, 2.580421131172736e-05, 0.0001927117000280274, 0.0005858695514649793, 0.001178263861273438, 0.0018632541570113897, 0.002518911072605089, 0.0030562053207101947, 0.003435064354562556, 0.003653405823382604, 0.003723895660320989, 0.003653405823382604, 0.003435064354562556, 0.0030562053207101947, 0.002518911072605089, 0.0018632541570113897, 0.001178263861273438, 0.0005858695514649793, 0.0001927117000280274, 2.580421131172736e-05, 5.513479370285289e-08, 0.0, 0.0], [0.0, 0.0, 0.0, 2.0919961553482865e-07, 2.580421131172736e-05, 0.00016040521186296548, 0.00045250112122620796, 0.0008742459257252695, 0.0013495003870281899, 0.001794889619497197, 0.0021467028408402567, 0.0023681198058586655, 0.002443247942736602, 0.0023681198058586655, 0.0021467028408402567, 0.001794889619497197, 0.0013495003870281899, 0.0008742459257252695, 0.00045250112122620796, 0.00016040521186296548, 2.580421131172736e-05, 2.0919961553482865e-07, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 5.513479370285289e-08, 1.2799589406733612e-05, 8.625508714591789e-05, 0.0002491946223639009, 0.0004837669330341155, 0.0007419290754512289, 0.0009697784851584496, 0.0011239877864386001, 0.001178263861273438, 0.0011239877864386001, 0.0009697784851584496, 0.0007419290754512289, 0.0004837669330341155, 0.0002491946223639009, 8.625508714591789e-05, 1.2799589406733612e-05, 5.513479370285289e-08, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.7501731311723545e-06, 2.192065352508665e-05, 7.685643837601353e-05, 0.00016040521186296548, 0.0002491946223639009, 0.00031604099756130414, 0.0003407597272672475, 0.00031604099756130414, 0.0002491946223639009, 0.00016040521186296548, 7.685643837601353e-05, 2.192065352508665e-05, 1.7501731311723545e-06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.645186547922531e-07, 5.387474637617835e-06, 1.5450202080269974e-05, 2.580421131172736e-05, 3.016355484859995e-05, 2.580421131172736e-05, 1.5450202080269974e-05, 5.387474637617835e-06, 5.645186547922531e-07, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "torus": [32, 32], "initial_row": [0.0, 0.5612831935121971, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.793451152164128, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1732812965118715, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "read_columns": [12, 14], "threshold": 0.11, "sample": 8, "input_number": 20455, "source": ["0.36748803002771763", "0.23124038036475686", "0.55853821287561434", "0.62320533468180539", "0.50914121974092064", "0.047767447073957116", "0.036179088320515862", "0.047632909483553275", "0.15476278949068722", "0.40209496221945196", "0.002303775794065079", "0.087611240487635314", "0.50213136562724558", "0.038094774753257912", "0.27192879534874809", "0.13602685629876976", "0.43985819433406231", "0.051330191086980864", "0.54762415098711414", "0.16723512929401591", "0.49180853845623385", "0.14256037035427446", "0.10591609743214406", "0.59425298102164048", "0.61743565521676458", "0.051844088858757686", "0.1166073906949233", "0.048033378209097435", "0.09999910791315661", "0.023169819132969706", "0.31680695107385032", "0.18953585288760122"], "transient": 2975, "settings": [0.0, 0.325, 0.31, 0.275], "start_read": 512, "phases": ["00", "01", "11", "10"], "units": "row,column"}, kernel=cfg.kernel.flat(), $=s=>document.querySelector(s), colors=['#008376','#e25c33'], sig=[0,1,3,2],cut=.11;
+const field=$('#field'),scope=$('#scope'),dpr=Math.min(2,devicePixelRatio||1);
+let H=32,phase=0,t=0,running=false,rates=[8,24,64,3],rate=0,last=0,ds=0,now,buf,U,history=[],cycles=0,firstLost=-1,prev=-1,order=0,nudge=null;
+let cache=new Map();
+function alloc(){now=new Float64Array(32*H);buf=new Float64Array((H+24)*56);U=new Float64Array(now.length)}
+function evolve(){
+ for(let y=0;y<H+24;y++){let dy=((y+12*H-12)%H)*32;
+  for(let x=0;x<56;x++)buf[y*56+x]=now[dy+((x+20)&31)]}
+ U.fill(0);
+ for(let j=0;j<625;j++){
+  const k=kernel[j];if(!k)continue;
+  let start=Math.floor(j/25)*56+j%25;
+  for(let y=0;y<H;y++,start+=56){
+   let m=y*32;for(let x=0;x<32;x++)U[m+x]+=buf[start+x]*k
+  }
+ }
+ for(let n=0;n<now.length;n++){
+  let d=U[n]-.15,g=Math.max(0,1.-d*d/(9*.014*.014));g*=g;
+  now[n]=Math.max(0,Math.min(1,now[n]+.1*(2*g*g-1)))
+ }
+ t++
+}
+function read(){return 2*+(now[12]>cut)+ +(now[14]>cut)}
+function record(){
+ const code=read();
+ if(prev!==-1&&prev!==code){
+  if(sig[(sig.indexOf(prev)+1)%4]===code){order++;if(order===4){cycles++;order=0}}
+  else order=0
+ }
+ prev=code;
+ if(t%8===0&&firstLost<0&&sig[(phase+t/8)%4]!==code)firstLost=t;
+ history.push([now[12],now[14]]);if(history.length>65)history.shift()
+}
+function reset(playing=true,poke=0){
+ alloc();const key=H+'-'+phase;t=0;cycles=0;ds=0;prev=-1;order=0;firstLost=-1;last=0;history=[];nudge=null;
+ for(let j=0;j<H;j++){now.set(cfg.initial_row,j*32);now[j*32+26]=cfg.settings[phase]}
+ if(poke){
+  now[12]+=poke;nudge=[12,0];$('#message').textContent='One cell +'+(poke===1e-9?'10⁻⁹':poke)+' at step 0';
+ }else{
+  $('#message').textContent='Two cells · One threshold';
+  let c=cache.get(key);
+  if(c){now.set(c.a);history=c.hist.slice();t=512}
+  else{
+   while(t<512){if(t>=448)history.push([now[12],now[14]]);evolve()}
+   cache.set(key,{a:now.slice(),hist:history.slice()})
+  }
+ }
+ record();running=playing;display();return result()
+}
+function move(n){for(let i=0;i<n;i++){evolve();record()}}
+function fit(canvas){
+ let w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ let c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return [c,w,h]
+}
+function graph(){
+ const [c,w,h]=fit(field),sx=w/32,sy=h/H;
+ c.fillStyle='#e9ece1';c.fillRect(0,0,w,h);
+ for(let i=0;i<now.length;i++){
+  let v=now[i];c.fillStyle=v<=0?'#eff0e6':'rgba(11,46,58,'+Math.sqrt(v)+')';
+  if((i%32===12||i%32===14)&&v>0)c.fillStyle=i%32===12?'rgba(0,131,118,'+Math.sqrt(Math.min(1,2.5*v))+')':'rgba(226,92,51,'+Math.sqrt(Math.min(1,2.5*v))+')';
+  c.fillRect((i%32)*sx+.32,Math.floor(i/32)*sy+.32,sx-.64,sy-.64)
+ }
+ for(let j=0;j<2;j++){
+  c.lineWidth=Math.max(1.3,sx*.095);c.strokeStyle=colors[j];c.strokeRect((12+j*2)*sx+1.2,1.2,sx-2.4,sy-2.4)
+ }
+ if(nudge){
+  let x=(nudge[0]+.5)*sx,y=(nudge[1]+.5)*sy;
+  c.beginPath();c.arc(x,y,.8*sx,0,Math.PI*2);c.strokeStyle='#bd5429';c.lineWidth=1.6;c.stroke()
+ }
+ const [q,W,K]=fit(scope),yp=v=>K-5-Math.min(.44,v)/.44*(K-10),xp=i=>5+i*(W-10)/64;
+ q.strokeStyle='#bccac2';q.lineWidth=1;
+ for(let i=0;i<=64;i+=8){q.beginPath();q.moveTo(xp(i),3);q.lineTo(xp(i),K-3);q.stroke()}
+ q.setLineDash([5,5]);q.strokeStyle='#586c71';q.beginPath();q.moveTo(0,yp(cut));q.lineTo(W,yp(cut));q.stroke();q.setLineDash([]);
+ for(let j=0;j<2;j++){
+  q.beginPath();q.lineWidth=Math.max(2,W/172);q.strokeStyle=colors[j];q.lineJoin='round';
+  history.forEach((p,i)=>q.lineTo(xp(i+65-history.length),yp(p[j])));q.stroke();
+  q.fillStyle=colors[j];q.beginPath();q.arc(W-5,yp(history.at(-1)[j]),3.5,0,7);q.fill()
+ }
+}
+function display(){
+ const r=read();
+ $('#A').textContent=r>>1;$('#B').textContent=r&1;
+ $('#size').textContent='32 × '+H+' cells';
+ $('#cycles').textContent=cycles+' cycle'+(cycles===1?'':'s');
+ $('#step').textContent='Step '+t;
+ $('#status').textContent=firstLost<0?'In phase':'First miss · '+firstLost;$('#status').className=firstLost<0?'':'fail';
+ $('#play').textContent=running?'Pause':'Play';$('#fast').textContent=['1×','3×','8×','⅜×'][rate];
+ document.querySelectorAll('#rail b').forEach((b,i)=>b.classList.toggle('hot',sig[i]===r));
+ document.querySelectorAll('#phases button').forEach((b,i)=>b.classList.toggle('on',phase===i));
+ document.querySelectorAll('#shape button').forEach((b,i)=>b.classList.toggle('on',H===[32,3][i]));
+ graph()
+}
+function result(){return{t,phase,H,code:read(),A:now[12],B:now[14],cycles,firstLost}}
+document.querySelectorAll('#phases button').forEach((b,i)=>b.onclick=()=>{phase=i;reset()});
+document.querySelectorAll('#shape button').forEach((b,i)=>b.onclick=()=>{H=[32,3][i];reset()});
+$('#play').onclick=()=>{running=!running;last=0;display()};
+$('#reset').onclick=()=>reset();$('#tick').onclick=()=>{running=false;move(8);display()};
+$('#fast').onclick=()=>{rate=(rate+1)%rates.length;display()};
+$('#pulse').onclick=()=>{phase=0;rate=1;reset(true,H===32?1e-9:.01)};
+field.onpointerdown=e=>{
+ let r=field.getBoundingClientRect(),x=Math.floor(32*(e.clientX-r.x)/r.width),y=Math.floor(H*(e.clientY-r.y)/r.height),i=y*32+x;
+ if(x<0||x>=32||y<0||y>=H)return;
+ let before=now[i];now[i]=Math.min(1,before+.01);nudge=[x,y];
+ $('#message').textContent='Cell ('+y+', '+x+') '+(before===now[i]?'already full':'+0.01 at step '+t);display()
+};
+function frame(ms){
+ if(running&&last){
+  ds+=Math.min(100,ms-last)*rates[rate]/1000;
+  if(ds>=1){let k=Math.floor(ds);ds-=k;move(k);display()}
+ }
+ last=ms;requestAnimationFrame(frame)
+}
+window.setClock=(p=0,h=32,d=0)=>{phase=p&3;H=h===3?3:32;return reset(false,d)};
+window.advanceSteps=n=>{running=false;move(n);display();return result()};
+window.seekFilm=s=>{reset(false);move(Math.round(Math.max(0,Math.min(8,s))*8));display();return result()};
+addEventListener('resize',display);reset(!location.search.includes('paused'));requestAnimationFrame(frame)
+</script></html>
