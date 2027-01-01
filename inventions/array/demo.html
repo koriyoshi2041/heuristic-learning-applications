@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只给一侧加一格 · 16阵元天线实验</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--teal:#00685d;--ink:#142a32;--quiet:#51646c;--rust:#ac4d2b;--grid:#d3dddb}
+body{background:#f7f8f4;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:auto;max-width:1080px;padding:32px clamp(16px,4vw,42px)}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.25;letter-spacing:-.04em;margin:.35em 0 .28em}
+p{margin:.35em 0;color:var(--quiet)}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.12em;color:var(--teal)}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{margin:20px 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+button,select{color:inherit;border-radius:7px;border:1px solid #c5d2d1;background:#fffefa;padding:7px 12px;font:inherit;cursor:pointer}
+select{padding:5px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8c36;outline-offset:2px}
+#bars{height:120px;margin:12px 0 2px;display:grid;grid-template-columns:repeat(16,1fr);gap:clamp(2px,.8vw,10px)}
+.strip{display:flex;flex-direction:column;align-items:stretch;text-align:center;position:relative;min-width:0}
+.strip input{cursor:ns-resize;opacity:0;position:absolute;inset:0 0 27px;width:100%;height:calc(100% - 27px);margin:0;writing-mode:vertical-lr;direction:rtl}
+.strip:focus-within{outline:2px solid #bc6a24;outline-offset:2px}
+.track{position:relative;flex:1;border-bottom:2px solid #9aafac;background:repeating-linear-gradient(to top,#e3eae6 0 1px,transparent 1px 14.28%)}
+.fill{background:var(--teal);position:absolute;inset:auto 0 0;border-radius:3px 3px 0 0;transition:height .22s ease}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.strip:first-child .fill,.strip:last-child .fill{background:#518779}
+.number{font:600 14px/25px ui-monospace,monospace}
+.info{font-size:13px;color:var(--quiet)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #b8cac7;padding-top:14px;margin-top:17px}
+strong{font:600 clamp(21px,3.5vw,34px)/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric:first-child strong{color:var(--teal)}
+.metric small{font-size:13px;color:var(--quiet)}
+.metric span{display:block;font-size:13px;color:var(--quiet)}
+#graph{width:100%;height:clamp(230px,32vh,350px);display:block;margin-top:6px}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.legend span:before,.legend label:before{display:inline-block;content:"";width:22px;border-top:3px solid var(--teal);vertical-align:middle;margin-right:6px}
+.legend label:before{border-top:2px dashed var(--rust)}
+#boundary{width:145px;accent-color:var(--teal);vertical-align:middle}
+#read{font-variant-numeric:tabular-nums;color:var(--teal)}
+summary{cursor:pointer;color:var(--teal)}
+details{margin-top:14px;border-top:1px solid var(--grid);padding:12px 0;font-size:14px}
+@media(max-width:600px){body{padding-top:18px;font-size:14px}button{padding:6px 9px}#bars{height:100px}.metric span,.metric small{font-size:11px}.stats{gap:3px}.legend{gap:8px;font-size:13px}}
+</style>
+<header>
+<div class="eyebrow">天线实验　 /　16阵元　 ·　 3位幅度</div>
+<h1>只给一侧加一格</h1>
+<p>一排天线对准正前方。试着给梯形的两端加一点信号，看看哪个设置能让侧面最强的干扰变小。</p>
+</header>
+<nav aria-label="预设幅度">
+<button data-v="0123456666543210">两端留空</button>
+<button data-v="1123456666543210" aria-pressed="true">只补左端</button>
+<button data-v="1123456666543211">两端都补</button>
+<button data-v="1234567777654321">镜像最优</button>
+<button data-v="1123456777654321">全开最优</button>
+<button data-v="1123466776643211">Dolph取整</button>
+</nav>
+<div id="bars"></div>
+<div class="inline info"><span>上下拖动每根柱子调节幅度，0表示关闭</span><span id="status"></span></div>
+<section class="stats" aria-live="polite">
+<div class="metric"><span>起算角外最强响应</span><strong id="peak"></strong> <small>dB</small></div>
+<div class="metric"><span>波峰偏离正前方</span><strong id="where"></strong> <small>°</small></div>
+<div class="metric"><span>主瓣半功率全宽</span><strong id="width"></strong> <small>°</small></div>
+</section>
+<div class="inline">
+<div class="legend"><span>当前设置</span><label>对照 <select id="ref"><option value="1123466776643211">Dolph取整</option><option value="1234567777654321">镜像最优</option><option value="1123456777654321">全开最优</option><option value="0123456666543210">两端留空</option><option value="1123456666543211">两端都补</option><option value="exact">连续Dolph</option></select></label></div>
+<label class="info">起算角 <input type="range" min="10" max="20" value="13.86" step=".01" id="boundary"><output id="angle"></output>°</label>
+</div>
+<canvas id="graph" role="img" aria-label="随偏离正前方角度变化的归一化阵因子，绿色实线表示当前设计，橙色虚线表示对照。"></canvas>
+<p id="read"></p>
+<div id="probe" class="info"></div>
+<p class="info">浅色区内的信号不计入比较。图上显示一侧，另一侧的响应与它对称。纵轴越低，来自该方向的信号越弱。</p>
+<details><summary>为什么这组档位值得试？</summary>
+<p>每路只有0到7共八档。用连续6个1的序列在连续9个1的序列上逐格滑动，每次记下重叠的格数，就得到中间的梯形。在左边补一个1，右边留空，最强响应落到−32.89 dB。16路都要开时，选「全开最优」。</p>
+<p>切换前三个按钮。15.42°方向，左右两端的信号都能抵消原先的波峰。41.81°方向原先正好相消，但两端新增的信号同相叠加。只补一侧能同时压住这两个方向。</p>
+<p>默认起算角约13.864°。在理想、同相、间距半个波长的16阵元线阵里，「只补左端」在起算角13°到16°之间始终全局最优。它整体平移一格或左右翻转，响应幅度不变。预设与对照权重固定，拖动起算角只改变评测区域。</p>
+<p>这里按正前方归一化，在角度网格上实时预览。连续角域证明、功率归一化、误差复测和真实硬件的差别见同目录的实验记录。</p>
+</details>
+<script>
+const $=id=>document.getElementById(id), bars=$('bars'),ctx=$('graph').getContext('2d'), buttons=[...document.querySelectorAll('button')];
+const D=[.5552520946510714,1.1252183698103817,2.037320380378664,3.1739261663815443,4.41289923352896,5.582738146406362,6.497549873245754,7];
+let w=[...buttons[1].dataset.v].map(Number), cut=Math.asin(2*Math.acos(.93)/Math.PI)*180/Math.PI;
+for(let j=0;j<16;j++){
+ const b=document.createElement('div');b.className='strip';
+ b.innerHTML='<div class="track"><div class="fill"></div></div><span class="number"></span><input type="range" min="0" max="7" step="1" aria-label="第'+(j+1)+'路幅度">';
+ bars.appendChild(b);
+ b.lastChild.oninput=e=>{w[j]=+e.target.value;draw()};
+}
+for(let b of buttons)b.onclick=()=>{w=[...b.dataset.v].map(Number);draw()};
+$('ref').onchange=draw;$('boundary').oninput=e=>{cut=+e.target.value;draw()};
+const sum=v=>v.reduce((a,b)=>a+b,0);
+function level(v,a){
+ let t=Math.PI*Math.sin(a*Math.PI/180), x=0,y=0;
+ for(let i=0;i<16;i++){x+=v[i]*Math.cos(t*i);y+=v[i]*Math.sin(t*i)}
+ return 20*Math.log10(Math.max(1e-9,Math.hypot(x,y)/sum(v)));
+}
+function draw(){
+ const valid=sum(w)>0;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',w.join('')===b.dataset.v));
+ [...bars.children].forEach((b,j)=>{b.firstChild.firstChild.style.height=(w[j]/7*100)+'%';b.children[1].textContent=w[j];b.lastChild.value=w[j]});
+ $('status').textContent=valid?'已开启 '+w.filter(Boolean).length+' 路':'请调高任意一路';
+ const ref=$('ref').value, refW=ref==='exact'?[...D,...[...D].reverse()]:[...ref].map(Number);
+ const g=$('graph'),W=g.clientWidth,H=g.clientHeight,d=window.devicePixelRatio||1;
+ g.width=W*d;g.height=H*d;ctx.scale(d,d);ctx.font='12px -apple-system, sans-serif';
+ const X=a=>42+(W-58)*a/90,Y=b=>18+(H-48)*Math.min(60,-b)/60;
+ const line=(x,y,a,b,c)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+ ctx.fillStyle='#e0eae4';ctx.fillRect(X(0),Y(0),X(cut)-X(0),Y(-60)-Y(0));
+ ctx.fillStyle='#50646a';ctx.textAlign='right';
+ for(let n=0;n<=60;n+=10){line(X(0),Y(-n),X(90),Y(-n),'#cfdbd7');ctx.fillText(n?-n:'0 dB',X(0)-7,Y(-n)+4)}
+ ctx.textAlign='center';
+ for(let a=0;a<=90;a+=15){line(X(a),Y(0),X(a),Y(-60),'#dfe5e2');ctx.fillText(a+'°',X(a),Y(-60)+20)}
+ function trace(v,c,dashes){
+   let p=-Infinity,pos=0,half=null;
+   ctx.strokeStyle=c;ctx.setLineDash(dashes);ctx.lineWidth=dashes.length?1.6:2.2;ctx.beginPath();
+   for(let j=0;j<=3600;j++){
+     const a=j/40,b=level(v,a);
+     if(a>=cut && b>p){p=b;pos=a}
+     if(half===null&&b<=-3.01029995664){let l=a-.025,r=a;for(let i=0;i<14;i++){const m=(l+r)/2;if(level(v,m)>-3.01029995664)l=m;else r=m}half=l+r}
+     ctx.lineTo(X(a),Y(b));
+   }
+   ctx.stroke();ctx.setLineDash([]);
+   if(level(v,cut)>p){pos=cut;p=level(v,cut)}
+   return {p,pos,half}
+ }
+ let r=trace(refW,'#ac4d2b',[6,4]),q=valid?trace(w,'#00685d',[]):null;
+ $('angle').textContent=cut.toFixed(2);
+ $('peak').textContent=q?q.p.toFixed(2):'—';$('where').textContent=q?q.pos.toFixed(1):'—';$('width').textContent=q?.half?.toFixed(2)??'—';
+ if(q){
+  ctx.beginPath();ctx.arc(X(q.pos),Y(q.p),5,0,Math.PI*2);ctx.fillStyle='#00685d';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.4;ctx.stroke();
+  const value=a=>{const v=level(w,a);return v < -150 ? '零点' : v.toFixed(2)+' dB'};
+  $('probe').textContent='观察两个方向　15.42°　'+value(15.424245921976448)+'　 /　41.81°　'+value(Math.asin(2/3)*180/Math.PI);
+  let delta=r.p-q.p;
+  $('read').textContent='对照的最强响应为 '+r.p.toFixed(2)+' dB。'+(Math.abs(delta)<.005?'两者相同。':'当前设置比它'+(delta>0?'低 ':'高 ')+Math.abs(delta).toFixed(2)+' dB。');
+ }else {$('read').textContent='所有通道都已关闭。';$('probe').textContent='';}
+}
+window.addEventListener('resize',draw);draw();
+</script>
+</html>
