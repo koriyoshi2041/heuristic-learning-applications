@@ -48,3 +48,16 @@ for i in range(1, 98305):
     assert ((a, b, i % 8) == (0, 1, 0)) == (i == 98304)
 assert cycle["instructions"] == 98304 and cycle["differences"] == 0
 print("PASS  pulse-computer")
+
+# A second, cell-by-cell replay uses FIB in every instruction slot.
+snap = rows("fibonacci/snapshot.csv")
+assert len(snap) == len({(v["x"], v["y"], v["z"]) for v in snap}) == 73
+assert all(int(v["step"]) == 11190912 and v["state"] != v["baseline"] for v in snap)
+trace = rows("fibonacci/raw.csv")
+assert len(trace) == 385
+a, b = 0, 1
+for i, v in enumerate(trace[::16]):
+    assert (int(v["A"]), int(v["B"]), int(v["PC"])) == (a, b, i % 8)
+    a, b = b, (a + b) % 65536
+assert int(trace[-1]["B"]) == 9489
+assert cycle["cells"] == 2890403 and cycle["steps"] == 47789899776

@@ -39,3 +39,15 @@ python3 -B check.py
 输入与复核数据见`check/audit.json`, `check/controls.csv`, `check/paths.txt`, `check/period.csv`, `check/probe.csv`, `check/wide/audit.json`, `check/wide/paths.txt`, `check/wide/raw.csv`, `check/wide/words.csv`, `cycle16x8.json`, `field16x8.json`, `field8.json`。
 
 [研究背景与参考实现](https://arxiv.org/abs/1812.05433)
+
+## The 16-bit cycle · 十六位循环
+
+![Active pulses and the first 16-bit Fibonacci overflow](01-life.png)
+
+The left panel projects the circuit with the vertical axis compressed. The 73 orange dots are active pulses in instruction 24. On the right, 28,657 + 46,368 wraps to 9,489. A C++ replay supplies the first 24 instructions. Over the full cycle, the path solver found zero differences across the 2,890,403 circuit cells after 98,304 instructions.
+
+Run `python3 -B fibonacci/redraw.py` with NumPy, Matplotlib and Arial to plot the saved records. To regenerate them, run `python3 -B fibonacci/field.py` with a C++17 compiler, then `python3 -B fibonacci/simulate.py` for the complete register trace.
+
+左图压缩了竖直方向的尺度，橙点是第24条指令执行中的73枚脉冲。右图中，28,657与46,368相加，保留低16位得到9,489。前24条指令由C++逐格模拟。路径求解器走完98,304条指令后，电路上的2,890,403个格点全部回到初态。
+
+安装NumPy、Matplotlib和Arial字体后，运行`python3 -B fibonacci/redraw.py`即可用随附记录重绘。重新生成记录时，用C++17编译器和`python3 -B fibonacci/field.py`运行逐格模拟，再用`python3 -B fibonacci/simulate.py`生成完整的寄存器轨迹。
