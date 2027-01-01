@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不同颜色的光，能聚在一点吗？ · 双胶合镜实验</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;color:#193032;background:#f6f5ef;margin:0}main{max-width:1100px;padding:28px 28px 36px;margin:auto}
+header,nav,.row,.inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px}h1{font:600 clamp(24px,3.3vw,40px)/1.32 "Songti SC",serif;margin:6px 0}p{margin:4px 0}small,.sub{color:#536966;font-size:13px}.index{color:#1f7668;letter-spacing:.16em;font-size:12px;font-weight:600}
+button,select{font:inherit;padding:6px 10px;cursor:pointer;border:1px solid #bfcac5;border-radius:6px;background:#fffefa;color:inherit}button:hover,button:focus{border-color:#1c7a6d;color:#086051}
+nav{border-top:1px solid #bfcac5;padding:16px 0}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}input{accent-color:#0f7b70;width:clamp(95px,15vw,190px)}
+output,.count{font-variant-numeric:tabular-nums;font-weight:600}output{min-width:50px;color:#0d695b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{background:#112229;color:#f1f6ef;border-radius:10px;min-width:0;overflow:hidden}
+article .row{padding:16px 20px 0;align-items:start}strong{font-size:17px}article small{color:#b6cacd}article .count{color:#ffdb9a;font-size:26px;line-height:1.3}
+canvas{display:block;width:100%;aspect-ratio:1.65}figcaption{padding:0 20px 14px;color:#adc6c9;font-size:12px}
+footer{margin-top:16px;padding-top:14px;border-top:1px solid #bfcac5;font-size:14px}b{color:#116f61}
+.bottom{display:flex;justify-content:space-between;gap:10px;margin:12px 0;flex-wrap:wrap}.dot{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:4px;border:1px solid #20313533}
+summary{cursor:pointer;margin-top:10px;color:#136556}table{font-size:13px;border-spacing:0;width:100%}td,th{text-align:left;padding:4px 8px;border-bottom:1px solid #d9ddd9}td:last-child,th:last-child{text-align:right}
+@media(max-width:710px){main{padding:18px 12px}section{grid-template-columns:1fr}nav{align-items:start;gap:7px}input{width:115px}body{font-size:14px}.inline{gap:6px}article .row{padding:12px 16px 0}figcaption{padding:0 14px 12px}article .count{font-size:22px}}
+</style>
+<main>
+<header><div><div class="index">光学实验室　/　100 mm 双胶合镜</div><h1>不同颜色的光，能聚在一点吗？</h1>
+<p>拖动视场角，观察远处的一个光点从画面中心移向边缘。两枚镜头共用同一块固定的探测器。</p></div></header>
+<nav>
+<label>视场角 <input type="range" min="0" max="3" step=".05" value="1.3" id="field"><output id="degree"></output></label>
+<label>探测器偏移 <input type="range" min="-150" max="150" step="5" value="0" id="delta"><output id="shift"></output></label>
+<div class="inline"><select id="spectrum" aria-label="测试波长"><option>复测十三色</option><option>设计五色</option><option>初测十八色</option><option>原题三色</option></select><button id="play">扫过视场</button><button id="reset">复位</button></div>
+</nav>
+<section id="panels"></section>
+<div class="bottom"><span id="legend"></span><span class="sub">白圈是几何光斑RMS半径 · 两图等比例</span></div>
+<div class="row"><label>右侧镜头 <select id="design"><option value="rounded">留足边厚，尺寸取到0.01 mm</option><option value="margin">备选 N-FK58</option><option value="economy">保留后片材料 SF5</option><option value="nominal">标称光斑最小</option><option value="refit">原玻璃重新打磨</option><option value="thin">按薄透镜色差选材</option><option value="free_winner_reworked">按可移动像面选材后重配</option></select></label><span id="diff"></span></div>
+<footer>
+<p>把两片玻璃的胶合面向后移<b>0.15 mm</b>，给前片留出空间，再换用N-FK51A和N-KZFS11、重磨三个球面。外径25.4 mm，中心总厚6.5 mm。换用未参与设计的波长和角度后，共同像面上的光斑RMS半径从<b>6.24 μm减到4.80 μm</b>。靠近光轴时目录镜头有时更好，试试十三色、0.1°。主方案使用成本较高的特种玻璃，也可切换到保留原后片材料的版本。</p>
+<details><summary>核对玻璃、曲率和全部场角的结果</summary><div style="overflow-x:auto"><table id="pres"></table></div></details>
+<p class="sub">每个点是一条经过三次折射的光线。光斑按各自质心对齐，左侧截面画出两片玻璃的真实比例。颜色仅作波长标记。显示为几何仿真，忽略衍射、镀膜、胶层和热应力。原型取自Thorlabs AC254-100-A目录。</p>
+</footer>
+</main>
+<script>
+const L={
+  "catalog": {
+    "glass": [
+      "N-BK7",
+      "SF5"
+    ],
+    "radii": [
+      62.75,
+      -45.71,
+      -128.23
+    ],
+    "t": [
+      4.0,
+      2.5
+    ],
+    "edges": [
+      0.9016792819621262,
+      3.6692450842506865
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        1.03961212,
+        0.00600069867,
+        0.231792344,
+        0.0200179144,
+        1.01046945,
+        103.560653
+      ],
+      [
+        1.46141885,
+        0.0111826126,
+        0.247713019,
+        0.0508594669,
+        0.949995832,
+        112.041888
+      ]
+    ],
+    "train": 8.387795887964161,
+    "holdout": 6.505792969767058,
+    "F_d_C": 7.802512546421215,
+    "fresh": 6.243183687195369,
+    "outer": 21.7509990892626
+  },
+  "refit": {
+    "glass": [
+      "N-BK7",
+      "SF5"
+    ],
+    "radii": [
+      62.46869616934774,
+      -46.24007356080901,
+      -130.11249252372804
+    ],
+    "t": [
+      3.837831085980733,
+      2.662168914019267
+    ],
+    "edges": [
+      0.7549993407619899,
+      3.819118453198994
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        1.03961212,
+        0.00600069867,
+        0.231792344,
+        0.0200179144,
+        1.01046945,
+        103.560653
+      ],
+      [
+        1.46141885,
+        0.0111826126,
+        0.247713019,
+        0.0508594669,
+        0.949995832,
+        112.041888
+      ]
+    ],
+    "train": 8.32953673433745,
+    "holdout": 6.6074045084097595,
+    "F_d_C": 7.949987925209514,
+    "fresh": 6.353507839893579,
+    "outer": 21.756537670710355
+  },
+  "thin": {
+    "glass": [
+      "N-FK58",
+      "N-LAF34"
+    ],
+    "radii": [
+      53.572751931379116,
+      -44.9559346771932,
+      -90.05103051620091
+    ],
+    "t": [
+      4.899999999987588,
+      1.600000000012412
+    ],
+    "edges": [
+      1.5417372115544277,
+      2.5311158057599537
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        0.738042712,
+        0.00339065607,
+        0.363371967,
+        0.0117551189,
+        0.989296264,
+        212.842145
+      ],
+      [
+        1.75836958,
+        0.00872810026,
+        0.313537785,
+        0.0293020832,
+        1.18925231,
+        85.1780644
+      ]
+    ],
+    "train": 16.977867422816086,
+    "holdout": 13.738036547432406,
+    "F_d_C": 13.393646149685555,
+    "fresh": 13.398927618664349,
+    "outer": 23.4606610200907
+  },
+  "free_winner_reworked": {
+    "glass": [
+      "N-FK58",
+      "N-LASF31A"
+    ],
+    "radii": [
+      53.56659574995429,
+      -49.217638293548134,
+      -86.56510995449675
+    ],
+    "t": [
+      4.899999999999648,
+      1.6000000000003523
+    ],
+    "edges": [
+      1.7059569167022053,
+      2.3300825585724687
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        0.738042712,
+        0.00339065607,
+        0.363371967,
+        0.0117551189,
+        0.989296264,
+        212.842145
+      ],
+      [
+        1.96485075,
+        0.00982060155,
+        0.475231259,
+        0.0344713438,
+        1.48360109,
+        110.739863
+      ]
+    ],
+    "train": 7.18370368670796,
+    "holdout": 5.688400167518501,
+    "F_d_C": 7.074003753183072,
+    "fresh": 5.567143053954174,
+    "outer": 20.43972025094321
+  },
+  "nominal": {
+    "glass": [
+      "N-FK51A",
+      "N-KZFS11"
+    ],
+    "radii": [
+      60.16794772980034,
+      -42.55232200319091,
+      -115.08917966213443
+    ],
+    "t": [
+      4.050008701191383,
+      2.4499912988086168
+    ],
+    "edges": [
+      0.7550143537835936,
+      3.6865192803144096
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        0.971247817,
+        0.00472301995,
+        0.216901417,
+        0.0153575612,
+        0.904651666,
+        168.68133
+      ],
+      [
+        1.3322245,
+        0.0084029848,
+        0.28924161,
+        0.034423972,
+        1.15161734,
+        88.4310532
+      ]
+    ],
+    "train": 6.452461479215134,
+    "holdout": 4.921428692789709,
+    "F_d_C": 6.331503537330759,
+    "fresh": 4.822499617604674,
+    "outer": 19.495490210905974
+  },
+  "margin": {
+    "glass": [
+      "N-FK58",
+      "N-KZFS4"
+    ],
+    "radii": [
+      58.14784761823031,
+      -40.55929564273373,
+      -100.28494641994624
+    ],
+    "t": [
+      4.333342286069176,
+      2.1666577139308236
+    ],
+    "edges": [
+      0.8898940133879991,
+      3.39885520348098
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        0.738042712,
+        0.00339065607,
+        0.363371967,
+        0.0117551189,
+        0.989296264,
+        212.842145
+      ],
+      [
+        1.35055424,
+        0.0087628207,
+        0.197575506,
+        0.0371767201,
+        1.09962992,
+        90.3866994
+      ]
+    ],
+    "train": 6.46898717775686,
+    "holdout": 4.957823189279095,
+    "F_d_C": 6.343165259721546,
+    "fresh": 4.870195257391365,
+    "outer": 19.462403797713442
+  },
+  "rounded": {
+    "glass": [
+      "N-FK51A",
+      "N-KZFS11"
+    ],
+    "radii": [
+      60.53,
+      -42.33,
+      -113.71
+    ],
+    "t": [
+      4.15,
+      2.35
+    ],
+    "edges": [
+      0.8526227786309355,
+      3.5886260584792025
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        0.971247817,
+        0.00472301995,
+        0.216901417,
+        0.0153575612,
+        0.904651666,
+        168.68133
+      ],
+      [
+        1.3322245,
+        0.0084029848,
+        0.28924161,
+        0.034423972,
+        1.15161734,
+        88.4310532
+      ]
+    ],
+    "train": 6.458525110358925,
+    "holdout": 4.907267116465651,
+    "F_d_C": 6.351084590887591,
+    "fresh": 4.804264682630565,
+    "outer": 19.585429991368212
+  },
+  "economy": {
+    "glass": [
+      "N-BAK2",
+      "SF5"
+    ],
+    "radii": [
+      64.55,
+      -43.88,
+      -142.27
+    ],
+    "t": [
+      3.99,
+      2.51
+    ],
+    "edges": [
+      0.8502854050917303,
+      3.8200644126684846
+    ],
+    "plane": 97.03620504288509,
+    "glass_data": [
+      [
+        1.01662154,
+        0.00592383763,
+        0.319903051,
+        0.0203828415,
+        0.937232995,
+        113.118417
+      ],
+      [
+        1.46141885,
+        0.0111826126,
+        0.247713019,
+        0.0508594669,
+        0.949995832,
+        112.041888
+      ]
+    ],
+    "train": 7.86473320632522,
+    "holdout": 6.243975756000461,
+    "F_d_C": 7.639562622704955,
+    "fresh": 5.99316896035171,
+    "outer": 21.402838556048668
+  }
+}
+, $=id=>document.getElementById(id);
+const sets=[Array.from({length:13},(_,i)=>445+20*i),[435.8343,486.1327,587.5618,656.2725,700],Array.from({length:18},(_,i)=>440+15*i),[486.1327,587.5618,656.2725]];
+const spectrumColor=w=>w<455?'#aa96ff':w<515?'#48ceff':w<570?'#65efab':w<618?'#ffdb74':w<670?'#ff8863':'#f15b89';
+function index(g,w){let s=1,u=(w/1000)**2;for(let i=0;i<6;i+=2)s+=g[i]*u/(u-g[i+1]);return Math.sqrt(s)}
+function rays(lens,field,offset,colors,nr=20,na=32){
+ let points=[],mean=0;const rad=field*Math.PI/180;
+ for(const wl of colors){
+  let ns=[1,...lens.glass_data.map(g=>index(g,wl)),1],col=spectrumColor(wl);
+  for(let j=0;j<nr;j++)for(let k=0;k<na;k++){
+   let phi=(k+j*.381966)*2*Math.PI/na,r=(50/4.4)*Math.sqrt((j+.5)/nr);
+   let x=r*Math.cos(phi),y=r*Math.sin(phi),z=0,a=Math.sin(rad),b=0,d=Math.cos(rad);
+   for(let i=0;i<3;i++){
+    const R=lens.radii[i],cz=[0,lens.t[0],6.5][i]+R,zz=z-cz;
+    const B=x*a+y*b+zz*d,C=x*x+y*y+zz*zz-R*R;
+    const s=-B-Math.sign(R)*Math.sqrt(B*B-C);
+    x+=s*a;y+=s*b;z+=s*d;
+    const nx=-x/R,ny=-y/R,nz=(cz-z)/R,cosi=a*nx+b*ny+d*nz,eta=ns[i]/ns[i+1];
+    const u=Math.sqrt(1-eta*eta*(1-cosi*cosi))-eta*cosi;
+    a=eta*a+u*nx;b=eta*b+u*ny;d=eta*d+u*nz;
+   }
+   const t=(6.5+lens.plane+offset/1000-z)/d;
+   x=(x+t*a)*1000;y=(y+t*b)*1000;mean+=x;
+   points.push([x,y,col]);
+  }
+ }
+ let sum=0,extent=0;mean/=points.length;
+ for(let p of points){p[0]-=mean;const s=p[0]**2+p[1]**2;extent=Math.max(s,extent);sum+=s}
+ return {points,rms:Math.sqrt(sum/points.length),extent:Math.sqrt(extent)}
+}
+function draw(i,lens,data,bound){
+ const can=$('cv'+i),ctx=can.getContext('2d'),W=520,H=316,cx=324,cy=151,fac=133/bound;
+ can.width=1040;can.height=632;ctx.scale(2,2);
+ const line=(x,y,u,v,col='#31444c')=>{ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()};
+ const label=(msg,x,y,col='#b8d1d5')=>{ctx.fillStyle=col;ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(msg,x,y)};
+ const sag=(r,y)=>r-Math.sign(r)*Math.sqrt(r*r-y*y);
+ line(16,cy,145,cy);line(156,22,156,280);
+ for(let j=0;j<2;j++){
+  ctx.beginPath();for(let k of [j,j+1])for(let q=-127;q<=127;q++){
+   const y=.1*q*(k===j?1:-1),v=[0,lens.t[0],6.5][k]+sag(lens.radii[k],y);
+   ctx.lineTo(51+8.3*v,cy+8.3*y)
+  }
+  ctx.closePath();ctx.fillStyle=['#77d7d54a','#89abed57'][j];ctx.fill();ctx.strokeStyle=['#a0e3df','#8dbaee'][j];ctx.stroke()
+ }
+ label('前片',41,20);label('后片',115,20);label(lens.t.map(x=>x.toFixed(3)).join(' + '),80,282);label('中心厚度 / mm',80,301);
+ line(cx-147,cy,cx+147,cy);line(cx,cy-131,cx,cy+131);
+ let old='';ctx.globalAlpha=data.points.length>5000?.33:.65;
+ for(const [x,y,col] of data.points){if(old!==col){ctx.fillStyle=col;old=col}ctx.fillRect(cx+x*fac-.75,cy-y*fac-.75,1.5,1.5)}
+ ctx.globalAlpha=1;ctx.strokeStyle='#fff6da';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx,cy,fac*data.rms,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+ const len=bound>40?20:bound>20?10:5;
+ line(cx-len*fac/2,290,cx+len*fac/2,290,'#d5e5e7');label(len+' μm',cx,308);
+ $('value'+i).textContent=data.rms.toFixed(2)+' μm';$('name'+i).textContent=lens.glass.join(' / ');
+ $('info'+i).textContent='前片边厚 '+lens.edges[0].toFixed(3)+' mm　·　后片边厚 '+lens.edges[1].toFixed(3)+' mm';
+}
+function refresh(){
+ const f=+$('field').value,d=+$('delta').value,w=sets[$('spectrum').selectedIndex],lenses=[L.catalog,L[$('design').value]];
+ $('degree').textContent=f.toFixed(2)+'°';$('shift').textContent=d+' μm';
+ const data=lenses.map(l=>rays(l,f,d,w)),bound=Math.max(12,...data.map(o=>o.extent))*1.05;
+ for(let i=0;i<2;i++)draw(i,lenses[i],data[i],bound);
+ const pct=100*(1-data[1].rms/data[0].rms);
+ $('diff').textContent='当前视场，右图光斑半径'+(pct>0?'缩小':'增大')+Math.abs(pct).toFixed(1)+'%';
+ $('legend').innerHTML=w.length===13?'445–685 nm　每隔20 nm取样':w.length>5?'440–695 nm　每隔15 nm取样':w.map(x=>'<span class="dot" style="background:'+spectrumColor(x)+'"></span>'+x.toFixed(1)).join('　')+' nm'
+}
+$('panels').innerHTML=['目录原型','重做镜头'].map((v,i)=>'<article><div class="row"><div><strong>'+v+'</strong><br><small id="name'+i+'"></small></div><span class="count" id="value'+i+'"></span></div><canvas id="cv'+i+'" aria-label="'+v+'的镜片截面和光斑"></canvas><figcaption id="info'+i+'"></figcaption></article>').join('');
+$('pres').innerHTML='<tr><th>镜头</th><th>玻璃组合</th><th>三面半径 / mm</th><th>设计 / μm</th><th>复测 / μm</th></tr>'+Object.values(L).map((x,i)=>'<tr><td>'+['原型','重磨','薄透镜','调焦选材','标称最优','备选','取整版','保留后片材料'][i]+'</td><td>'+x.glass.join(' + ')+'</td><td>'+x.radii.map(t=>t.toFixed(3)).join(', ')+'</td><td>'+x.train.toFixed(3)+'</td><td>'+x.fresh.toFixed(3)+'</td></tr>').join('');
+let timer;function stop(){clearInterval(timer);timer=0;$('play').textContent='扫过视场'}
+for(let k of ['field','delta','spectrum','design'])$(k).oninput=()=>{stop();refresh()};
+$('play').onclick=()=>{if(timer)return stop();let i=0;$('play').textContent='暂停';timer=setInterval(()=>{$('field').value=(40-Math.abs(40-i++))*.05;refresh();if(i>80)stop()},90)};
+$('reset').onclick=()=>{stop();$('field').value=1.3;$('delta').value=0;$('design').selectedIndex=$('spectrum').selectedIndex=0;refresh()};refresh()
+</script>
+</html>
