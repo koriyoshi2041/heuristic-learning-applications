@@ -27,3 +27,9 @@ Each bar represents one group. Positive bars favor flow stratification.
 每根柱代表一组，正值表示按流量分层更准。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Source table · 原始表
+
+[Hosseiny et al., Zenodo 7641313](https://doi.org/10.5281/zenodo.7641313) supply the measurements under the [GNU GPL version 2 or later](river/GPL-2.0.txt). On 1 January 2027 we included the first 11 columns of the workbook’s first sheet as [river.csv](river/river.csv), converted to CSV with shorter field names. From `river/`, run `python3 data.py` with curl, openpyxl, pandas and NumPy to retrieve the workbook, check its digest and regenerate the tables.
+
+[Hosseiny等人的Zenodo数据集](https://doi.org/10.5281/zenodo.7641313)按[GNU GPL第2版或更高版本](river/GPL-2.0.txt)提供观测数据。2027年1月1日，我们将首张工作表的前11列转存为[river.csv](river/river.csv)，并缩写列名。安装curl、openpyxl、pandas和NumPy后，进入`river/`运行`python3 data.py`，即可下载、校验原表并重新生成数据。
