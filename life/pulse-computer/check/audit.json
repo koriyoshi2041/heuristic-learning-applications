@@ -1,0 +1,29 @@
+{
+  "bits": 8,
+  "cells": 285945,
+  "steps_per_word": 57264,
+  "cycles": 384,
+  "steps": 21989376,
+  "first_return": 21989376,
+  "mismatches_arithmetic": 0,
+  "mismatches_event_solver": 0,
+  "final_changed_cells": 0,
+  "distinct_register_pairs": 384,
+  "proper_period_exclusion": [
+    {
+      "prime": 2,
+      "step": 10994688,
+      "different_cells": 1
+    },
+    {
+      "prime": 3,
+      "step": 7329792,
+      "different_cells": 9
+    },
+    {
+      "prime": 1193,
+      "step": 18432,
+      "different_cells": 18
+    }
+  ]
+}

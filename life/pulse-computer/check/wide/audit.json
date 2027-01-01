@@ -1,0 +1,35 @@
+{
+  "program": [
+    "FIB",
+    "FIB",
+    "ADD",
+    "FIB",
+    "SWAP",
+    "FIB",
+    "HOLD",
+    "FIB"
+  ],
+  "initial": [
+    0,
+    1,
+    0
+  ],
+  "instructions": 24,
+  "physical_steps": 11667456,
+  "last": {
+    "tick": 384,
+    "step": 11667456,
+    "A": 1568,
+    "B": 2225,
+    "PC": 0,
+    "C": 0,
+    "K": 1,
+    "ROM": 6395547,
+    "pulses": 22
+  },
+  "ROM": "0x61969b",
+  "samples": 385,
+  "word_errors": 0,
+  "tick_errors": 0,
+  "pc_wraps": 3
+}
