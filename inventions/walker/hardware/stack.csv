@@ -1,0 +1,38 @@
+id,axis,z_lo_mm,z_hi_mm,profile,note
+A0,O0,-18,13,OD6,"4 mm D-flat at each plate-mating end, round journal"
+collar,O0,-7,-1,OD12 ID6,input shaft retainer
+W0,O0,-0.9,0,OD10 ID6.10,thrust washer
+F0,O0,0,8,128 x 132,"bearing plate, origin 64 mm right and 60 mm up from lower left"
+B0,O0,0,8,OD8 ID6.04,"fixed sleeve, flush ends"
+H0,locator 0,0,46,OD2.99,through all three plates
+H1,locator 1,0,46,OD2.99,through all three plates
+W1,O0,8,8.9,OD10 ID6.10,thrust washer
+D00,corner 0,8,19,OD10 ID4.4,spacer for M4 through bolt
+D01,corner 1,8,19,OD10 ID4.4,spacer for M4 through bolt
+D02,corner 2,8,19,OD10 ID4.4,spacer for M4 through bolt
+D03,corner 3,8,19,OD10 ID4.4,spacer for M4 through bolt
+C0,O0,9,13,C30,D-flat faces pin
+P0 stem,P0,9,13,OD4,concentric with shoulder
+P0 shoulder,P0,13,18.25,OD6,sliding contact
+A1,O1,14,32,OD6,"4 mm D-flat at each plate-mating end, round journal"
+S1,O1,14,18,S,slot on same ray as crank
+W2,O1,18.1,19,OD10 ID6.10,thrust washer
+F1,O1,19,27,128 x 132,"bearing plate, origin 64 mm right and 60 mm up from lower left"
+B1,O1,19,27,OD8 ID6.04,"fixed sleeve, flush ends"
+W3,O1,27,27.9,OD10 ID6.10,thrust washer
+D10,corner 0,27,38,OD10 ID4.4,spacer for M4 through bolt
+D11,corner 1,27,38,OD10 ID4.4,spacer for M4 through bolt
+D12,corner 2,27,38,OD10 ID4.4,spacer for M4 through bolt
+D13,corner 3,27,38,OD10 ID4.4,spacer for M4 through bolt
+C1,O1,28,32,C30,D-flat faces pin
+P1 stem,P1,28,32,OD4,concentric with shoulder
+P1 shoulder,P1,32,37.25,OD6,sliding contact
+A2,O2,33,51,OD6,"4 mm D-flat at each plate-mating end, round journal"
+S2,O2,33,37,S,slot on same ray as crank
+W4,O2,37.1,38,OD10 ID6.10,thrust washer
+F2,O2,38,46,128 x 132,"bearing plate, origin 64 mm right and 60 mm up from lower left"
+B2,O2,38,46,OD8 ID6.04,"fixed sleeve, flush ends"
+W5,O2,46,46.9,OD10 ID6.10,thrust washer
+C2,O2,47,51,C15,D-flat faces pin
+P2 stem,P2,47,51,OD4,concentric with shoulder
+P2 shoulder,P2,51,61,OD6,output stud

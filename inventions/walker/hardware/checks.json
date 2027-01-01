@@ -1,0 +1,10 @@
+{
+  "phase_error_deg": 1.7053025658242404e-13,
+  "speed_ratio_min": 0.8215509240542436,
+  "speed_ratio_max": 1.2870734869636196,
+  "full_cycle_play_max_deg": 0.2878409096873611,
+  "crank_tip_play_mm": 0.07535649469512673,
+  "nearest_axes_mm": 2.532290292725773,
+  "shaft_axial_separation_mm": 20,
+  "input_offset": -0.40969829318731277
+}
