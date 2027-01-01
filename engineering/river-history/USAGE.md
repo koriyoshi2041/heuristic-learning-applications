@@ -27,3 +27,17 @@ Update the measurements from 6, 12, 24 and 48 hours ago using current hydrology.
 用当前水情更新6、12、24和48小时前的观测，把中位数与六小时估计和加权组合比较。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, NumPy, pandas, SciPy, scikit-learn. The Otemma script verifies the source files, aligns two-minute bedload estimates with ten-minute discharge in UTC and builds `paired6h.csv` for the daily predictions at GS1 and GS2. The extra comparisons in `check.py` use the archived prediction and sensitivity tables.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, NumPy, pandas, SciPy, scikit-learn。Otemma脚本先校验源文件，再按UTC对齐两分钟推移质估计和十分钟流量，生成`paired6h.csv`，供GS1和GS2的逐日预测使用。`check.py`中的补充对照使用已保存的预测表和敏感性分析表。
+
+```sh
+cd state
+python3 -B otemma.py
+python3 -B daily.py
+cd ..
+python3 -B check.py
+```
