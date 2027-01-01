@@ -27,3 +27,17 @@ Hold out one polymer at a time. Compare scaling, a fixed silhouette correction a
 每次留出一种聚合物，比较常数定标、固定轮廓修正和训练内选择。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, NumPy, SciPy, scikit-learn. The fetch step retrieves the settling and drag archives from [Dittmar (2025)](https://doi.org/10.5281/zenodo.16021332) and checks the SHA-256 digests. The test holds out PS, PMMA, PET and PVC in turn.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, NumPy, SciPy, scikit-learn。脚本从[Dittmar（2025）](https://doi.org/10.5281/zenodo.16021332)取得沉降和阻力数据，核对SHA-256，再依次留出PS、PMMA、PET和PVC。
+
+```sh
+cd particle
+python3 -B fetch.py
+python3 -B test.py
+cd ..
+python3 -B check.py
+```
