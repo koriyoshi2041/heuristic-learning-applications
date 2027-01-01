@@ -27,3 +27,13 @@ The dashed line marks the first crossing of the response threshold in the illust
 虚线为图示时段响应首次越过阈值的时刻。
 
 Run `python3 figure.py` with NumPy and Matplotlib to redraw the figure. 用NumPy和Matplotlib运行`python3 figure.py`即可重绘。
+
+## Rebuild from source data · 从源数据重跑
+
+Run in a working copy of this case. The scripts write new tables in place. Install curl, cc, NumPy, pandas, SciPy, pyarrow. Keep [pv-temperature](../pv-temperature/USAGE.md) next to this case. The script reuses `../pv-temperature/pv/panels.npz` or fetches and verifies the seven EPRI archives to build it. It uses the saved tracker parameters and rule from that folder to rebuild the day-to-night, electrical and transition comparisons.
+
+在本案例的工作副本中运行，脚本会重新生成同名表格。依赖为curl, cc, NumPy, pandas, SciPy, pyarrow。保留同级目录[pv-temperature](../pv-temperature/USAGE.md)。脚本复用`../pv-temperature/pv/panels.npz`，首次生成时会下载并校验七份EPRI压缩包。脚本使用该目录中的跟踪架参数和规则，重算昼夜、电气信号与突变时段的对照。
+
+```sh
+python3 -B rebuild.py
+```
