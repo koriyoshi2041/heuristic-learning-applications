@@ -1,0 +1,19 @@
+model,hyper
+Rohsenow_raw,-
+Cooper_raw,-
+Gorenflo_raw,-
+Rohsenow,-
+Cooper,-
+Gorenflo,-
+Stephan_water,-
+Mostinski,-
+Free_power,-
+Affine,-
+Free_series,-
+Pos_series,-
+Shifted_Rohsenow,-
+Shared_power,0.375
+Shared_R,2.0
+Shrink_power,"(0.375, 300)"
+R_series,"(1.5, 0.2)"
+Signed_series,"(1.5, 0.2)"

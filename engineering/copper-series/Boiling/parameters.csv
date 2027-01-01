@@ -1,0 +1,27 @@
+curve,group,model,hyper,n_cal,n_test,R,A
+allred_2019_smooth_copper,Purdue,R_series,"(2, 0.4)",4,4,1.57593288,18.9741098
+berce_2024_ref_run1,Ljubljana,R_series,"(1.5, 0.2)",11,14,2.76060521,19.1179651
+berce_2024_ref_run5,Ljubljana,R_series,"(1.5, 0.2)",10,16,0.719079552,17.5335783
+dharmendra_2026_bare_copper,dharmendra,R_series,"(2, 0.2)",12,18,2.0747548,16.9456468
+hadzic_2022_ref_run1,Ljubljana,R_series,"(1.5, 0.2)",11,14,2.61888137,18.6852563
+hadzic_2022_ref_run5,Ljubljana,R_series,"(1.5, 0.2)",8,16,1.04453199,16.7101971
+hadzic_2024_average_ref_copper,Ljubljana,R_series,"(1.5, 0.2)",10,12,0.275652137,22.5165809
+huang_2023_pure_copper,huang,R_series,"(1.5, 0.1)",6,11,0.729610979,11.7678442
+mchale_2011_bare_copper,Purdue,R_series,"(2, 0.4)",16,10,0.828548874,21.4413845
+moze_2022_ref_run1,Ljubljana,R_series,"(1.5, 0.2)",10,14,0,28.5744935
+moze_2022_ref_run3,Ljubljana,R_series,"(1.5, 0.2)",11,13,0,27.9428779
+pandey_2024_polished_cu,pandey,R_series,"(2, 0.2)",3,5,1.97026865,14.8737724
+shi_2015_smooth_surface,shi,R_series,"(1.5, 0.1)",4,12,3.39477448,17.3756341
+allred_2019_smooth_copper,Purdue,Signed_series,"(2, 0.2)",4,4,1.18925071,19.1606674
+berce_2024_ref_run1,Ljubljana,Signed_series,"(1.5, 0.2)",11,14,2.76060521,19.1179651
+berce_2024_ref_run5,Ljubljana,Signed_series,"(1.5, 0.2)",10,16,0.719079552,17.5335783
+dharmendra_2026_bare_copper,dharmendra,Signed_series,"(2, 0.2)",12,18,2.0747548,16.9456468
+hadzic_2022_ref_run1,Ljubljana,Signed_series,"(1.5, 0.2)",11,14,2.61888137,18.6852563
+hadzic_2022_ref_run5,Ljubljana,Signed_series,"(1.5, 0.2)",8,16,1.04453199,16.7101971
+hadzic_2024_average_ref_copper,Ljubljana,Signed_series,"(1.5, 0.2)",10,12,0.275652137,22.5165809
+huang_2023_pure_copper,huang,Signed_series,"(1.5, 0.2)",6,11,1.07086434,11.6033067
+mchale_2011_bare_copper,Purdue,Signed_series,"(2, 0.2)",16,10,-0.0388634989,21.8481238
+moze_2022_ref_run1,Ljubljana,Signed_series,"(1.5, 0.2)",10,14,-0.162876579,28.6538903
+moze_2022_ref_run3,Ljubljana,Signed_series,"(1.5, 0.2)",11,13,-1.23331796,28.5337494
+pandey_2024_polished_cu,pandey,Signed_series,"(2, 0.2)",3,5,1.97026865,14.8737724
+shi_2015_smooth_surface,shi,Signed_series,"(1.5, 0.2)",4,12,2.5244637,17.7934773
