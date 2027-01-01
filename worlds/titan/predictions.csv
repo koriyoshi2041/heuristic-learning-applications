@@ -1,0 +1,16 @@
+block_samples,model,mae_N,rmse_N
+4,flat,6.9571,9.1223
+4,line,4.8997,6.4743
+4,quadratic,4.7872,6.1243
+4,linear_interpolation,3.481,4.6894
+4,one_bend,3.6244,4.5798
+8,flat,7.1495,9.3527
+8,line,5.1786,6.8864
+8,quadratic,5.3276,6.8217
+8,linear_interpolation,3.9373,4.9819
+8,one_bend,4.3796,5.6629
+12,flat,7.4808,9.6401
+12,line,5.4519,7.0574
+12,quadratic,5.5107,6.6123
+12,linear_interpolation,4.6093,5.7518
+12,one_bend,4.3485,5.3406
