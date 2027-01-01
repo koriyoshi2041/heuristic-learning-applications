@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>It takes two · A slime mold experiment</title>
+<style>
+:root{--paper:#faf7ed;--ink:#132f34;--quiet:#45605f;--teal:#006d5d;--ember:#ce3a1b;--rule:#b4beb1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:"Avenir Next",Avenir,"Helvetica Neue",sans-serif}
+body{display:grid;align-content:center;min-height:100svh}
+main{width:min(94vw,162vh,1860px);margin:2.4vh auto}
+h1,h2,p{margin:0}
+header,.heading,nav,.stats,.foot,.track{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1.5px solid var(--ink);padding:0 0 clamp(16px,2.2vh,34px)}
+h1{font:normal clamp(44px,5.2vw,102px)/1.06 Georgia,serif;letter-spacing:-.047em}
+header p{font-size:clamp(15px,1.35vw,24px);color:var(--quiet);margin-top:9px}
+nav{gap:9px}
+button{font:600 clamp(14px,1.22vw,22px)/1.2 "Avenir Next",Avenir,sans-serif;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;padding:.84em 1.1em;border-radius:2em;white-space:nowrap;transition:background .12s}
+button:hover{background:#eee9da}button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+button.main{background:var(--ember);border-color:var(--ember);color:var(--paper)}button.main:hover{background:#ab341b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.6vw,80px);margin:clamp(14px,2.7vh,44px) 0 clamp(14px,2.5vh,44px)}
+.heading{align-items:baseline;margin-bottom:clamp(10px,1.7vh,24px)}
+h2{font-weight:600;font-size:clamp(18px,1.77vw,35px);letter-spacing:-.035em;line-height:1.05}
+.digits{font:italic clamp(17px,1.5vw,30px)/1 Georgia,serif;white-space:nowrap}
+.digits b{font:normal clamp(35px,3.8vw,84px)/1 Georgia,serif;letter-spacing:-.06em;font-variant-numeric:lining-nums}
+#right{color:var(--teal)}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.stats{border-block:1px solid var(--rule);padding:clamp(12px,1.8vh,30px) 0;gap:2vw;font-size:clamp(15px,1.45vw,28px)}
+#response{font-family:Georgia,serif;font-size:clamp(18px,1.8vw,34px);letter-spacing:-.014em}
+.track{gap:14px;white-space:nowrap;font-size:.86em;font-variant-numeric:tabular-nums;color:var(--quiet)}
+#ruler{display:flex;gap:4px;align-items:center}
+#ruler i{width:clamp(6px,.9vw,20px);height:5px;background:#d6dbcd;border-radius:1px}
+#ruler i.on{background:var(--teal)}
+.foot{font-size:clamp(13px,1.13vw,21px);color:var(--quiet);margin-top:clamp(13px,1.7vh,26px);align-items:baseline}
+.foot b{font-weight:600;color:var(--ink)}
+#help{font-size:inherit;letter-spacing:0;font-weight:500;border:0;border-radius:0;padding:0;text-decoration:underline;text-underline-offset:4px}
+dialog{color:var(--ink);background:var(--paper);max-width:min(620px,92vw);border:1px solid var(--quiet);padding:32px;font-size:16px;line-height:1.58}
+dialog::backdrop{background:#10201dbc}dialog p{margin:16px 0}dialog h2{font:normal 32px Georgia}a{color:var(--teal)}
+@media(max-width:920px){
+main{width:93vw}header{flex-wrap:wrap}h1{font-size:46px}h2{font-size:17px}.digits b{font-size:32px}.heading{gap:6px}.pair{gap:22px}.track{gap:7px}#ruler{gap:3px}#ruler i{width:6px}.foot{flex-wrap:wrap}
+}
+@media(max-width:740px) and (orientation:portrait){
+main{margin:16px auto 25px;width:91vw}header{gap:14px;padding-bottom:13px}h1{font-size:38px}header p{font-size:14px;margin-top:5px}nav{gap:7px}button{font-size:13px;padding:9px 13px}.pair{grid-template-columns:1fr;gap:15px;margin:12px 0}.heading{margin-bottom:6px}h2{font-size:18px}.digits{font-size:15px}.digits b{font-size:27px}.stats{align-items:start;flex-direction:column;gap:12px}.foot{font-size:13px;gap:12px}.track{font-size:13px}.foot p{line-height:1.5}
+}
+button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.main.active{background:var(--teal);border-color:var(--teal)}nav{flex-wrap:wrap}
+#restore{padding:.46em .84em} .foot{align-items:center} 
+@media(max-width:1140px){header{flex-wrap:wrap}}@media(max-width:740px){nav{gap:5px}nav button{padding:9px 10px}.foot{justify-content:start}.foot p{flex-basis:100%}header{gap:10px}}
+</style>
+<main>
+<header><div><h1>It takes two.</h1><p>Neither wall saves a step on its own. What if both disappear?</p></div>
+<nav><button id="one">Wall 1</button><button id="two">Wall 2</button><button class="main" id="open">Open both</button><button id="new">New maze</button></nav></header>
+<section class="pair">
+<div><div class="heading"><h2>Keep the old tubes</h2><span class="digits"><b id="left">30</b> steps</span></div><canvas id="before" width="1120" height="732" aria-label="Network with inherited conductances. Click a wall to toggle it in both mazes."></canvas></div>
+<div><div class="heading"><h2>Respond to new flow</h2><span class="digits"><b id="right">30</b> steps</span></div><canvas id="after" width="1120" height="732" aria-label="Network using flow changes. Click a wall to toggle it in both mazes."></canvas></div>
+</section>
+<div class="stats"><span id="response" aria-live="polite"></span><div class="track"><span>Pressure solves</span><div id="ruler"></div><span id="tick"></span></div></div>
+<div class="foot"><p><b>Click a wall</b> to open or close it on both sides. Each run starts from the original network.</p><button id="restore">Reset</button><button id="help">How it works</button></div>
+</main>
+<dialog id="notes"><h2>How does it sense a shortcut?</h2>
+<p>Two slime mold simulations start with the same transport network. Each keeps a small share of its conductance in quiet tubes so even a faint change in flow is easier to measure.</p>
+<p>The original tubes have meters. A newly opened tube has none. Each meter reading can be off by up to one part in a thousand of the total flow. The system knows how much flow enters at A and leaves at B.</p>
+<p>The right side checks for missing or extra flow at each junction. When the imbalance exceeds the combined meter error, it tries to widen nearby passages and old tubes whose flow changed. Closed walls stay closed. The left side keeps adapting without this reset.</p>
+<p>Both sides get 12 pressure solves. Tube width shows conductance. The strongest route is highlighted. The number above each maze follows the strongest outgoing flow at each junction. A separate search checks the shortest distance. The two marked walls on each map were chosen because only the pair shortens the route.</p>
+<p>This mathematical experiment builds on <a href="https://www.nature.com/articles/35035159" target="_blank" rel="noopener">Nakagaki et al.</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/17069858/" target="_blank" rel="noopener">Tero et al.</a></p>
+<form method="dialog"><button class="main">Back to the maze</button></form></dialog>
+<script>
+const W=17,H=11,extra=.079;
+
+const N=W*H,A=Math.floor(H/2)*W,B=A+W-1,MIN=.00015;
+const abs=Math.abs,min=Math.min,max=Math.max;
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296}
+function dsu(){
+ let f=Int16Array.from({length:N},(_,i)=>i);
+ function root(a){while(a!==f[a]){f[a]=f[f[a]];a=f[a]}return a}
+ function join(a,b){let x=root(a),y=root(b);if(x===y)return false; f[x]=y;return true}
+ return {root,join}
+}
+class Network{
+ constructor(seed){
+  this.seed=seed;let random=rng(seed);this.edges=[];this.adj=Array.from({length:N},()=>[]);
+  for(let i=0;i<N;i++)for(let step of [1,W]){
+   if((step===1&&i%W===W-1)||i+step>=N)continue;
+   let e={a:i,b:i+step,id:this.edges.length,r:random(),d0:.74+.26*random()};
+   this.edges.push(e);this.adj[i].push(e);this.adj[i+step].push(e)
+  }
+  let f=dsu();for(let e of [...this.edges].sort((a,b)=>a.r-b.r)){e.initial=e.open=f.join(e.a,e.b)||random()<extra}
+  this.M=new Float64Array(N*(W+1));this.p=new Float64Array(N);
+  this.reset()
+ }
+ reset(){
+  for(let e of this.edges){e.d=e.open?e.d0:0;e.q=0}
+  this.prepare()
+ }
+ prepare(){
+  this.live=this.edges.filter(e=>e.open);
+  let f=dsu();for(let e of this.live)f.join(e.a,e.b);
+  this.connected=f.root(A)===f.root(B);
+  this.pins=Array.from({length:N},(_,i)=>i).filter(i=>f.root(i)===i);
+  this.round=0;this.solve()
+ }
+ // A grounded symmetric band matrix, solved by Cholesky factorization.
+ solve(){
+  let m=this.M,p=this.p,S=W+1;
+  p.fill(0);m.fill(0);
+  if(!this.connected){for(let e of this.live)e.q=0;this.path=[];this.err=0;return}
+  p[A]=1;p[B]=-1;
+  for(let e of this.live){let a=e.a,b=e.b;m[a*S]+=e.d;m[b*S]+=e.d;m[b*S+b-a]=-e.d}
+  for(let i of this.pins)m[i*S]+=1;
+  for(let i=0;i<N;i++){
+   let row=i*S,lo=max(0,i-W);
+   for(let j=lo;j<=i;j++){
+    let v=m[row+i-j],jr=j*S;
+    for(let k=lo;k<j;k++)v-=m[row+i-k]*m[jr+j-k];
+    if(i===j){m[row]=Math.sqrt(v);p[i]/=m[row]}
+    else{let l=v/m[jr];m[row+i-j]=l;p[i]-=l*p[j]}
+   }
+  }
+  for(let i=N-1;i>=0;i--){
+   for(let j=i+1;j<=min(i+W,N-1);j++)p[i]-=m[j*S+j-i]*p[j];
+   p[i]/=m[i*S]
+  }
+  this.err=0;
+  for(let e of this.live){e.q=e.d*(p[e.a]-p[e.b]);this.err=max(this.err,abs(max(MIN,abs(e.q))-e.d))}
+  let path=[],i=A;
+  while(i!==B&&path.length<N){
+   let best=null,q=1e-11;
+   for(let e of this.adj[i])if(e.open){let out=e.a===i?e.q:-e.q;if(out>q){q=out;best=e}}
+   if(!best)break;path.push(best);i=best.a+best.b-i;
+  }
+  this.path=i===B?path:[]
+ }
+ step(){
+  for(let e of this.live)e.d=max(MIN,e.d+.26*(abs(e.q)-e.d));
+  this.solve();this.round++
+ }
+ change(e,open){
+  e.open=open;e.q=0;e.d=open ? .11 : 0;this.prepare()
+ }
+ cuttable(){
+  let a=this.path;
+  for(let k=0;k<a.length;k++){
+   let i=Math.floor(a.length/2)+(k%2?-(k+1)/2:k/2);
+   if(i<0||i>=a.length)continue;
+   let edge=a[i],f=dsu();for(let e of this.live)if(e!==edge)f.join(e.a,e.b);
+   if(f.root(A)===f.root(B))return edge
+  }return null
+ }
+}
+// Read-only reference. Never called by the flow solver or the drawing functions.
+function bfs(net){
+ let distance=new Int16Array(N);distance.fill(-1);distance[A]=0;
+ let list=[A];for(let i=0;i<list.length;i++){let x=list[i];if(x===B)return distance[x];
+  for(let e of net.adj[x])if(e.open){let y=e.a+e.b-x;if(distance[y]<0){distance[y]=distance[x]+1;list.push(y)}}}
+ return -1
+}
+
+// Sensor interface: one float per old tube, signed from a to b. Endpoints from old sensors only.
+// Physical valve actuators accept *candidate* edge indices, even if a valve is shut.
+// This function receives no newly opened tube, clock, lengths or global graph.
+function watch(pipes,count,span){
+ const balance=new Float64Array(count),delta=new Float64Array(pipes.length);
+ let previous=Float64Array.from(pipes,e=>e.q);
+ const base=new Float64Array(count);
+ for(let i=0;i<pipes.length;i++){
+  const {a,b}=pipes[i];base[a]+=previous[i];base[b]-=previous[i]
+ }
+ const known=new Set();
+ return function sample(){
+  balance.set(base);
+  for(let i=0;i<pipes.length;i++){
+   const {a,b,q}=pipes[i];balance[a]-=q;balance[b]+=q;
+   delta[i]=Math.abs(q-previous[i]);previous[i]=q;
+  }
+  let a=-1,b=-1;
+  for(let i=0;i<count;i++){
+   if(Math.abs(balance[i])<1e-9)continue;
+   if(a<0)a=i;else if(b<0)b=i;else return null
+  }
+  if(a<0||b<0||(b-a!==1&&b-a!==span)||Math.abs(balance[a]+balance[b])>1e-8)return null;
+  let key=a*count+b;
+  if(known.has(key))return null;
+  known.add(key);
+  const peak=Math.max(Math.abs(balance[a]),...delta);
+  const affected=pipes.filter((_,i)=>delta[i]>Math.max(peak*.02,1e-9)).map(e=>e.id);
+  return {a,b,affected,peak,flux:balance[a]}
+ }
+}
+function sensed(net){
+ // Copy immutable coordinates, then expose signed current via getters only.
+ return watch(net.live.map(e=>({a:e.a,b:e.b,id:e.id,get q(){return e.q}})),N,W)
+}
+function address(a,b){
+ // The environment numbers all possible grid crossings in row-major order, horizontal first.
+ let i=2*a-Math.floor(a/W);if(a>=N-W)i-=a-(N-W);
+ if(b-a===W&&a%W!==W-1)i++;
+ return i
+}
+function adapt(net,k=1,rate=.26){
+ for(let e of net.live){
+  const target=k===1?Math.abs(e.q):e.d*Math.pow(Math.abs(e.q)/e.d,k);
+  e.d=Math.max(MIN,(1-rate)*e.d+rate*target);
+ }
+ net.solve()
+}
+
+// All sources and old pipes are known. Location, number and timing of openings are withheld.
+// For a bridge in the graph of possible new tubes, summing over one bank gives its flow.
+function cutMeter(old){
+ const adjacency=Array.from({length:N},()=>[]),known=new Set(old.map(e=>e.id)),candidates=[];
+ for(let a=0;a<N;a++)for(let h of [1,W])if(a+h<N&&(h!==1||a%W!==W-1)){
+  const b=a+h,id=address(a,b);
+  if(known.has(id))continue;
+  const wall={a,b,id};candidates.push(wall);adjacency[a].push(wall);adjacency[b].push(wall)
+ }
+ const entered=new Int32Array(N),low=new Int32Array(N),end=new Int32Array(N),order=[],components=[],bridges=[];
+ function visit(x,par,comp){
+   entered[x]=low[x]=order.push(x);
+   for(const w of adjacency[x]){
+    const y=w.a+w.b-x;if(y===par)continue;
+    if(!entered[y]){
+     visit(y,x,comp);low[x]=Math.min(low[x],low[y]);
+     if(low[y]>entered[x])bridges.push({w,start:entered[y]-1,end:end[y],comp})
+    }else low[x]=Math.min(low[x],entered[y])
+   }
+   end[x]=order.length
+ }
+ for(let x=0;x<N;x++)if(!entered[x]){let c={start:order.length};visit(x,-1,c);c.end=order.length;components.push(c)}
+ const cross=(i,j,l,h)=>{
+  const ids=new Set([...order.slice(i,j),...order.slice(l,h)]);
+  let k=0;for(const e of old)if(ids.has(e.a)!==ids.has(e.b))k++;
+  return k
+ };
+ // Compute outward meter counts only once. The complementary bank may have fewer meters.
+ for(const b of bridges){b.left=cross(b.start,b.end,0,0);b.right=cross(b.comp.start,b.start,b.end,b.comp.end)}
+ const degree=new Int16Array(N);
+ for(const e of old){degree[e.a]++;degree[e.b]++}
+ return function sample(measurement,eps){
+  const d=new Float64Array(N),s=new Float64Array(N+1),alarm=new Uint8Array(N);
+  d[A]=1;d[B]=-1;
+  for(let i=0;i<old.length;i++){const {a,b}=old[i];d[a]-=measurement[i];d[b]+=measurement[i]}
+  let fired=false;
+  for(let i=0;i<N;i++){s[i+1]=s[i]+d[order[i]];if(Math.abs(d[i])>degree[i]*eps+1e-8){fired=true;alarm[i]=1}}
+  let pairs=[],loc=[],cert=[],adj=[];
+  for(const w of candidates)if(alarm[w.a]&&alarm[w.b]&&d[w.a]*d[w.b]<0) {
+   adj.push(w.id);
+   if(Math.abs(d[w.a]+d[w.b])<=(degree[w.a]+degree[w.b])*eps+1e-8)pairs.push(w.id)
+  }
+  for(const b of bridges){
+   let q=s[b.end]-s[b.start],r=s[b.comp.end]-s[b.comp.start]-q;
+   if(Math.abs(q)>b.left*eps+1e-8||Math.abs(r)>b.right*eps+1e-8)cert.push(b.w.id)
+  }
+  const ports=candidates.filter(w=>alarm[w.a]||alarm[w.b]).map(w=>w.id);
+  return {fired:fired||cert.length>0,pairs,adj,cert,d,degree,ports}
+ }
+}
+function valves(old,edgesBefore,edgesAfter,signal,eps){
+ const diff=edgesAfter.map((v,j)=>Math.abs(v-edgesBefore[j])),gate=Math.max(2*eps+1e-9,Math.max(...diff)*.02);
+ const local=old.filter((e,j)=>diff[j]>gate).map(e=>e.id);
+ return {local,patch:signal.fired?[...local,...signal.ports]:[]}
+}
+
+const $=s=>document.getElementById(s);
+const CW=1120,CH=732,cell=64,offset=16,padTop=14;
+const xx=i=>offset+cell*(.5+i%W),yy=i=>padTop+cell*(.5+Math.floor(i/W));
+const colors=['#324e62','#006d5d'],paper='#faf7ed',ink='#172f33',red='#d33f20',tau=Math.PI*2;
+const boards=[$('before'),$('after')],context=boards.map(c=>c.getContext('2d',{alpha:false,willReadFrequently:true}));
+let examples=[[7226,84,86],[7118,187,189],[7214,191,193],[7115,178,211],[7109,168,200],[7254,167,169]];
+let which=0,base,blueprint,background,slots,ports=[],record,holes=new Set(),marked=0,hover=null,playing=0,clock=0,solve=0,best=0,origin=0,observed=false,meter,hot=new Set(),initialOrder;
+const markers=Array.from({length:12},()=>{let e=document.createElement('i');$('ruler').append(e);return e});
+function circle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function line(c,p,col,w){c.strokeStyle=col;c.lineWidth=w;c.stroke(p)}
+function design(seed){
+ const r=rng(seed+81532);
+ slots=base.edges.map(e=>{
+  const x=xx(e.a),y=yy(e.a),u=xx(e.b),v=yy(e.b),dx=+(u>x),dy=1-dx;
+  const cx=(x+u)/2,cy=(y+v)/2;
+  const barrier=new Path2D();barrier.moveTo(cx-dy*32,cy-dx*32);barrier.lineTo(cx+dy*32,cy+dx*32);
+  let body=new Path2D(),side=new Path2D(),dots=[],phase=r()*tau,off=(r()-.5)*13;
+  for(let i=0;i<=16;i++){
+   const t=i/16,f=Math.sin(Math.PI*t),d=(off+Math.sin(phase+t*10)*3+(r()-.5)*4)*f;
+   const a=x+t*64*dx-d*dy,b=y+t*64*dy+d*dx;
+   body[i?'lineTo':'moveTo'](a,b);
+   if(i%3===1){let s=(r()-.5)*28;side.moveTo(a,b);side.lineTo(a+6*dx-s*dy,b+6*dy+s*dx);side.lineTo(a+11*dx-s*dy,b+11*dy+s*dx)}
+   dots.push([a,b,1.1+2*r()])
+  }
+  return {id:e.id,barrier,body,side,dots,phase,cx,cy,dx,dy,solid:!e.initial}
+ });
+ blueprint=document.createElement('canvas');blueprint.width=CW;blueprint.height=CH;
+ let c=blueprint.getContext('2d',{alpha:false,willReadFrequently:true});
+ c.fillStyle=paper;c.fillRect(0,0,CW,CH);c.lineJoin=c.lineCap='round';
+ const border=new Path2D();border.rect(offset,padTop,W*cell,H*cell);
+ for(let i=0;i<22000;i++)circle(c,r()*CW,r()*CH,r(),r()>.5?'#a17e381e':'#2c442311');
+ line(c,border,ink,7);
+}
+function rebuild(){
+ background=document.createElement('canvas');background.width=CW;background.height=CH;
+ const c=background.getContext('2d');c.drawImage(blueprint,0,0);c.lineJoin=c.lineCap='round';
+ const lines=new Path2D();
+ for(let e of slots)if(e.solid&&!holes.has(e.id))lines.addPath(e.barrier);
+ line(c,lines,'#cecfc0',9);line(c,lines,ink,6)
+}
+function snap(n){return {len:n.path.length,path:new Set(n.path.map(e=>e.id)),d:n.edges.map(e=>e.d),q:n.edges.map(e=>e.q)}}
+function setup(){
+ ++playing; const [seed,...doors]=examples[which];base=new Network(seed);ports=doors;
+ const wait=120+Math.floor(81*rng(seed*41701)());
+ for(let j=0;j<wait;j++)base.step();
+ const total=base.live.reduce((s,e)=>s+e.d,0),lifted=base.live.reduce((s,e)=>s+max(.02,e.d),0);
+ for(let e of base.live)e.d=max(.02,e.d)*total/lifted;
+ base.solve();meter=cutMeter(base.live.map(({a,b,id})=>({a,b,id})));
+ design(seed);holes=new Set();marked=0;origin=bfs(base);best=origin;record=[[snap(base),snap(base)]];clock=0;solve=0;hover=null;observed=false;hot=new Set();
+ for(const id of ports){base.edges[id].open=true;if(bfs(base)!==origin)throw Error("Not complementary");base.edges[id].open=false}
+ rebuild();draw(0)
+}
+function openWall(ids){
+ const m=new Network(base.seed),n=new Network(base.seed);holes=new Set(ids);hover=null;
+ record=[[snap(base),snap(base)]];
+ for(const net of [m,n]){
+  for(const e of net.live)e.d=base.edges[e.id].d;
+  for(const id of holes){const e=net.edges[id];e.open=true;e.d=.11}
+  net.prepare()
+ }
+ const rand=rng(base.seed*811+1501),eps=.001;
+ const a=base.live.map(e=>e.q+eps*(rand()*2-1)),b=base.live.map(e=>n.edges[e.id].q+eps*(rand()*2-1));
+ const signal=meter(b,eps),{patch}=valves(base.live,a,b,signal,eps);
+ const selected=new Set(patch);marked=n.live.filter(e=>selected.has(e.id)).length;observed=signal.fired;hot=new Set();
+ for(let i=0;i<N;i++)if(Math.abs(signal.d[i])>signal.degree[i]*eps+1e-8)hot.add(i);
+ record.push([snap(m),snap(n)]);best=bfs(m);
+ for(let j=2;j<=12;j++){
+  adapt(m,1.8,1);
+  if(j===2&&patch.length){for(let e of n.live)if(selected.has(e.id))e.d=1;n.solve()}
+  else adapt(n,1.8,1);
+  record.push([snap(m),snap(n)])
+ }
+ rebuild()
+}
+function showPort(c,e,col,r,t){
+ c.save();c.translate(e.cx,e.cy);if(!e.dx)c.rotate(Math.PI/2);
+ c.globalAlpha=.9;c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.arc(0,0,r,0,tau);c.stroke();
+ if(t<0){c.fillStyle=col;c.fillRect(-6,-26,12,52)}
+ else{c.fillStyle=col;c.fillRect(-6,-32,12,10);c.fillRect(-6,22,12,10)}
+ c.restore()
+}
+function draw(t){
+ clock=t;
+ let phase=record.length===1?0:t<.4?0:t<2.2?(t-.4)/.9:t<3.2?2:min(12,2+(t-3.2)/.3);
+ let k=Math.min(12,Math.floor(phase)),f=phase-k;
+ const smooth=f*f*(3-2*f),q=Math.round(phase);
+ solve=q;
+ for(let side=0;side<2;side++){
+  const c=context[side],col=colors[side],a=record[k][side],b=record[min(k+1,record.length-1)][side];
+  c.reset();c.lineJoin=c.lineCap='round';c.drawImage(background,0,0);
+  for(let e of slots){
+   let i=e.id;if(e.solid&&!holes.has(i))continue;
+   let level=a.d[i]+(b.d[i]-a.d[i])*smooth;if(level<.0009)continue;
+   const main=(f<.5?a:b).path.has(i);
+   let w=Math.min(1.3,Math.sqrt(level));c.globalAlpha=Math.min(1,w*3.3)*(main?1:.39);
+   line(c,e.side,col,2.5*w);line(c,e.body,col+'25',20*w);line(c,e.body,col,13.5*w);
+   line(c,e.body,side?'#409877':'#668695',6*w);
+   for(let j=0;j<17;j+=4){let [x,y,r]=e.dots[j];circle(c,x,y,r*w,side?'#76b38b':'#8aa5ad')}
+   if(main&&Math.abs(a.q[i])>.03){
+    let p=(t*.95+e.phase)%1;if(a.q[i]<0)p=1-p;
+    let j=Math.min(15,Math.floor(16*p)),pt=e.dots[j],pt2=e.dots[j+1],u=p*16-j;
+    circle(c,pt[0]+(pt2[0]-pt[0])*u,pt[1]+(pt2[1]-pt[1])*u,3.6*w,'#fff4c9')
+   }
+  }
+  c.globalAlpha=1;
+  for(let i of [A,B]){circle(c,xx(i),yy(i),25,paper);circle(c,xx(i),yy(i),21,ink);
+   c.fillStyle=paper;c.font='bold 27px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText(i===A?'A':'B',xx(i),yy(i)+1)}
+  if(side&&q>=1&&t<2.5)for(const i of hot){
+   c.save();c.globalAlpha=min(1,(2.5-t)*2);circle(c,xx(i),yy(i),26+9*Math.sin(5*t),red+'30');circle(c,xx(i),yy(i),10,red);circle(c,xx(i),yy(i),5,paper);c.restore()
+  }
+  for(const i of new Set([...ports,...holes])){
+   const e=slots[i],open=holes.has(i),j=ports.indexOf(i);
+   if(!open){circle(c,e.cx,e.cy,24,paper);circle(c,e.cx,e.cy,20,red);c.textBaseline='middle';c.textAlign='center';c.fillStyle=paper;c.font='bold 29px Georgia';c.fillText(String(j+1),e.cx,e.cy+1)}
+   else showPort(c,e,red,22+(t<1?7*Math.sin(t*Math.PI):0),t)
+  }
+  if(hover!==null)showPort(c,slots[hover],red,26,0)
+ }
+ const l=record[q][0].len,r=record[q][1].len;
+ $('left').textContent=l;$('right').textContent=r;
+ $('tick').textContent=q+' / 12';markers.forEach((e,i)=>e.className=i<q?'on':'');
+ const combo=ports.every(id=>holes.has(id))&&holes.size===2;
+ for(const [i,id]of ['one','two','open'].entries())$(id).classList.toggle('active',i===2?combo:holes.size===1&&holes.has(ports[i]));
+ let message=holes.size===0?'The shortest route takes '+origin+' steps.':q<2?(observed?'The old tubes reveal a change in flow.':'The signal stays below the alarm threshold.'):q<4&&observed?marked+' tubes respond on the right.':best===origin?'The shortest route still takes '+best+' steps.':combo?'Together, the two openings save '+(origin-best)+' steps. Shortest route: '+best+'.':'The shortest route now takes '+best+' steps.';
+ if($('response').textContent!==message)$('response').textContent=message;
+}
+function play(id){
+ if(!id.length){setup();return}
+ ++playing;const version=playing;openWall(id);draw(0);const start=performance.now();
+ function animate(now){if(version!==playing)return;const t=(now-start)*.001;draw(Math.min(6.2,t));if(t<6.2)requestAnimationFrame(animate)}
+ requestAnimationFrame(animate)
+}
+function nearest(e){
+ const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;
+ let best=30**2,j=null;
+ for(let s of slots)if(s.solid){
+  let dx=Math.abs(x-s.cx),dy=Math.abs(y-s.cy);
+  let d=Math.max(0,dx-23*s.dy)**2+Math.max(0,dy-23*s.dx)**2;
+  if(d<best){best=d;j=s.id}
+ }
+ return j
+}
+for(let c of boards){
+ c.addEventListener('pointermove',e=>{let i=nearest(e);if(i!==hover){hover=i;draw(clock)}});
+ c.addEventListener('pointerleave',()=>{hover=null;draw(clock)});
+ c.addEventListener('click',e=>{const i=nearest(e);if(i!==null){const target=new Set(holes);if(target.has(i))target.delete(i);else target.add(i);play([...target])}})
+}
+$('restore').onclick=setup;$('new').onclick=()=>{which=(which+1)%examples.length;setup()};
+$('one').onclick=()=>play([ports[0]]);$('two').onclick=()=>play([ports[1]]);
+$('open').onclick=()=>play(ports);$('help').onclick=()=>$('notes').showModal();
+window.seekFilm=t=>{if(!holes.size)openWall(ports);++playing;draw(Math.min(6.2,Math.max(0,t)));return [solve,record[solve][0].len,record[solve][1].len,best]};
+setup();
+</script></html>
