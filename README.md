@@ -1,14 +1,8 @@
 **English** · [简体中文](README.zh-CN.md)　　[All 128 experiments](EXPERIMENTS.md) · [Run the checks](#run-the-checks) · [Data](DATA.md) · [Sources](SOURCES.md)
 
-# 128 experiments in heuristic learning
+# Heuristic Learning Applications
 
 ![A pelican dives over the mountains at sunset, drawing an orbit around the Moon. Pixels from its pencil turn into swimming creatures.](figures/pelican.png)
-
-An item arrives. You have to put it in a bin right away. How do you use as few bins as possible when you have no idea what comes next?
-
-One rule we tried looks at how much space a placement would leave and how many other bins already have about that much room. Keeping a variety of gaps gives future items more ways to fit. On the 20 OR4 instances, this rule **beat DeepMind’s FunSearch 18 times and tied twice**.
-
-We call a reusable rule like this a heuristic. These experiments explore how to find such rules, what they can do and which ones still work when the data or the environment change.
 
 ## From packing bins to reconstructing food webs
 
