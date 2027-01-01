@@ -1,0 +1,928 @@
+{
+  "provenance": {
+    "shared_launches": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "late_contact_groups": 8,
+    "early_ones": 85760,
+    "retained_same_launch": 42880,
+    "intercepted_same_launch": 42880
+  },
+  "layout": {
+    "H": 2816,
+    "W": 16384,
+    "cy": 1440,
+    "homes": [
+      11520,
+      8960,
+      6400,
+      3840,
+      1280
+    ]
+  },
+  "reference_threshold": 42.70482,
+  "renderer_threshold": 42.704824790876586,
+  "stats": [
+    {
+      "step": 1319,
+      "worlds": 32768,
+      "words_wrong": 0,
+      "bit_checks": 163840,
+      "bits_wrong": 0,
+      "ones": 85760,
+      "max_zero": 0,
+      "min_one": 71.48100630054509,
+      "max_one": 71.519908915125,
+      "minimum_margin": 28.776181509668504
+    },
+    {
+      "step": 1680,
+      "worlds": 32768,
+      "words_wrong": 0,
+      "bit_checks": 163840,
+      "bits_wrong": 0,
+      "ones": 42880,
+      "max_zero": 0,
+      "min_one": 71.47624246142554,
+      "max_one": 71.47624246186004,
+      "minimum_margin": 28.771417670548956
+    }
+  ],
+  "metrics": {
+    "radius_squared": 164,
+    "group_checks": 5220393,
+    "cell_distance_checks": 19749,
+    "joint_trajectories": 80,
+    "third_party_contacts": 0,
+    "between_boards": 0,
+    "fully_vanished": 80,
+    "pair_uses": 592256,
+    "updates": 132308,
+    "peak_groups": 96,
+    "cell_upper_bound": 22077,
+    "ymin": 182,
+    "ymax": 2473,
+    "xmin": 474,
+    "xmax": 12540
+  },
+  "comparisons": {
+    "raw": {
+      "snapshotted_rows": 2432,
+      "max_abs_diff": 0.0
+    },
+    "compose": {
+      "snapshotted_rows": 160,
+      "max_abs_diff": 0.0
+    },
+    "wasm": {
+      "worlds": 9,
+      "max_abs_diff": 0
+    }
+  },
+  "sha256": {
+    "board.json": "501006a7821eb6a630b290a51d9ca31ad8bbb357ae7b13a4bd3e19ba1d7ce1a6",
+    "stage2.json": "1f6595f2b5e9c4db0a68212db74289ddc80b9d1c70304323e6c1f0b3bd0866e6",
+    "second.json": "da385aa3125cf97d676c147927fd2abcc315925fbaa9d98c5831bcda70164d84",
+    "phase.wasm": "ab69dca253fec626645ef7c809dbb68847335d8361e721ebb95e62a467e04e36",
+    "second.js": "a44dec45286ffb45aecce5abe2c493c3604b70da597a9773a36c9c397816b195",
+    "../output/twin.json": "2291a7575bedaf4cdf5c92f302050a15333b0bfde76fa5021b6c1f855c8b5e54",
+    "proof-check.cpp": "672c324e046b448bad5a0bd835c8063dd83fc006038e46afd30fd9ac15898133",
+    "proof-audit.py": "befc29eb7f9e28ac1bd73051809f8a105b69588e6cc195caec5a4cdb62df7a6a",
+    "proof-log.txt": "52366244bc4cc61d82e0148fd6bcea8c6083e64ab1538ce8dfca0e9b0fb5278c",
+    "proof-wasm.cjs": "f9c77f9b1098a82fdba636e2b07f20fbd5d850176e310695879b547e9eea3d3d",
+    "proof-wasm.json": "24395b7fd491ea54fe522ee57883054cd9a27cc3b7b59e5f4c09e6627ed9d30d"
+  },
+  "events": [
+    {
+      "board": 0,
+      "indices": [
+        3,
+        7
+      ],
+      "start": 80,
+      "worlds": 4096,
+      "empty": 207
+    },
+    {
+      "board": 0,
+      "indices": [
+        5,
+        8
+      ],
+      "start": 80,
+      "worlds": 4096,
+      "empty": 207
+    },
+    {
+      "board": 1,
+      "indices": [
+        3,
+        7
+      ],
+      "start": 80,
+      "worlds": 4096,
+      "empty": 207
+    },
+    {
+      "board": 1,
+      "indices": [
+        5,
+        9
+      ],
+      "start": 80,
+      "worlds": 4096,
+      "empty": 207
+    },
+    {
+      "board": 4,
+      "indices": [
+        6,
+        7
+      ],
+      "start": 80,
+      "worlds": 8192,
+      "empty": 207
+    },
+    {
+      "board": 4,
+      "indices": [
+        8,
+        9
+      ],
+      "start": 80,
+      "worlds": 8192,
+      "empty": 213
+    },
+    {
+      "board": 4,
+      "indices": [
+        10,
+        11
+      ],
+      "start": 80,
+      "worlds": 8192,
+      "empty": 207
+    },
+    {
+      "board": 3,
+      "indices": [
+        7,
+        8
+      ],
+      "start": 89,
+      "worlds": 8192,
+      "empty": 215
+    },
+    {
+      "board": 2,
+      "indices": [
+        9,
+        13
+      ],
+      "start": 95,
+      "worlds": 4096,
+      "empty": 166
+    },
+    {
+      "board": 3,
+      "indices": [
+        4,
+        7
+      ],
+      "start": 210,
+      "worlds": 8192,
+      "empty": 326
+    },
+    {
+      "board": 3,
+      "indices": [
+        9,
+        10
+      ],
+      "start": 210,
+      "worlds": 8192,
+      "empty": 326
+    },
+    {
+      "board": 4,
+      "indices": [
+        4,
+        10
+      ],
+      "start": 210,
+      "worlds": 8192,
+      "empty": 317
+    },
+    {
+      "board": 4,
+      "indices": [
+        5,
+        8
+      ],
+      "start": 213,
+      "worlds": 8192,
+      "empty": 335
+    },
+    {
+      "board": 4,
+      "indices": [
+        14,
+        15
+      ],
+      "start": 213,
+      "worlds": 8192,
+      "empty": 335
+    },
+    {
+      "board": 4,
+      "indices": [
+        16,
+        17
+      ],
+      "start": 223,
+      "worlds": 8192,
+      "empty": 298
+    },
+    {
+      "board": 4,
+      "indices": [
+        2,
+        14
+      ],
+      "start": 343,
+      "worlds": 8192,
+      "empty": 408
+    },
+    {
+      "board": 2,
+      "indices": [
+        1,
+        14
+      ],
+      "start": 346,
+      "worlds": 24576,
+      "empty": 455
+    },
+    {
+      "board": 2,
+      "indices": [
+        11,
+        15
+      ],
+      "start": 346,
+      "worlds": 4096,
+      "empty": 455
+    },
+    {
+      "board": 3,
+      "indices": [
+        15,
+        19
+      ],
+      "start": 346,
+      "worlds": 4096,
+      "empty": 455
+    },
+    {
+      "board": 3,
+      "indices": [
+        5,
+        6
+      ],
+      "start": 353,
+      "worlds": 8192,
+      "empty": 430
+    },
+    {
+      "board": 3,
+      "indices": [
+        3,
+        9
+      ],
+      "start": 354,
+      "worlds": 8192,
+      "empty": 407
+    },
+    {
+      "board": 4,
+      "indices": [
+        12,
+        13
+      ],
+      "start": 354,
+      "worlds": 8192,
+      "empty": 407
+    },
+    {
+      "board": 4,
+      "indices": [
+        5,
+        6
+      ],
+      "start": 356,
+      "worlds": 6144,
+      "empty": 408
+    },
+    {
+      "board": 2,
+      "indices": [
+        3,
+        4
+      ],
+      "start": 466,
+      "worlds": 8192,
+      "empty": 587
+    },
+    {
+      "board": 4,
+      "indices": [
+        3,
+        12
+      ],
+      "start": 466,
+      "worlds": 8192,
+      "empty": 587
+    },
+    {
+      "board": 4,
+      "indices": [
+        1,
+        16
+      ],
+      "start": 466,
+      "worlds": 8192,
+      "empty": 587
+    },
+    {
+      "board": 1,
+      "indices": [
+        1,
+        8
+      ],
+      "start": 470,
+      "worlds": 12288,
+      "empty": 583
+    },
+    {
+      "board": 3,
+      "indices": [
+        1,
+        20
+      ],
+      "start": 470,
+      "worlds": 24576,
+      "empty": 583
+    },
+    {
+      "board": 4,
+      "indices": [
+        4,
+        5
+      ],
+      "start": 483,
+      "worlds": 12288,
+      "empty": 534
+    },
+    {
+      "board": 3,
+      "indices": [
+        11,
+        12
+      ],
+      "start": 485,
+      "worlds": 8192,
+      "empty": 536
+    },
+    {
+      "board": 4,
+      "indices": [
+        3,
+        4
+      ],
+      "start": 604,
+      "worlds": 9216,
+      "empty": 724
+    },
+    {
+      "board": 2,
+      "indices": [
+        7,
+        8
+      ],
+      "start": 615,
+      "worlds": 8192,
+      "empty": 666
+    },
+    {
+      "board": 2,
+      "indices": [
+        9,
+        10
+      ],
+      "start": 615,
+      "worlds": 6144,
+      "empty": 666
+    },
+    {
+      "board": 4,
+      "indices": [
+        0,
+        20
+      ],
+      "start": 615,
+      "worlds": 24576,
+      "empty": 666
+    },
+    {
+      "board": 3,
+      "indices": [
+        4,
+        5
+      ],
+      "start": 616,
+      "worlds": 6144,
+      "empty": 667
+    },
+    {
+      "board": 0,
+      "indices": [
+        5,
+        6
+      ],
+      "start": 726,
+      "worlds": 6144,
+      "empty": 861
+    },
+    {
+      "board": 1,
+      "indices": [
+        5,
+        6
+      ],
+      "start": 726,
+      "worlds": 6144,
+      "empty": 861
+    },
+    {
+      "board": 2,
+      "indices": [
+        2,
+        3
+      ],
+      "start": 726,
+      "worlds": 8192,
+      "empty": 861
+    },
+    {
+      "board": 2,
+      "indices": [
+        5,
+        6
+      ],
+      "start": 726,
+      "worlds": 8192,
+      "empty": 861
+    },
+    {
+      "board": 0,
+      "indices": [
+        3,
+        4
+      ],
+      "start": 731,
+      "worlds": 6144,
+      "empty": 865
+    },
+    {
+      "board": 1,
+      "indices": [
+        3,
+        4
+      ],
+      "start": 731,
+      "worlds": 6144,
+      "empty": 865
+    },
+    {
+      "board": 2,
+      "indices": [
+        1,
+        7
+      ],
+      "start": 731,
+      "worlds": 2048,
+      "empty": 840
+    },
+    {
+      "board": 3,
+      "indices": [
+        3,
+        4
+      ],
+      "start": 731,
+      "worlds": 12288,
+      "empty": 865
+    },
+    {
+      "board": 3,
+      "indices": [
+        17,
+        21
+      ],
+      "start": 731,
+      "worlds": 4096,
+      "empty": 840
+    },
+    {
+      "board": 4,
+      "indices": [
+        2,
+        3
+      ],
+      "start": 731,
+      "worlds": 10240,
+      "empty": 840
+    },
+    {
+      "board": 3,
+      "indices": [
+        2,
+        11
+      ],
+      "start": 745,
+      "worlds": 8192,
+      "empty": 797
+    },
+    {
+      "board": 2,
+      "indices": [
+        2,
+        5
+      ],
+      "start": 858,
+      "worlds": 6144,
+      "empty": 958
+    },
+    {
+      "board": 2,
+      "indices": [
+        0,
+        9
+      ],
+      "start": 858,
+      "worlds": 6144,
+      "empty": 958
+    },
+    {
+      "board": 2,
+      "indices": [
+        11,
+        12
+      ],
+      "start": 862,
+      "worlds": 6144,
+      "empty": 985
+    },
+    {
+      "board": 4,
+      "indices": [
+        1,
+        2
+      ],
+      "start": 862,
+      "worlds": 10752,
+      "empty": 985
+    },
+    {
+      "board": 0,
+      "indices": [
+        0,
+        3
+      ],
+      "start": 868,
+      "worlds": 6144,
+      "empty": 988
+    },
+    {
+      "board": 1,
+      "indices": [
+        0,
+        3
+      ],
+      "start": 868,
+      "worlds": 6144,
+      "empty": 988
+    },
+    {
+      "board": 3,
+      "indices": [
+        2,
+        3
+      ],
+      "start": 868,
+      "worlds": 9216,
+      "empty": 988
+    },
+    {
+      "board": 3,
+      "indices": [
+        15,
+        16
+      ],
+      "start": 868,
+      "worlds": 6144,
+      "empty": 988
+    },
+    {
+      "board": 4,
+      "indices": [
+        18,
+        19
+      ],
+      "start": 868,
+      "worlds": 8192,
+      "empty": 988
+    },
+    {
+      "board": 2,
+      "indices": [
+        0,
+        11
+      ],
+      "start": 991,
+      "worlds": 6144,
+      "empty": 1097
+    },
+    {
+      "board": 3,
+      "indices": [
+        1,
+        2
+      ],
+      "start": 993,
+      "worlds": 3840,
+      "empty": 1089
+    },
+    {
+      "board": 3,
+      "indices": [
+        0,
+        15
+      ],
+      "start": 993,
+      "worlds": 6144,
+      "empty": 1089
+    },
+    {
+      "board": 3,
+      "indices": [
+        17,
+        18
+      ],
+      "start": 1003,
+      "worlds": 6144,
+      "empty": 1063
+    },
+    {
+      "board": 4,
+      "indices": [
+        0,
+        1
+      ],
+      "start": 1003,
+      "worlds": 3456,
+      "empty": 1063
+    },
+    {
+      "board": 0,
+      "indices": [
+        0,
+        5
+      ],
+      "start": 1005,
+      "worlds": 6144,
+      "empty": 1057
+    },
+    {
+      "board": 1,
+      "indices": [
+        0,
+        5
+      ],
+      "start": 1005,
+      "worlds": 6144,
+      "empty": 1057
+    },
+    {
+      "board": 3,
+      "indices": [
+        13,
+        14
+      ],
+      "start": 1005,
+      "worlds": 8192,
+      "empty": 1057
+    },
+    {
+      "board": 4,
+      "indices": [
+        0,
+        18
+      ],
+      "start": 1114,
+      "worlds": 896,
+      "empty": 1218
+    },
+    {
+      "board": 0,
+      "indices": [
+        1,
+        2
+      ],
+      "start": 1117,
+      "worlds": 32768,
+      "empty": 1255
+    },
+    {
+      "board": 1,
+      "indices": [
+        1,
+        2
+      ],
+      "start": 1117,
+      "worlds": 2048,
+      "empty": 1255
+    },
+    {
+      "board": 3,
+      "indices": [
+        0,
+        17
+      ],
+      "start": 1117,
+      "worlds": 6144,
+      "empty": 1255
+    },
+    {
+      "board": 3,
+      "indices": [
+        1,
+        13
+      ],
+      "start": 1122,
+      "worlds": 768,
+      "empty": 1218
+    },
+    {
+      "board": 2,
+      "indices": [
+        1,
+        2
+      ],
+      "start": 1137,
+      "worlds": 3072,
+      "empty": 1189
+    },
+    {
+      "board": 1,
+      "indices": [
+        0,
+        1
+      ],
+      "start": 1265,
+      "worlds": 1024,
+      "empty": 1317
+    },
+    {
+      "board": 2,
+      "indices": [
+        0,
+        1
+      ],
+      "start": 1265,
+      "worlds": 1536,
+      "empty": 1317
+    },
+    {
+      "board": 3,
+      "indices": [
+        0,
+        1
+      ],
+      "start": 1265,
+      "worlds": 1792,
+      "empty": 1317
+    },
+    {
+      "board": 0,
+      "indices": [
+        0,
+        9
+      ],
+      "start": 1513,
+      "worlds": 10240,
+      "empty": 1629
+    },
+    {
+      "board": 1,
+      "indices": [
+        0,
+        10
+      ],
+      "start": 1513,
+      "worlds": 9728,
+      "empty": 1629
+    },
+    {
+      "board": 1,
+      "indices": [
+        1,
+        11
+      ],
+      "start": 1513,
+      "worlds": 512,
+      "empty": 1629
+    },
+    {
+      "board": 2,
+      "indices": [
+        0,
+        16
+      ],
+      "start": 1513,
+      "worlds": 9472,
+      "empty": 1629
+    },
+    {
+      "board": 2,
+      "indices": [
+        1,
+        17
+      ],
+      "start": 1513,
+      "worlds": 768,
+      "empty": 1629
+    },
+    {
+      "board": 3,
+      "indices": [
+        1,
+        23
+      ],
+      "start": 1513,
+      "worlds": 896,
+      "empty": 1629
+    },
+    {
+      "board": 3,
+      "indices": [
+        0,
+        22
+      ],
+      "start": 1525,
+      "worlds": 9344,
+      "empty": 1602
+    },
+    {
+      "board": 4,
+      "indices": [
+        0,
+        21
+      ],
+      "start": 1525,
+      "worlds": 1920,
+      "empty": 1602
+    }
+  ]
+}
