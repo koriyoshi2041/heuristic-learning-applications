@@ -1,0 +1,7 @@
+model,set,questions,strict_full,strict_walk,full,walk,first,two_edges,want_eight,full_eight,arrows,capped
+grown,long,96,13,26,13,26,48,36,48,3,0,0
+grown,fresh,64,11,22,11,22,32,32,32,1,0,1
+grown,uniform8,64,2,4,2,4,32,34,64,2,0,4
+halt,long,96,39,78,39,78,48,92,48,15,0,0
+halt,fresh,64,32,62,32,62,33,64,32,19,0,0
+halt,uniform8,64,20,43,20,43,31,59,64,20,0,0

@@ -1,0 +1,469 @@
+model,set,graph,variant,strict_full,strict_walk,full,walk,first,two_edges,want_eight,full_eight,arrows,capped,text
+grown,long,0,0,0,0,0,0,0,0,0,0,0,0,"Alex Alice
+
+ Alex Alice
+
+ Steve Adam Rose"
+grown,long,0,1,0,0,0,0,1,0,1,0,0,0,"Alex Alice
+
+ Alex Alice
+
+ Steve Adam Rose"
+grown,long,0,2,0,0,0,0,0,0,1,0,0,0,Alex Alice
+grown,long,0,3,0,0,0,0,1,0,0,0,0,0,Alex Alice
+grown,long,1,0,0,1,0,1,0,1,1,0,0,0,Matt Grace Nick
+grown,long,1,1,1,1,1,1,1,1,0,0,0,0,Matt Grace Nick
+grown,long,1,2,0,1,0,1,0,1,0,0,0,0,Matt Grace Amy Tony Frank Peter Brad Anne James
+grown,long,1,3,1,1,1,1,1,1,1,1,0,0,Matt Grace Amy Tony Frank Peter Brad Anne James
+grown,long,2,0,0,0,0,0,1,0,0,0,0,0,Kate Alice
+grown,long,2,1,0,0,0,0,0,0,1,0,0,0,Kate Alice
+grown,long,2,2,0,0,0,0,1,0,1,0,0,0,Kate Alice
+grown,long,2,3,0,0,0,0,0,0,0,0,0,0,Kate Alice
+grown,long,3,0,0,0,0,0,0,0,1,0,0,0,Bob Dave
+grown,long,3,1,0,0,0,0,1,0,0,0,0,0,Bob Dave
+grown,long,3,2,0,0,0,0,0,0,0,0,0,0,Bob Dave
+grown,long,3,3,0,0,0,0,1,0,1,0,0,0,Bob Dave
+grown,long,4,0,0,0,0,0,1,0,0,0,0,0,Anna Sam
+grown,long,4,1,0,0,0,0,0,0,1,0,0,0,Anna Sam
+grown,long,4,2,0,0,0,0,1,0,1,0,0,0,Anna Sam
+grown,long,4,3,0,0,0,0,0,0,0,0,0,0,Anna Sam
+grown,long,5,0,0,1,0,1,0,1,1,0,0,0,Nick Anne Carl
+grown,long,5,1,1,1,1,1,1,1,0,0,0,0,Nick Anne Carl
+grown,long,5,2,0,1,0,1,0,1,0,0,0,0,Nick Anne Fred Ron Alice Eric Rick Ray Sam
+grown,long,5,3,1,1,1,1,1,1,1,1,0,0,Nick Anne Fred Ron Alice Eric Rick Ray Sam
+grown,long,6,0,0,0,0,0,0,0,0,0,0,0,Joe Mark
+grown,long,6,1,0,0,0,0,1,0,1,0,0,0,Joe Mark
+grown,long,6,2,0,0,0,0,0,0,1,0,0,0,Joe Mark
+grown,long,6,3,0,0,0,0,1,0,0,0,0,0,Joe Mark
+grown,long,7,0,1,1,1,1,1,1,1,1,0,0,Kate Scott John Lou Anne Mike Sam Nick Eric
+grown,long,7,1,0,1,0,1,0,1,0,0,0,0,Kate Scott John Lou Anne Mike Sam Nick Eric
+grown,long,7,2,1,1,1,1,1,1,0,0,0,0,Kate Scott Max
+grown,long,7,3,0,1,0,1,0,1,1,0,0,0,Kate Scott Max
+grown,long,8,0,1,1,1,1,1,1,0,0,0,0,Scott John Will
+grown,long,8,1,0,1,0,1,0,1,1,0,0,0,Scott John Will
+grown,long,8,2,0,0,0,0,1,1,1,0,0,0,Scott John Jack Rick Grace
+grown,long,8,3,0,0,0,0,0,1,0,0,0,0,Scott John Jack Rick Grace
+grown,long,9,0,0,0,0,0,0,0,1,0,0,0,Bob Ann
+grown,long,9,1,0,0,0,0,1,0,0,0,0,0,Bob Ann
+grown,long,9,2,0,0,0,0,0,0,0,0,0,0,Bob Ann
+grown,long,9,3,0,0,0,0,1,0,1,0,0,0,Bob Ann
+grown,long,10,0,0,0,0,0,0,0,0,0,0,0,Paul Steve
+grown,long,10,1,0,0,0,0,1,0,1,0,0,0,Paul Steve
+grown,long,10,2,0,0,0,0,0,0,1,0,0,0,Paul Steve
+grown,long,10,3,0,0,0,0,1,0,0,0,0,0,Paul Steve
+grown,long,11,0,0,0,0,0,0,0,1,0,0,0,Chris Dan
+grown,long,11,1,0,0,0,0,1,0,0,0,0,0,Chris Dan
+grown,long,11,2,0,0,0,0,0,0,0,0,0,0,Chris Dan
+grown,long,11,3,0,0,0,0,1,0,1,0,0,0,Chris Dan
+grown,long,12,0,0,0,0,0,0,1,0,0,0,0,Ann Eric Luke
+grown,long,12,1,0,0,0,0,1,1,1,0,0,0,Ann Eric Luke
+grown,long,12,2,0,1,0,1,0,1,1,0,0,0,Ann Eric Brad
+grown,long,12,3,1,1,1,1,1,1,0,0,0,0,Ann Eric Brad
+grown,long,13,0,0,0,0,0,1,0,1,0,0,0,Eric Matt
+grown,long,13,1,0,0,0,0,0,0,0,0,0,0,Eric Matt
+grown,long,13,2,1,1,1,1,1,1,0,0,0,0,Eric Matt Paul
+grown,long,13,3,0,1,0,1,0,1,1,0,0,0,Eric Matt Paul
+grown,long,14,0,1,1,1,1,1,1,0,0,0,0,Joe Tim Ron
+grown,long,14,1,0,1,0,1,0,1,1,0,0,0,Joe Tim Ron
+grown,long,14,2,0,0,0,0,1,0,1,0,0,0,Joe Tim
+grown,long,14,3,0,0,0,0,0,0,0,0,0,0,Joe Tim
+grown,long,15,0,0,1,0,1,0,1,1,0,0,0,Chris Will Matt
+grown,long,15,1,1,1,1,1,1,1,0,0,0,0,Chris Will Matt
+grown,long,15,2,0,0,0,0,0,1,0,0,0,0,Chris Will Mark
+grown,long,15,3,0,0,0,0,1,1,1,0,0,0,Chris Will Mark
+grown,long,16,0,0,0,0,0,0,0,0,0,0,0,Rose Anne
+grown,long,16,1,0,0,0,0,1,0,1,0,0,0,Rose Anne
+grown,long,16,2,0,0,0,0,0,0,1,0,0,0,Rose Anne
+grown,long,16,3,0,0,0,0,1,0,0,0,0,0,Rose Anne
+grown,long,17,0,0,1,0,1,0,1,1,0,0,0,Grace Peter Joe
+grown,long,17,1,1,1,1,1,1,1,0,0,0,0,Grace Peter Joe
+grown,long,17,2,0,0,0,0,0,1,0,0,0,0,Grace Peter Lisa Eric Mark
+grown,long,17,3,0,0,0,0,1,1,1,0,0,0,Grace Peter Lisa Eric Mark Mark Matt Carl Tim Amy
+grown,long,18,0,1,1,1,1,1,1,0,0,0,0,Tony Sam Lee
+grown,long,18,1,0,1,0,1,0,1,1,0,0,0,Tony Sam Lee
+grown,long,18,2,0,0,0,0,1,1,1,0,0,0,Tony Sam Kate
+grown,long,18,3,0,0,0,0,0,1,0,0,0,0,Tony Sam Kate
+grown,long,19,0,0,0,0,0,0,0,1,0,0,0,"Fred Brad
+
+ Lee Tony"
+grown,long,19,1,0,0,0,0,1,0,0,0,0,0,"Fred Brad
+
+ Lee Tony"
+grown,long,19,2,0,0,0,0,0,0,0,0,0,0,Fred Brad
+grown,long,19,3,0,0,0,0,1,0,1,0,0,0,Fred Brad
+grown,long,20,0,0,0,0,0,0,0,0,0,0,0,Luke Nick
+grown,long,20,1,0,0,0,0,1,0,1,0,0,0,Luke Nick
+grown,long,20,2,0,0,0,0,0,0,1,0,0,0,Luke Nick
+grown,long,20,3,0,0,0,0,1,0,0,0,0,0,Luke Nick
+grown,long,21,0,0,0,0,0,0,0,1,0,0,0,Rose Bill
+grown,long,21,1,0,0,0,0,1,0,0,0,0,0,Rose Bill
+grown,long,21,2,0,0,0,0,0,0,0,0,0,0,Rose Bill
+grown,long,21,3,0,0,0,0,1,0,1,0,0,0,Rose Bill
+grown,long,22,0,0,0,0,0,0,0,0,0,0,0,Eric Fred
+grown,long,22,1,0,0,0,0,1,0,1,0,0,0,Eric Fred
+grown,long,22,2,0,0,0,0,0,0,1,0,0,0,Eric Fred
+grown,long,22,3,0,0,0,0,1,0,0,0,0,0,Eric Fred
+grown,long,23,0,0,0,0,0,1,0,1,0,0,0,Grace Harry
+grown,long,23,1,0,0,0,0,0,0,0,0,0,0,Grace Harry
+grown,long,23,2,0,0,0,0,1,0,0,0,0,0,Grace Harry
+grown,long,23,3,0,0,0,0,0,0,1,0,0,0,Grace Harry
+grown,uniform8,0,0,0,0,0,0,1,0,1,0,0,0,Brad Mike
+grown,uniform8,0,1,0,0,0,0,0,0,1,0,0,0,Brad Mike
+grown,uniform8,1,0,0,0,0,0,1,1,1,0,0,0,Bob Scott Ann John Alex Mark Ron Tom James Dave Chris
+grown,uniform8,1,1,0,0,0,0,0,1,1,0,0,1,Bob Scott Ann John Alex Mark Ray Rose Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron Tom Ron
+grown,uniform8,2,0,0,0,0,0,0,0,1,0,0,0,Rose Rick
+grown,uniform8,2,1,0,0,0,0,1,0,1,0,0,0,Rose Rick
+grown,uniform8,3,0,0,0,0,0,0,1,1,0,0,0,Bill John Jim Anna Sam Dave Mark Scott Matt Steve Tim Mike Lee
+grown,uniform8,3,1,0,0,0,0,1,1,1,0,0,0,Bill John Jim Anna Sam Dave Mark Scott Matt Steve Tim Mike Lee
+grown,uniform8,4,0,0,0,0,0,1,1,1,0,0,0,Luke Tom Grace Lou Jane Rose Matt Sam Mark Chris Dave Lisa
+grown,uniform8,4,1,0,0,0,0,0,1,1,0,0,0,Luke Tom Grace Lou Jane Rose Matt Sam Mark Chris Dave Lisa
+grown,uniform8,5,0,0,0,0,0,1,0,1,0,0,0,"Dave Nick
+ Dave Nick
+ Kate Dan"
+grown,uniform8,5,1,0,0,0,0,0,0,1,0,0,0,"Dave Nick
+ Dave Nick
+ Kate Dan"
+grown,uniform8,6,0,0,0,0,0,1,0,1,0,0,0,Lee Jane
+grown,uniform8,6,1,0,0,0,0,0,0,1,0,0,0,Lee Jane
+grown,uniform8,7,0,0,0,0,0,1,0,1,0,0,0,Ann Brad
+grown,uniform8,7,1,0,0,0,0,0,0,1,0,0,0,Ann Brad
+grown,uniform8,8,0,0,0,0,0,1,0,1,0,0,0,Jack Tim
+grown,uniform8,8,1,0,0,0,0,0,0,1,0,0,0,Jack Tim
+grown,uniform8,9,0,0,0,0,0,1,0,1,0,0,0,Amy Alex
+grown,uniform8,9,1,0,0,0,0,0,0,1,0,0,0,Amy Alex
+grown,uniform8,10,0,0,0,0,0,0,1,1,0,0,0,Bill Frank Lee Ray Tom Anne Peter Rose Luke Eric Emma
+grown,uniform8,10,1,0,0,0,0,1,1,1,0,0,0,Bill Frank Lee Ray Tom Anne Peter Rose Luke Eric Emma
+grown,uniform8,11,0,0,0,0,0,1,1,1,0,0,0,Scott Adam Max Frank Ann Brad Mary Dan Tom Sam Rose
+grown,uniform8,11,1,0,0,0,0,0,1,1,0,0,0,Scott Adam Max Frank Ann Brad Mary Dan Tom Sam Rose
+grown,uniform8,12,0,0,0,0,0,0,0,1,0,0,0,Mark Paul
+grown,uniform8,12,1,0,0,0,0,1,0,1,0,0,0,Mark Paul
+grown,uniform8,13,0,0,0,0,0,0,0,1,0,0,1,Luke Will - Ray - David - Mary - Mary John - Bill Ray - Bill - Bill Ray - Luke Will - Ray - David - Mary - Mary John -
+grown,uniform8,13,1,0,0,0,0,1,0,1,0,0,1,Luke Will - Ray - David - Mary - Mary John - Bill Ray - Bill - Bill Ray - Luke Will - Ray - David - Mary - Mary John -
+grown,uniform8,14,0,0,0,0,0,0,1,1,0,0,0,Adam Carl Lee Bob
+grown,uniform8,14,1,0,0,0,0,1,1,1,0,0,0,Adam Carl Lee Bob Joe Anne Mark Ray Brad
+grown,uniform8,15,0,0,0,0,0,0,0,1,0,0,0,Luke John
+grown,uniform8,15,1,0,0,0,0,1,0,1,0,0,0,Luke John
+grown,uniform8,16,0,0,0,0,0,1,1,1,0,0,0,Harry Max Luke
+grown,uniform8,16,1,0,0,0,0,0,1,1,0,0,0,Harry Max Luke
+grown,uniform8,17,0,0,0,0,0,0,1,1,0,0,0,Dave David John Carol Eric Kate Tom Scott Mary Lisa
+grown,uniform8,17,1,0,0,0,0,1,1,1,0,0,0,Dave David John Carol Eric Kate Tom Scott Mary Lisa
+grown,uniform8,18,0,0,0,0,0,0,1,1,0,0,0,Tom Paul Tim Nick David Brad Luke
+grown,uniform8,18,1,0,0,0,0,1,1,1,0,0,0,Tom Paul Tim Nick David Brad Luke
+grown,uniform8,19,0,0,0,0,0,0,1,1,0,0,0,Tom Alice Rose
+grown,uniform8,19,1,0,0,0,0,1,1,1,0,0,0,Tom Alice Rose Carol
+grown,uniform8,20,0,0,0,0,0,1,1,1,0,0,0,Mary Harry Chris Luke Sarah
+grown,uniform8,20,1,0,0,0,0,0,1,1,0,0,0,Mary Harry Chris Luke Sarah
+grown,uniform8,21,0,0,0,0,0,1,0,1,0,0,0,"Ron Bill
+ Dan Alice"
+grown,uniform8,21,1,0,0,0,0,0,0,1,0,0,0,"Ron Bill
+ Dan Alice"
+grown,uniform8,22,0,0,0,0,0,1,1,1,0,0,0,Luke Peter Dan Mark Emma Tony Amy Ben David John Mary Joe Alex Scott Harry
+grown,uniform8,22,1,0,0,0,0,0,1,1,0,0,0,Luke Peter Dan Mark Emma Tony Amy Ben David John Mary Joe Alex Scott Harry
+grown,uniform8,23,0,0,0,0,0,0,1,1,0,0,0,Max Harry Dan Jane Brad Scott Adam Mark John Mary Luke Chris Frank Emma Bill Tom Grace Emma Bill Tom Grace Grace
+grown,uniform8,23,1,0,0,0,0,1,1,1,0,0,1,Max Harry Dan Jane Brad Scott Adam Mark John Mary Tim Scott Adam Mark Mark Dan Jane Brad Scott Adam Mark John Mary Tim Scott Adam Mark John Mary Tim Scott Adam
+grown,uniform8,24,0,0,0,0,0,1,1,1,0,0,0,Max Grace Ann
+grown,uniform8,24,1,0,0,0,0,0,1,1,0,0,0,Max Grace Ann
+grown,uniform8,25,0,0,0,0,0,0,0,1,0,0,0,Ann Max Emma
+grown,uniform8,25,1,0,0,0,0,1,0,1,0,0,0,Ann Max Emma
+grown,uniform8,26,0,0,0,0,0,1,0,1,0,0,0,Lisa Amy Rose
+grown,uniform8,26,1,0,0,0,0,0,0,1,0,0,0,Lisa Amy Rose
+grown,uniform8,27,0,0,0,0,0,1,0,1,0,0,0,Alice Fred
+grown,uniform8,27,1,0,0,0,0,0,0,1,0,0,0,Alice Fred
+grown,uniform8,28,0,0,0,0,0,1,1,1,0,0,0,Carl Amy Anne James Alice Frank Scott Jim
+grown,uniform8,28,1,0,0,0,0,0,1,1,0,0,0,Carl Amy Anne James Alice Frank Scott Jim
+grown,uniform8,29,0,1,1,1,1,1,1,1,1,0,0,Lou Anne Joe Alice Rick Ann Ben Harry Bill
+grown,uniform8,29,1,0,1,0,1,0,1,1,0,0,0,Lou Anne Joe Alice Rick Ann Ben Harry Bill
+grown,uniform8,30,0,1,1,1,1,1,1,1,1,0,0,Jack Steve Anne Dan Fred Carl Mark Alice Frank
+grown,uniform8,30,1,0,1,0,1,0,1,1,0,0,0,Jack Steve Anne Dan Fred Carl Mark Alice Frank
+grown,uniform8,31,0,0,0,0,0,0,0,1,0,0,0,Nick Tim - Tim - Jane Rose Fred David James Kate Dan
+grown,uniform8,31,1,0,0,0,0,1,0,1,0,0,0,Nick Tim - Tim - Jane Rose Fred David James Kate Dan
+grown,fresh,0,0,1,1,1,1,1,1,0,0,0,0,Sam Grace Ron
+grown,fresh,0,1,0,1,0,1,0,1,1,0,0,0,Sam Grace Ron
+grown,fresh,1,0,0,0,0,0,0,0,1,0,0,0,Lee Steve
+grown,fresh,1,1,0,0,0,0,1,0,0,0,0,0,Lee Steve
+grown,fresh,2,0,0,0,0,0,0,0,0,0,0,0,Sam Kate
+grown,fresh,2,1,0,0,0,0,1,0,1,0,0,0,Sam Kate
+grown,fresh,3,0,0,0,0,0,1,1,1,0,0,0,Mary Ron David Fred Bill Lou Rick
+grown,fresh,3,1,0,0,0,0,0,1,0,0,0,0,Mary Ron David Fred Bill Lou Rick
+grown,fresh,4,0,1,1,1,1,1,1,0,0,0,0,Grace Ben Nick
+grown,fresh,4,1,0,1,0,1,0,1,1,0,0,0,Grace Ben Nick
+grown,fresh,5,0,0,1,0,1,0,1,1,0,0,0,Joe Lisa Tony
+grown,fresh,5,1,1,1,1,1,1,1,0,0,0,0,Joe Lisa Tony
+grown,fresh,6,0,0,0,0,0,0,1,0,0,0,1,Tim Ann Adam Rick Alice Will Alex Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou Lou
+grown,fresh,6,1,0,0,0,0,1,1,1,0,0,0,Tim Ann Adam Rick Chris Kate
+grown,fresh,7,0,0,0,0,0,1,1,1,0,0,0,Fred Lee Brad Bob Tom Paul Alex Lou Mark Alice
+grown,fresh,7,1,0,0,0,0,0,1,0,0,0,0,Fred Lee Brad Bob Tom Paul Alex Lou Mark Alice
+grown,fresh,8,0,0,0,0,0,0,0,0,0,0,0,Ray Nick
+grown,fresh,8,1,0,0,0,0,1,0,1,0,0,0,Ray Nick
+grown,fresh,9,0,0,1,0,1,0,1,1,0,0,0,Rose Rick Emma
+grown,fresh,9,1,1,1,1,1,1,1,0,0,0,0,Rose Rick Emma
+grown,fresh,10,0,0,0,0,0,0,1,0,0,0,0,Mary Mark Brad
+grown,fresh,10,1,0,0,0,0,1,1,1,0,0,0,Mary Mark Brad
+grown,fresh,11,0,0,0,0,0,0,0,1,0,0,0,Peter Grace
+grown,fresh,11,1,0,0,0,0,1,0,0,0,0,0,Peter Grace
+grown,fresh,12,0,1,1,1,1,1,1,0,0,0,0,Jim Ben Tom
+grown,fresh,12,1,0,1,0,1,0,1,1,0,0,0,Jim Ben Tom
+grown,fresh,13,0,0,0,0,0,1,0,1,0,0,0,Anne Jack
+grown,fresh,13,1,0,0,0,0,0,0,0,0,0,0,Anne Jack
+grown,fresh,14,0,0,0,0,0,1,0,0,0,0,0,Emma Luke
+grown,fresh,14,1,0,0,0,0,0,0,1,0,0,0,Emma Luke
+grown,fresh,15,0,0,0,0,0,1,0,1,0,0,0,Chris Ron
+grown,fresh,15,1,0,0,0,0,0,0,0,0,0,0,Chris Ron
+grown,fresh,16,0,0,0,0,0,0,0,0,0,0,0,Mike Peter
+grown,fresh,16,1,0,0,0,0,1,0,1,0,0,0,Mike Peter
+grown,fresh,17,0,0,1,0,1,0,1,1,0,0,0,Grace Dave Brad
+grown,fresh,17,1,1,1,1,1,1,1,0,0,0,0,Grace Dave Brad
+grown,fresh,18,0,0,0,0,0,1,0,0,0,0,0,Fred Jane
+grown,fresh,18,1,0,0,0,0,0,0,1,0,0,0,Fred Jane
+grown,fresh,19,0,0,0,0,0,1,1,1,0,0,0,Fred Luke Bob Joe
+grown,fresh,19,1,0,0,0,0,0,1,0,0,0,0,Fred Luke Bob Joe
+grown,fresh,20,0,0,0,0,0,0,0,0,0,0,0,Amy Alice
+grown,fresh,20,1,0,0,0,0,1,0,1,0,0,0,Amy Alice
+grown,fresh,21,0,0,1,0,1,0,1,1,0,0,0,Steve Sam Dave
+grown,fresh,21,1,1,1,1,1,1,1,0,0,0,0,Steve Sam Dave
+grown,fresh,22,0,0,0,0,0,0,0,0,0,0,0,Dave Lou
+grown,fresh,22,1,0,0,0,0,1,0,1,0,0,0,Dave Lou
+grown,fresh,23,0,0,1,0,1,0,1,1,0,0,0,Rose Tom Ben
+grown,fresh,23,1,1,1,1,1,1,1,0,0,0,0,Rose Tom Ben
+grown,fresh,24,0,0,0,0,0,1,0,0,0,0,0,Luke Sam
+grown,fresh,24,1,0,0,0,0,0,0,1,0,0,0,Luke Sam
+grown,fresh,25,0,0,0,0,0,1,0,1,0,0,0,"Will Steve
+ Harry Lee Bill"
+grown,fresh,25,1,0,0,0,0,0,0,0,0,0,0,"Will Steve
+ Harry Lee Bill"
+grown,fresh,26,0,0,0,0,0,0,0,0,0,0,0,Sam Jane
+grown,fresh,26,1,0,0,0,0,1,0,1,0,0,0,Sam Jane
+grown,fresh,27,0,0,1,0,1,0,1,1,0,0,0,David Dave Adam
+grown,fresh,27,1,1,1,1,1,1,1,0,0,0,0,David Dave Adam
+grown,fresh,28,0,1,1,1,1,1,1,0,0,0,0,Kate Tony Mike
+grown,fresh,28,1,0,1,0,1,0,1,1,0,0,0,Kate Tony Mike
+grown,fresh,29,0,0,0,0,0,0,0,1,0,0,0,Tony Rose
+grown,fresh,29,1,0,0,0,0,1,0,0,0,0,0,Tony Rose
+grown,fresh,30,0,0,1,0,1,0,1,0,0,0,0,Will Paul Chris Eric Matt Jane Scott Max Fred
+grown,fresh,30,1,1,1,1,1,1,1,1,1,0,0,Will Paul Chris Eric Matt Jane Scott Max Fred
+grown,fresh,31,0,0,0,0,0,1,0,1,0,0,0,Luke Steve
+grown,fresh,31,1,0,0,0,0,0,0,0,0,0,0,Luke Steve
+halt,long,0,0,0,0,0,0,0,0,0,0,0,0,Alex Alice Carol Fred Tony Lee Dave Paul Will
+halt,long,0,1,0,0,0,0,1,0,1,0,0,0,Alex Alice Carol Fred Tony Lee Dave Paul Will
+halt,long,0,2,0,1,0,1,0,1,1,0,0,0,Alex Alice Rose
+halt,long,0,3,1,1,1,1,1,1,0,0,0,0,Alex Alice Rose
+halt,long,1,0,0,1,0,1,0,1,1,0,0,0,Matt Grace Nick
+halt,long,1,1,1,1,1,1,1,1,0,0,0,0,Matt Grace Nick
+halt,long,1,2,0,1,0,1,0,1,0,0,0,0,Matt Grace Amy Tony Frank Peter Brad Anne James
+halt,long,1,3,1,1,1,1,1,1,1,1,0,0,Matt Grace Amy Tony Frank Peter Brad Anne James
+halt,long,2,0,0,0,0,0,0,1,0,0,0,0,James Ben Joe Brad Dave Lee Mary Sarah Jane
+halt,long,2,1,0,0,0,0,1,1,1,0,0,0,James Ben Joe Brad Dave Lee Mary Sarah Jane
+halt,long,2,2,0,1,0,1,0,1,1,0,0,0,James Ben Ray
+halt,long,2,3,1,1,1,1,1,1,0,0,0,0,James Ben Ray
+halt,long,3,0,0,1,0,1,0,1,1,0,0,0,Bob Dave Paul
+halt,long,3,1,1,1,1,1,1,1,0,0,0,0,Bob Dave Paul
+halt,long,3,2,0,0,0,0,0,1,0,0,0,0,Bob Dave Anne Paul
+halt,long,3,3,0,0,0,0,1,1,1,0,0,0,Bob Dave Anne Paul
+halt,long,4,0,1,1,1,1,1,1,0,0,0,0,Anna Sam Jack
+halt,long,4,1,0,1,0,1,0,1,1,0,0,0,Anna Sam Jack
+halt,long,4,2,1,1,1,1,1,1,1,1,0,0,Anna Sam Steve Nick Alice Dave Mark Kate Carl
+halt,long,4,3,0,1,0,1,0,1,0,0,0,0,Anna Sam Steve Nick Alice Dave Mark Kate Carl
+halt,long,5,0,1,1,1,1,1,1,1,1,0,0,Alex James Fred Ron Alice Eric Rick Ray Sam
+halt,long,5,1,0,1,0,1,0,1,0,0,0,0,Alex James Fred Ron Alice Eric Rick Ray Sam
+halt,long,5,2,1,1,1,1,1,1,0,0,0,0,Alex James Carl
+halt,long,5,3,0,1,0,1,0,1,1,0,0,0,Alex James Carl
+halt,long,6,0,0,1,0,1,0,1,0,0,0,0,Joe Mark Lisa Anne Dan John Peter Matt Rose
+halt,long,6,1,1,1,1,1,1,1,1,1,0,0,Joe Mark Lisa Anne Dan John Peter Matt Rose
+halt,long,6,2,0,1,0,1,0,1,1,0,0,0,Joe Mark Sam
+halt,long,6,3,1,1,1,1,1,1,0,0,0,0,Joe Mark Sam
+halt,long,7,0,0,1,0,1,0,1,1,0,0,0,Will Rose Max
+halt,long,7,1,1,1,1,1,1,1,0,0,0,0,Will Rose Max
+halt,long,7,2,0,1,0,1,0,1,0,0,0,0,Will Rose John Lou Anne Mike Sam Nick Eric
+halt,long,7,3,1,1,1,1,1,1,1,1,0,0,Will Rose John Lou Anne Mike Sam Nick Eric
+halt,long,8,0,1,1,1,1,1,1,0,0,0,0,Scott John Will
+halt,long,8,1,0,1,0,1,0,1,1,0,0,0,Scott John Will
+halt,long,8,2,0,0,0,0,1,1,1,0,0,0,Scott John Jack Rick Dave Carl Grace
+halt,long,8,3,0,0,0,0,0,1,0,0,0,0,Scott John Jack Rick Dave Carl Grace
+halt,long,9,0,0,1,0,1,0,1,1,0,0,0,Bob Ann Alex
+halt,long,9,1,1,1,1,1,1,1,0,0,0,0,Bob Ann Alex
+halt,long,9,2,0,1,0,1,0,1,0,0,0,0,Bob Ann James Joe Carl Steve Peter Ron Nick
+halt,long,9,3,1,1,1,1,1,1,1,1,0,0,Bob Ann James Joe Carl Steve Peter Ron Nick
+halt,long,10,0,0,1,0,1,0,1,0,0,0,0,Paul Steve Jim Eric Ron Grace Tim Scott Ann
+halt,long,10,1,1,1,1,1,1,1,1,1,0,0,Paul Steve Jim Eric Ron Grace Tim Scott Ann
+halt,long,10,2,0,1,0,1,0,1,1,0,0,0,Paul Steve Nick
+halt,long,10,3,1,1,1,1,1,1,0,0,0,0,Paul Steve Nick
+halt,long,11,0,0,1,0,1,0,1,1,0,0,0,Chris Dan Carl
+halt,long,11,1,1,1,1,1,1,1,0,0,0,0,Chris Dan Carl
+halt,long,11,2,0,0,0,0,0,1,0,0,0,0,Chris Dan Emma Ray Jim Ann Tony Nick
+halt,long,11,3,0,0,0,0,1,1,1,0,0,0,Chris Dan Emma Ray Jim Ann Tony Nick
+halt,long,12,0,0,0,0,0,0,1,0,0,0,0,Ann Eric Luke Chris Lee
+halt,long,12,1,0,0,0,0,1,1,1,0,0,0,Ann Eric Luke Chris Lee
+halt,long,12,2,0,1,0,1,0,1,1,0,0,0,Ann Eric Brad
+halt,long,12,3,1,1,1,1,1,1,0,0,0,0,Ann Eric Brad
+halt,long,13,0,1,1,1,1,1,1,1,1,0,0,Eric Matt Fred Amy Harry Ron James Dave Rose
+halt,long,13,1,0,1,0,1,0,1,0,0,0,0,Eric Matt Fred Amy Harry Ron James Dave Rose
+halt,long,13,2,1,1,1,1,1,1,0,0,0,0,Eric Matt Paul
+halt,long,13,3,0,1,0,1,0,1,1,0,0,0,Eric Matt Paul
+halt,long,14,0,0,1,0,1,0,1,0,0,0,0,Anne Dave Harry David Bob Brad Frank Carl Grace
+halt,long,14,1,1,1,1,1,1,1,1,1,0,0,Anne Dave Harry David Bob Brad Frank Carl Grace
+halt,long,14,2,0,1,0,1,0,1,1,0,0,0,Anne Dave Ron
+halt,long,14,3,1,1,1,1,1,1,0,0,0,0,Anne Dave Ron
+halt,long,15,0,0,1,0,1,0,1,1,0,0,0,Chris Will Matt
+halt,long,15,1,1,1,1,1,1,1,0,0,0,0,Chris Will Matt
+halt,long,15,2,0,1,0,1,0,1,0,0,0,0,Chris Will Mark Harry Dan Joe Mike Eric John
+halt,long,15,3,1,1,1,1,1,1,1,1,0,0,Chris Will Mark Harry Dan Joe Mike Eric John
+halt,long,16,0,0,1,0,1,0,1,0,0,0,0,Rose Anne Sam Amy David Carl James Lee Rick
+halt,long,16,1,1,1,1,1,1,1,1,1,0,0,Rose Anne Sam Amy David Carl James Lee Rick
+halt,long,16,2,0,1,0,1,0,1,1,0,0,0,Rose Anne Tony
+halt,long,16,3,1,1,1,1,1,1,0,0,0,0,Rose Anne Tony
+halt,long,17,0,0,1,0,1,0,1,1,0,0,0,Grace Peter Joe
+halt,long,17,1,1,1,1,1,1,1,0,0,0,0,Grace Peter Joe
+halt,long,17,2,0,1,0,1,0,1,0,0,0,0,Grace Peter Lisa Eric Mark Matt Carl Tim Amy
+halt,long,17,3,1,1,1,1,1,1,1,1,0,0,Grace Peter Lisa Eric Mark Matt Carl Tim Amy
+halt,long,18,0,1,1,1,1,1,1,0,0,0,0,Tony Sam Lee
+halt,long,18,1,0,1,0,1,0,1,1,0,0,0,Tony Sam Lee
+halt,long,18,2,0,0,0,0,1,1,1,0,0,0,Tony Sam Kate Tim Will Lisa Carl Dan
+halt,long,18,3,0,0,0,0,0,1,0,0,0,0,Tony Sam Kate Tim Will Lisa Carl Dan
+halt,long,19,0,0,1,0,1,0,1,1,0,0,0,Fred Brad Frank
+halt,long,19,1,1,1,1,1,1,1,0,0,0,0,Fred Brad Frank
+halt,long,19,2,0,1,0,1,0,1,0,0,0,0,Fred Brad Tom Anna Bill Lisa David Jack Tim
+halt,long,19,3,1,1,1,1,1,1,1,1,0,0,Fred Brad Tom Anna Bill Lisa David Jack Tim
+halt,long,20,0,0,1,0,1,0,1,0,0,0,0,Luke Nick Brad Lee Max Steve Amy Harry James
+halt,long,20,1,1,1,1,1,1,1,1,1,0,0,Luke Nick Brad Lee Max Steve Amy Harry James
+halt,long,20,2,0,1,0,1,0,1,1,0,0,0,Luke Nick Grace
+halt,long,20,3,1,1,1,1,1,1,0,0,0,0,Luke Nick Grace
+halt,long,21,0,0,1,0,1,0,1,1,0,0,0,Rose Bill Lou
+halt,long,21,1,1,1,1,1,1,1,0,0,0,0,Rose Bill Lou
+halt,long,21,2,0,0,0,0,0,1,0,0,0,0,Rose Bill Max John Ray Lou
+halt,long,21,3,0,0,0,0,1,1,1,0,0,0,Rose Bill Max John Ray Lou
+halt,long,22,0,0,0,0,0,0,0,0,0,0,0,Eric Peter
+halt,long,22,1,0,0,0,0,1,0,1,0,0,0,Eric Peter
+halt,long,22,2,0,1,0,1,0,1,1,0,0,0,Eric Fred Peter
+halt,long,22,3,1,1,1,1,1,1,0,0,0,0,Eric Fred Peter
+halt,long,23,0,1,1,1,1,1,1,1,1,0,0,Grace Harry Sam Matt Ben Frank Jane Brad Ron
+halt,long,23,1,0,1,0,1,0,1,0,0,0,0,Grace Harry Sam Matt Ben Frank Jane Brad Ron
+halt,long,23,2,1,1,1,1,1,1,0,0,0,0,Grace Harry Steve
+halt,long,23,3,0,1,0,1,0,1,1,0,0,0,Grace Harry Steve
+halt,uniform8,0,0,0,1,0,1,0,1,1,0,0,0,Will Alex Tim Amy James Tom Bill Lisa Bob
+halt,uniform8,0,1,1,1,1,1,1,1,1,1,0,0,Will Alex Tim Amy James Tom Bill Lisa Bob
+halt,uniform8,1,0,1,1,1,1,1,1,1,1,0,0,Bob Scott Ann John Alex Mark Rick Ray Rose
+halt,uniform8,1,1,0,1,0,1,0,1,1,0,0,0,Bob Scott Ann John Alex Mark Rick Ray Rose
+halt,uniform8,2,0,0,0,0,0,0,1,1,0,0,0,Rose Rick Ann Ben Ron Scott
+halt,uniform8,2,1,0,0,0,0,1,1,1,0,0,0,Rose Rick Ann Ben Ron Scott
+halt,uniform8,3,0,0,0,0,0,0,1,1,0,0,0,Bill John Jim Anna Sam Dave Mark Lee
+halt,uniform8,3,1,0,0,0,0,1,1,1,0,0,0,Bill John Jim Anna Sam Dave Mark Lee
+halt,uniform8,4,0,1,1,1,1,1,1,1,1,0,0,Luke Tom Grace Lou Jane Rose Matt Joe Eric
+halt,uniform8,4,1,0,1,0,1,0,1,1,0,0,0,Luke Tom Grace Lou Jane Rose Matt Joe Eric
+halt,uniform8,5,0,1,1,1,1,1,1,1,1,0,0,Dave Nick Jane Jack Mike Sam Carl Harry Brad
+halt,uniform8,5,1,0,1,0,1,0,1,1,0,0,0,Dave Nick Jane Jack Mike Sam Carl Harry Brad
+halt,uniform8,6,0,1,1,1,1,1,1,1,1,0,0,Lee Jane Fred Bill Grace Mary Rick Anna Steve
+halt,uniform8,6,1,0,1,0,1,0,1,1,0,0,0,Lee Jane Fred Bill Grace Mary Rick Anna Steve
+halt,uniform8,7,0,0,0,0,0,1,0,1,0,0,0,Ann Brad Scott Fred Dave Bill Jack Jim
+halt,uniform8,7,1,0,0,0,0,0,0,1,0,0,0,Ann Brad Scott Fred Dave Bill Jack Jim
+halt,uniform8,8,0,1,1,1,1,1,1,1,1,0,0,Jack Tim Dan Grace Mark David Nick Luke James
+halt,uniform8,8,1,0,1,0,1,0,1,1,0,0,0,Jack Tim Dan Grace Mark David Nick Luke James
+halt,uniform8,9,0,1,1,1,1,1,1,1,1,0,0,Amy Alex Mary Ben Ron Harry Eric Lou Anna
+halt,uniform8,9,1,0,1,0,1,0,1,1,0,0,0,Amy Alex Mary Ben Ron Harry Eric Lou Anna
+halt,uniform8,10,0,0,0,0,0,0,1,1,0,0,0,Bill Frank Lee Emma
+halt,uniform8,10,1,0,0,0,0,1,1,1,0,0,0,Bill Frank Lee Emma
+halt,uniform8,11,0,1,1,1,1,1,1,1,1,0,0,Scott Adam Max Frank Ann Will Brad Mary Alice
+halt,uniform8,11,1,0,1,0,1,0,1,1,0,0,0,Scott Adam Max Frank Ann Will Brad Mary Alice
+halt,uniform8,12,0,0,1,0,1,0,1,1,0,0,0,Mark Paul Steve Mike Bob Matt Mary James Nick
+halt,uniform8,12,1,1,1,1,1,1,1,1,1,0,0,Mark Paul Steve Mike Bob Matt Mary James Nick
+halt,uniform8,13,0,0,0,0,0,1,0,1,0,0,0,Bill Ray
+halt,uniform8,13,1,0,1,0,1,0,1,1,0,0,0,Bill Ray Ben Ron Anne Anna James Peter Tim
+halt,uniform8,14,0,0,1,0,1,0,1,1,0,0,0,Adam Carl Lee Jack Joe Anne Mark Ray Brad
+halt,uniform8,14,1,1,1,1,1,1,1,1,1,0,0,Adam Carl Lee Jack Joe Anne Mark Ray Brad
+halt,uniform8,15,0,0,0,0,0,1,1,1,0,0,0,Will Lisa Peter Scott
+halt,uniform8,15,1,0,0,0,0,0,1,1,0,0,0,Will Lisa Peter Scott
+halt,uniform8,16,0,0,1,0,1,0,1,1,0,0,0,Bill Ben Rick Chris Tim Steve Sam Ann Mark
+halt,uniform8,16,1,1,1,1,1,1,1,1,1,0,0,Bill Ben Rick Chris Tim Steve Sam Ann Mark
+halt,uniform8,17,0,0,1,0,1,0,1,1,0,0,0,Dave David John Carl Eric Kate Tom Scott Mary
+halt,uniform8,17,1,1,1,1,1,1,1,1,1,0,0,Dave David John Carl Eric Kate Tom Scott Mary
+halt,uniform8,18,0,0,1,0,1,0,1,1,0,0,0,Tom Paul Tim Jim Joe Fred Frank Alice Harry
+halt,uniform8,18,1,0,0,0,0,1,1,1,0,0,0,Tom Paul Tim Nick David Brad Luke
+halt,uniform8,19,0,0,1,0,1,0,1,1,0,0,0,Tom Alice Rose Harry Emma Bill Scott Steve Mary
+halt,uniform8,19,1,1,1,1,1,1,1,1,1,0,0,Tom Alice Rose Harry Emma Bill Scott Steve Mary
+halt,uniform8,20,0,0,0,0,0,1,1,1,0,0,0,Mary Harry Chris Ray Mark Mike
+halt,uniform8,20,1,0,0,0,0,0,1,1,0,0,0,Mary Harry Chris Ray Mark Mike
+halt,uniform8,21,0,0,0,0,0,0,1,1,0,0,0,Dan Alice Jane Dave Nick
+halt,uniform8,21,1,0,1,0,1,0,1,1,0,0,0,Ron Bill Harry Amy Frank Brad Grace Tim John
+halt,uniform8,22,0,1,1,1,1,1,1,1,1,0,0,Luke Peter Dan Mark Emma Tony Amy Ben David
+halt,uniform8,22,1,0,1,0,1,0,1,1,0,0,0,Luke Peter Dan Mark Emma Tony Amy Ben David
+halt,uniform8,23,0,0,1,0,1,0,1,1,0,0,0,Max Harry Dan Jane Brad Will Scott Adam Mark
+halt,uniform8,23,1,1,1,1,1,1,1,1,1,0,0,Max Harry Dan Jane Brad Will Scott Adam Mark
+halt,uniform8,24,0,0,0,0,0,1,0,1,0,0,0,Max Grace
+halt,uniform8,24,1,0,0,0,0,0,0,1,0,0,0,Max Grace Anna Rick Kate Eric Luke
+halt,uniform8,25,0,0,0,0,0,0,1,1,0,0,0,Ann Alice Dave Sam Joe
+halt,uniform8,25,1,0,0,0,0,1,1,1,0,0,0,Ann Alice Dave Sam Joe
+halt,uniform8,26,0,0,1,0,1,0,1,1,0,0,0,Lee Kate Rose Bill Mary Carl Max Alice Emma
+halt,uniform8,26,1,1,1,1,1,1,1,1,1,0,0,Lee Kate Rose Bill Mary Carl Max Alice Emma
+halt,uniform8,27,0,0,0,0,0,1,1,1,0,0,0,Alice Fred Rick Chris Brad Ray
+halt,uniform8,27,1,0,0,0,0,0,1,1,0,0,0,Alice Fred Rick Chris Brad Ray
+halt,uniform8,28,0,1,1,1,1,1,1,1,1,0,0,Carl Amy Anne James Alice Frank Mark Scott Jim
+halt,uniform8,28,1,0,1,0,1,0,1,1,0,0,0,Carl Amy Anne James Alice Frank Mark Scott Jim
+halt,uniform8,29,0,1,1,1,1,1,1,1,1,0,0,Lou Anne Joe Alice Rick Ann Ben Harry Bill
+halt,uniform8,29,1,0,1,0,1,0,1,1,0,0,0,Lou Anne Joe Alice Rick Ann Ben Harry Bill
+halt,uniform8,30,0,0,1,0,1,0,1,1,0,0,0,Anna Lisa Scott Paul Luke Harry Brad Tom Nick
+halt,uniform8,30,1,1,1,1,1,1,1,1,1,0,0,Anna Lisa Scott Paul Luke Harry Brad Tom Nick
+halt,uniform8,31,0,1,1,1,1,1,1,1,1,0,0,Bill Emma Luke Amy Rick John Bob Peter Dave
+halt,uniform8,31,1,0,1,0,1,0,1,1,0,0,0,Bill Emma Luke Amy Rick John Bob Peter Dave
+halt,fresh,0,0,1,1,1,1,1,1,0,0,0,0,Sam Grace Ron
+halt,fresh,0,1,0,1,0,1,0,1,1,0,0,0,Sam Grace Ron
+halt,fresh,1,0,1,1,1,1,1,1,1,1,0,0,Chris Kate Tim Bob Alice Anne Will Lisa Scott
+halt,fresh,1,1,0,1,0,1,0,1,0,0,0,0,Chris Kate Tim Bob Alice Anne Will Lisa Scott
+halt,fresh,2,0,0,1,0,1,0,1,0,0,0,0,Sam Kate Matt Nick Tom Bill Mary Scott Eric
+halt,fresh,2,1,1,1,1,1,1,1,1,1,0,0,Sam Kate Matt Nick Tom Bill Mary Scott Eric
+halt,fresh,3,0,1,1,1,1,1,1,1,1,0,0,Mary Ron David Fred Bill Lou Peter Brad Dan
+halt,fresh,3,1,0,1,0,1,0,1,0,0,0,0,Mary Ron David Fred Bill Lou Peter Brad Dan
+halt,fresh,4,0,1,1,1,1,1,1,0,0,0,0,Grace Ben Nick
+halt,fresh,4,1,0,1,0,1,0,1,1,0,0,0,Grace Ben Nick
+halt,fresh,5,0,0,1,0,1,0,1,1,0,0,0,Joe Lisa Tony
+halt,fresh,5,1,1,1,1,1,1,1,0,0,0,0,Joe Lisa Tony
+halt,fresh,6,0,1,1,1,1,1,1,0,0,0,0,Max Chris Kate
+halt,fresh,6,1,0,1,0,1,0,1,1,0,0,0,Max Chris Kate
+halt,fresh,7,0,1,1,1,1,1,1,1,1,0,0,Fred Lee Brad Bob Tom Paul Alex Lou Mark
+halt,fresh,7,1,1,1,1,1,1,1,0,0,0,0,Max Rose Matt
+halt,fresh,8,0,0,0,0,0,0,1,0,0,0,0,Ray Nick Jane Jim Paul Bob Tony Frank
+halt,fresh,8,1,0,0,0,0,1,1,1,0,0,0,Ray Nick Jane Jim Paul Bob Tony Frank
+halt,fresh,9,0,0,1,0,1,0,1,1,0,0,0,Rose Rick Emma
+halt,fresh,9,1,1,1,1,1,1,1,0,0,0,0,Rose Rick Emma
+halt,fresh,10,0,0,1,0,1,0,1,0,0,0,0,Mary Mark Brad Peter Will Paul Bill Jane Anne
+halt,fresh,10,1,1,1,1,1,1,1,1,1,0,0,Mary Mark Brad Peter Will Paul Bill Jane Anne
+halt,fresh,11,0,0,1,0,1,0,1,1,0,0,0,Peter Grace Lee
+halt,fresh,11,1,1,1,1,1,1,1,0,0,0,0,Peter Grace Lee
+halt,fresh,12,0,1,1,1,1,1,1,0,0,0,0,Jim Ben Tom
+halt,fresh,12,1,0,1,0,1,0,1,1,0,0,0,Jim Ben Tom
+halt,fresh,13,0,1,1,1,1,1,1,1,1,0,0,Anne Jack Alex Adam Paul Tony Anna Eric Alice
+halt,fresh,13,1,0,1,0,1,0,1,0,0,0,0,Anne Jack Alex Adam Paul Tony Anna Eric Alice
+halt,fresh,14,0,1,1,1,1,1,1,0,0,0,0,Emma Luke Alice
+halt,fresh,14,1,0,1,0,1,0,1,1,0,0,0,Emma Luke Alice
+halt,fresh,15,0,1,1,1,1,1,1,1,1,0,0,Chris Ron Dan Ben Max Will Carl John Anna
+halt,fresh,15,1,0,1,0,1,0,1,0,0,0,0,Chris Ron Dan Ben Max Will Carl John Anna
+halt,fresh,16,0,0,1,0,1,0,1,0,0,0,0,Mike Peter Dave Rick Max Eric Will Nick Carl
+halt,fresh,16,1,1,1,1,1,1,1,1,1,0,0,Mike Peter Dave Rick Max Eric Will Nick Carl
+halt,fresh,17,0,0,1,0,1,0,1,1,0,0,0,Grace Dave Brad
+halt,fresh,17,1,1,1,1,1,1,1,0,0,0,0,Grace Dave Brad
+halt,fresh,18,0,0,1,0,1,0,1,0,0,0,0,Joe Lee Mark Tom Grace James Ron John Matt
+halt,fresh,18,1,1,1,1,1,1,1,1,1,0,0,Joe Lee Mark Tom Grace James Ron John Matt
+halt,fresh,19,0,1,1,1,1,1,1,1,1,0,0,Fred Luke Bob Carl Emma Peter James Dan Joe
+halt,fresh,19,1,0,1,0,1,0,1,0,0,0,0,Fred Luke Bob Carl Emma Peter James Dan Joe
+halt,fresh,20,0,0,1,0,1,0,1,0,0,0,0,Amy Alice Chris Mark Harry Mary Peter Dave Alex
+halt,fresh,20,1,1,1,1,1,1,1,1,1,0,0,Amy Alice Chris Mark Harry Mary Peter Dave Alex
+halt,fresh,21,0,1,1,1,1,1,1,1,1,0,0,Frank Luke Tim Anna Alex Tom Paul Lisa Fred
+halt,fresh,21,1,0,1,0,1,0,1,0,0,0,0,Frank Luke Tim Anna Alex Tom Paul Lisa Fred
+halt,fresh,22,0,0,1,0,1,0,1,0,0,0,0,Dave Lou Will Adam Tony Harry Ron Mary Chris
+halt,fresh,22,1,1,1,1,1,1,1,1,1,0,0,Dave Lou Will Adam Tony Harry Ron Mary Chris
+halt,fresh,23,0,0,1,0,1,0,1,1,0,0,0,Rose Tom Ben
+halt,fresh,23,1,1,1,1,1,1,1,0,0,0,0,Rose Tom Ben
+halt,fresh,24,0,1,1,1,1,1,1,0,0,0,0,Luke Sam Lee
+halt,fresh,24,1,0,1,0,1,0,1,1,0,0,0,Luke Sam Lee
+halt,fresh,25,0,1,1,1,1,1,1,1,1,0,0,Will Steve Rick Jack Tony Dan Anna Jim Rose
+halt,fresh,25,1,0,1,0,1,0,1,0,0,0,0,Will Steve Rick Jack Tony Dan Anna Jim Rose
+halt,fresh,26,0,0,1,0,1,0,1,0,0,0,0,Sam Jane Rick Eric Brad Tom Ben Lisa Anna
+halt,fresh,26,1,1,1,1,1,1,1,1,1,0,0,Sam Jane Rick Eric Brad Tom Ben Lisa Anna
+halt,fresh,27,0,1,1,1,1,1,1,1,1,0,0,Will Ann Ray Max Anna Luke Chris Mark Lee
+halt,fresh,27,1,0,1,0,1,0,1,0,0,0,0,Will Ann Ray Max Anna Luke Chris Mark Lee
+halt,fresh,28,0,0,1,0,1,0,1,0,0,0,0,Ann Anna Mark Adam Tim Nick Rick Eric Joe
+halt,fresh,28,1,1,1,1,1,1,1,1,1,0,0,Ann Anna Mark Adam Tim Nick Rick Eric Joe
+halt,fresh,29,0,0,1,0,1,0,1,1,0,0,0,Tony Rose Jane
+halt,fresh,29,1,1,1,1,1,1,1,0,0,0,0,Tony Rose Jane
+halt,fresh,30,0,0,1,0,1,0,1,0,0,0,0,Will Paul Chris Eric Matt Jane Scott Max Fred
+halt,fresh,30,1,1,1,1,1,1,1,1,1,0,0,Will Paul Chris Eric Matt Jane Scott Max Fred
+halt,fresh,31,0,1,1,1,1,1,1,1,1,0,0,Luke Steve Peter Grace Ray James Alex Kate Chris
+halt,fresh,31,1,0,1,0,1,0,1,0,0,0,0,Luke Steve Peter Grace Ray James Alex Kate Chris

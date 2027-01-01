@@ -1,0 +1,13 @@
+set,A,B,measure,graphs,gain,lo,hi
+long,halt,grown,full,24,0.2708333333333333,0.19791666666666666,0.34375
+long,halt,grown,walk,24,0.5416666666666666,0.3958333333333333,0.6875
+long,halt,grown,strict_full,24,0.2708333333333333,0.19791666666666666,0.34375
+long,halt,grown,strict_walk,24,0.5416666666666666,0.3958333333333333,0.6875
+fresh,halt,grown,full,32,0.328125,0.234375,0.421875
+fresh,halt,grown,walk,32,0.625,0.4375,0.78125
+fresh,halt,grown,strict_full,32,0.328125,0.234375,0.421875
+fresh,halt,grown,strict_walk,32,0.625,0.4375,0.78125
+uniform8,halt,grown,full,32,0.28125,0.1875,0.359375
+uniform8,halt,grown,walk,32,0.609375,0.4375,0.765625
+uniform8,halt,grown,strict_full,32,0.28125,0.1875,0.359375
+uniform8,halt,grown,strict_walk,32,0.609375,0.4375,0.765625
