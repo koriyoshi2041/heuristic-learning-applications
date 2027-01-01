@@ -1,0 +1,4 @@
+workload,groups,second_required,empty_second,fixed_turns,conditional_turns,saved_pct
+even,10000,915,9085,20000,10915,45.425
+odd,10000,788,9212,20000,10788,46.06
+shared,20000,1703,18297,40000,21703,45.7425
