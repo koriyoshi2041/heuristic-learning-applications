@@ -35,3 +35,9 @@ The offline check reads the included evaluation tables and recalculates the scor
 [原始资料与基准](https://predictioncenter.org/casp16/)
 
 ![Target-level scores / 分题成绩](scores.png)
+
+## Single-sequence comparison · 单序列对照
+
+In [scores.csv](tables/scores.csv), `one_m3` uses the [OFoldX port of AlphaFold2 model 3](https://huggingface.co/oteam/alphafold2-model-3/tree/890e83f7424049e20f320868b0bf16d6b399bd6e) with a single input sequence, no templates and three recycles. `max_budget` selects among ESMFold-family predictions by confidence with an extra run for low-confidence cases. On these nine historical development chains, mean whole-chain Cα-lDDT was 0.4450 for `one_m3` and 0.7316 for `max_budget`. The CASP competition entries had access to additional information.
+
+[得分表](tables/scores.csv)的`one_m3`使用[OFoldX移植的AlphaFold2模型3](https://huggingface.co/oteam/alphafold2-model-3/tree/890e83f7424049e20f320868b0bf16d6b399bd6e)，输入一条序列，使用零模板和三次回收。`max_budget`根据置信度从ESMFold系列预测中选取结果，遇到低置信度样本时加算一次。在九条历史开发链上，两者的整链平均Cα-lDDT分别为0.4450和0.7316。CASP参赛系统使用了额外信息。
