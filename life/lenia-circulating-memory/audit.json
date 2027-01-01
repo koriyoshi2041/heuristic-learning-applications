@@ -1,0 +1,134 @@
+[
+  {
+    "name": "log1",
+    "steps": 4852,
+    "wait": 3272,
+    "flipped": 0,
+    "tracks": 24,
+    "exchangeCopies": 0,
+    "memoryReads": 12288,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.73672539535768,
+    "latestWrite": 194,
+    "firstUse": 3366,
+    "contactRange": [
+      20,
+      33
+    ],
+    "readings": [
+      16,
+      15
+    ]
+  },
+  {
+    "name": "log2",
+    "steps": 8124,
+    "wait": 6544,
+    "flipped": 0,
+    "tracks": 24,
+    "exchangeCopies": 0,
+    "memoryReads": 18432,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.73672471501149,
+    "latestWrite": 194,
+    "firstUse": 6638,
+    "contactRange": [
+      20,
+      33
+    ],
+    "readings": [
+      16,
+      15
+    ]
+  },
+  {
+    "name": "log4",
+    "steps": 14668,
+    "wait": 13088,
+    "flipped": 0,
+    "tracks": 24,
+    "exchangeCopies": 0,
+    "memoryReads": 30720,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.73672431154992,
+    "latestWrite": 194,
+    "firstUse": 13182,
+    "contactRange": [
+      20,
+      33
+    ],
+    "readings": [
+      16,
+      15
+    ]
+  },
+  {
+    "name": "log8",
+    "steps": 27756,
+    "wait": 26176,
+    "flipped": 0,
+    "tracks": 24,
+    "exchangeCopies": 0,
+    "memoryReads": 55296,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.736724228644874,
+    "latestWrite": 194,
+    "firstUse": 26270,
+    "contactRange": [
+      20,
+      33
+    ],
+    "readings": [
+      16,
+      15
+    ]
+  },
+  {
+    "name": "swap2",
+    "steps": 8124,
+    "wait": 6544,
+    "flipped": 1,
+    "tracks": 24,
+    "exchangeCopies": 6,
+    "memoryReads": 18432,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.73672471501149,
+    "latestWrite": 194,
+    "firstUse": 6638,
+    "contactRange": [
+      20,
+      34
+    ],
+    "readings": [
+      15,
+      16
+    ]
+  },
+  {
+    "name": "invert2",
+    "steps": 8124,
+    "wait": 6544,
+    "flipped": 15,
+    "tracks": 24,
+    "exchangeCopies": 24,
+    "memoryReads": 18432,
+    "words": 256,
+    "errors": 0,
+    "margin": 28.73672471501149,
+    "latestWrite": 194,
+    "firstUse": 6638,
+    "contactRange": [
+      20,
+      34
+    ],
+    "readings": [
+      1,
+      2
+    ]
+  }
+]
