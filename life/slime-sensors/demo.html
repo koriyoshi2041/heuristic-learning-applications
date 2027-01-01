@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>195 pipes. Two gauges.</title>
+<style>
+:root{--paper:#faf7ed;--ink:#122f32;--teal:#006d5a;--muted:#49635f;--rule:#b4bfb5;--red:#c23c1f;--u:min(1vw,1.695vh,21px)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);display:grid;align-content:center;min-height:100svh;font:500 max(14px,1.13em)/1.3 "Avenir Next",Avenir,sans-serif}
+main{width:92em;font-size:var(--u);margin:1.8em auto 1.6em}
+h1,h2,p,figure{margin:0}
+header,nav,.row,footer,#strip,.controls,.lower,.segments,.pairbuttons{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1.4px solid var(--ink);padding-bottom:1.5em;gap:1.5em}
+h1{font:normal 5.02em/1.06 Georgia,serif;letter-spacing:-.052em}
+header p{font-size:1.33em;margin-top:.47em;color:var(--muted)}
+nav{gap:.63em}
+button,select{font:600 1.18em/1.1 "Avenir Next",Avenir,sans-serif;letter-spacing:-.012em;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:3em;padding:.87em 1.17em;white-space:nowrap;transition:none}
+button:hover,select:hover{background:#ece9dd}
+button:focus-visible,select:focus-visible,.tap:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button.primary{background:var(--red);border-color:var(--red);color:var(--paper)}
+button.primary:hover{background:#a72b12}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button.line{padding:.3em 0;border:0;border-radius:0;text-decoration:underline;text-underline-offset:4px;font-size:1.12em}
+.stage{display:grid;grid-template-columns:54em 34.5em;gap:3.5em;margin:1.8em 0 1.48em}
+#network{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+figure{display:flex;flex-direction:column;justify-content:space-between;gap:1.18em}
+.row{height:3em}
+#scenario{font-size:1.33em;letter-spacing:.015em;font-weight:600}
+.pairbuttons{gap:.6em}
+.pairbuttons button{padding:.55em 1em;font-size:1.08em}
+.pairbuttons button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#truth{font-family:Georgia,serif;font-size:1.83em;letter-spacing:-.03em}
+#truth b{font-weight:normal;color:var(--teal)}
+.segments{border:1px solid var(--rule);border-radius:3em;padding:.15em;gap:.1em;width:100%}
+.segments button{font-size:1.1em;padding:.61em .64em;flex:1;border-color:transparent}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:.9em;min-width:0}
+#choose{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:1em}
+#choose[hidden]{display:none}
+#choose label{display:flex;align-items:center;justify-content:center;gap:.5em;font-size:1.13em;flex:1}
+select{padding:.38em .7em;font-size:1em}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:.84em;text-align:center}
+.dial{display:block;width:100%;overflow:visible}
+.dial text{fill:var(--muted);font:500 15px "Avenir Next",Avenir,sans-serif}
+.dial .needle{stroke:var(--red);fill:var(--red)}
+.reading{font:normal 2.55em/1.1 Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.sensor{display:flex;gap:.5em;align-items:center;justify-content:center;font-size:1.12em;color:var(--muted);margin-top:.52em}
+.tag{display:inline-grid;place-items:center;color:var(--paper);background:var(--teal);width:1.6em;height:1.6em;border-radius:50%;font-size:.92em;font-weight:700}
+#panel{padding-top:1.13em;border-top:1px solid var(--rule)}
+#status{font:normal 2.54em/1.08 Georgia,serif;letter-spacing:-.035em}
+#status.yes{color:var(--teal)}
+#status.maybe{color:var(--red)}
+#fits{margin:.53em 0 .68em;color:var(--muted);font-size:1.23em}
+#dots{display:block;width:100%;height:auto}
+#strip{gap:.6em;padding-top:.85em;font-size:1.08em}
+#score{font-weight:700;color:var(--teal)}
+#score.warn{color:var(--red)}
+footer{border-top:1px solid var(--ink);padding-top:1.1em;gap:1em}
+footer p{font-size:1.17em;color:var(--muted)}
+footer strong{color:var(--ink);font-weight:600}
+.tap{cursor:pointer}
+.tap:hover .cap{stroke:var(--red);stroke-width:6}
+dialog{color:var(--ink);background:var(--paper);width:min(640px,94vw);border:1px solid var(--ink);padding:clamp(18px,4vw,38px);font-size:16px;line-height:1.5}
+dialog::backdrop{background:#122e31a6}
+dialog h2{font:normal 2.1rem/1.12 Georgia,serif;letter-spacing:-.035em}
+dialog p{margin:1em 0}dialog button{font-size:1em}
+@media(max-aspect-ratio: 6/5),(max-width:780px){
+ :root{--u:min(1.56vw,12.5px)}
+ main{width:min(91vw,60em);margin:2.2em auto}
+ header{align-items:start;flex-direction:column;gap:2.1em;padding-bottom:1.9em}
+ h1{font-size:5.5em}header p{font-size:2.1em;margin-top:.5em}
+ nav{gap:1em}nav button{font-size:1.94em;padding:.78em 1.15em}
+ .stage{grid-template-columns:100%;gap:2.4em;margin:1.8em 0 1.7em}
+ .row{height:4.85em}#scenario{font-size:1.83em}#truth{font-size:2.48em}
+ .pairbuttons button{font-size:1.67em;padding:.62em .9em}
+ aside{gap:1.7em}.segments button{font-size:1.95em;padding:.69em .54em}
+ #choose label{font-size:1.9em}.gauges{width:87%;margin:auto}
+ .reading{font-size:3.62em}.sensor{font-size:1.89em}
+ #panel{padding-top:1.7em}#status{font-size:4.1em}#fits{font-size:2.05em}
+ #strip{font-size:1.8em}
+ footer{align-items:start;flex-wrap:wrap;padding-top:1.4em}
+ footer p,footer button.line{font-size:1.92em}
+}
+@media(max-width:360px){.pairbuttons button{font-size:1.8em}}
+#trace{border:0;padding:.35em 0;display:flex;align-items:center;gap:.5em;font-size:1em;border-radius:0;background:none;color:var(--ink)}
+#trace .tracekey{display:inline-block;width:1.85em;border-top:.24em dotted var(--muted)}
+#trace[aria-pressed=true] .tracekey{border-color:var(--red)}
+#trace[aria-pressed=true] #truth b{color:var(--red)}
+#trace:hover #truth{text-decoration:underline;text-underline-offset:3px}
+.freeze *{transition:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+ <header>
+  <div><h1>195 pipes. Two gauges.</h1><p>Can two readings reveal a shortcut through the maze?</p></div>
+  <nav><button id="both" class="primary">Open both walls</button><button id="next">Next pair</button><button id="reset">Reset</button></nav>
+ </header>
+ <div class="stage">
+  <figure>
+   <div class="row">
+    <span id="scenario"></span>
+    <div class="pairbuttons"><button id="first" aria-pressed="false">Wall 1</button><button id="second" aria-pressed="false">Wall 2</button></div>
+    <button id="trace" title="Show or hide the shortest route" aria-label="Trace the shortest route" aria-pressed="false"><i class="tracekey"></i><span id="truth"></span></button>
+   </div>
+   <svg id="network" viewBox="0 0 1088 704" role="group" aria-label="A slime mold flow network. Select either numbered wall to toggle it."></svg>
+  </figure>
+  <aside aria-label="Gauge readings and inference">
+   <div class="segments" role="group" aria-label="Choose sensor placement">
+    <button id="optimal" aria-pressed="true">Calibrated</button>
+    <button id="busy" aria-pressed="false">High flow</button>
+    <button id="custom" aria-pressed="false">Pick your own</button>
+   </div>
+   <div id="choose" hidden><label>A<select id="gA" aria-label="Gauge A pipe"></select></label><label>B<select id="gB" aria-label="Gauge B pipe"></select></label></div>
+   <div class="gauges">
+    <div><svg id="dialA" class="dial" viewBox="0 0 250 152" aria-hidden="true"></svg><p id="readA" class="reading"></p><div class="sensor"><span class="tag">A</span><span id="nameA"></span></div></div>
+    <div><svg id="dialB" class="dial" viewBox="0 0 250 152" aria-hidden="true"></svg><p id="readB" class="reading"></p><div class="sensor"><span class="tag">B</span><span id="nameB"></span></div></div>
+   </div>
+   <div id="panel" aria-live="polite"><h2 id="status"></h2><p id="fits"></p>
+    <svg id="dots" viewBox="0 0 534 59" aria-hidden="true"></svg>
+    <div id="strip"><span>Shortcuts detected reliably</span><span id="score"></span></div>
+   </div>
+  </aside>
+ </div>
+ <footer>
+  <p><strong>Only 6 of 210 pairs</strong> catch all five shortcuts. All 21 candidate pipes start at full flow.</p>
+  <button id="help" class="line">How it works</button>
+ </footer>
+</main>
+<dialog id="notes">
+ <h2>Why placement matters</h2>
+ <p>Each numbered pair of walls hides a shortcut. Either wall on its own leaves the shortest route unchanged. Open both to see the effect, then move the gauges while keeping the maze exactly the same.</p>
+ <p>The 21 busiest pipes all carry the full inflow before the walls open. That gives 210 ways to place two gauges. “Calibrated” is one of the six pairs that detect every featured shortcut. “High flow” is one of the other pairs tied for maximum initial flow. Try any pair using the two menus.</p>
+ <p>Each reading comes from the simulated steady flow immediately after the walls change. The needles show each flow as a percentage of total inflow. The red dotted line traces the shortest route, and the green lines show actual flow. The detector compares just two signed readings with a catalog of 321 layouts, allowing a meter error of ±0.1 percentage points. Every dot represents a layout. Dark dots still fit the readings.</p>
+ <p>The catalog covers no change, one opening, or two openings at a shared junction. The detector signals a shortcut only when every compatible layout shortens the trip. A separate search checks the shortest distance. Click the step count to toggle its dotted route. The score checks each shortcut against all 268 layouts that save no steps, including the worst allowed meter errors.</p>
+ <p>This is a mathematical simulation of an adaptive slime mold network. The maze, pipe conductances and inflow are known during calibration. Thicker lines carry more flow. The resting network keeps a small share of conductance in quiet pipes.</p>
+ <form method="dialog"><button class="primary">Back to the maze</button></form>
+</dialog>
+<script>
+'use strict';
+const W=17,H=11,extra=.079;
+
+const N=W*H,A=Math.floor(H/2)*W,B=A+W-1,MIN=.00015;
+const abs=Math.abs,min=Math.min,max=Math.max;
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296}
+function dsu(){
+ let f=Int16Array.from({length:N},(_,i)=>i);
+ function root(a){while(a!==f[a]){f[a]=f[f[a]];a=f[a]}return a}
+ function join(a,b){let x=root(a),y=root(b);if(x===y)return false; f[x]=y;return true}
+ return {root,join}
+}
+class Network{
+ constructor(seed){
+  this.seed=seed;let random=rng(seed);this.edges=[];this.adj=Array.from({length:N},()=>[]);
+  for(let i=0;i<N;i++)for(let step of [1,W]){
+   if((step===1&&i%W===W-1)||i+step>=N)continue;
+   let e={a:i,b:i+step,id:this.edges.length,r:random(),d0:.74+.26*random()};
+   this.edges.push(e);this.adj[i].push(e);this.adj[i+step].push(e)
+  }
+  let f=dsu();for(let e of [...this.edges].sort((a,b)=>a.r-b.r)){e.initial=e.open=f.join(e.a,e.b)||random()<extra}
+  this.M=new Float64Array(N*(W+1));this.p=new Float64Array(N);
+  this.reset()
+ }
+ reset(){
+  for(let e of this.edges){e.d=e.open?e.d0:0;e.q=0}
+  this.prepare()
+ }
+ prepare(){
+  this.live=this.edges.filter(e=>e.open);
+  let f=dsu();for(let e of this.live)f.join(e.a,e.b);
+  this.connected=f.root(A)===f.root(B);
+  this.pins=Array.from({length:N},(_,i)=>i).filter(i=>f.root(i)===i);
+  this.round=0;this.solve()
+ }
+ // A grounded symmetric band matrix, solved by Cholesky factorization.
+ solve(){
+  let m=this.M,p=this.p,S=W+1;
+  p.fill(0);m.fill(0);
+  if(!this.connected){for(let e of this.live)e.q=0;this.path=[];this.err=0;return}
+  p[A]=1;p[B]=-1;
+  for(let e of this.live){let a=e.a,b=e.b;m[a*S]+=e.d;m[b*S]+=e.d;m[b*S+b-a]=-e.d}
+  for(let i of this.pins)m[i*S]+=1;
+  for(let i=0;i<N;i++){
+   let row=i*S,lo=max(0,i-W);
+   for(let j=lo;j<=i;j++){
+    let v=m[row+i-j],jr=j*S;
+    for(let k=lo;k<j;k++)v-=m[row+i-k]*m[jr+j-k];
+    if(i===j){m[row]=Math.sqrt(v);p[i]/=m[row]}
+    else{let l=v/m[jr];m[row+i-j]=l;p[i]-=l*p[j]}
+   }
+  }
+  for(let i=N-1;i>=0;i--){
+   for(let j=i+1;j<=min(i+W,N-1);j++)p[i]-=m[j*S+j-i]*p[j];
+   p[i]/=m[i*S]
+  }
+  this.err=0;
+  for(let e of this.live){e.q=e.d*(p[e.a]-p[e.b]);this.err=max(this.err,abs(max(MIN,abs(e.q))-e.d))}
+  let path=[],i=A;
+  while(i!==B&&path.length<N){
+   let best=null,q=1e-11;
+   for(let e of this.adj[i])if(e.open){let out=e.a===i?e.q:-e.q;if(out>q){q=out;best=e}}
+   if(!best)break;path.push(best);i=best.a+best.b-i;
+  }
+  this.path=i===B?path:[]
+ }
+ step(){
+  for(let e of this.live)e.d=max(MIN,e.d+.26*(abs(e.q)-e.d));
+  this.solve();this.round++
+ }
+ change(e,open){
+  e.open=open;e.q=0;e.d=open ? .11 : 0;this.prepare()
+ }
+ cuttable(){
+  let a=this.path;
+  for(let k=0;k<a.length;k++){
+   let i=Math.floor(a.length/2)+(k%2?-(k+1)/2:k/2);
+   if(i<0||i>=a.length)continue;
+   let edge=a[i],f=dsu();for(let e of this.live)if(e!==edge)f.join(e.a,e.b);
+   if(f.root(A)===f.root(B))return edge
+  }return null
+ }
+}
+// Read-only reference. Never called by the flow solver or the drawing functions.
+function bfs(net){
+ let distance=new Int16Array(N);distance.fill(-1);distance[A]=0;
+ let list=[A];for(let i=0;i<list.length;i++){let x=list[i];if(x===B)return distance[x];
+  for(let e of net.adj[x])if(e.open){let y=e.a+e.b-x;if(distance[y]<0){distance[y]=distance[x]+1;list.push(y)}}}
+ return -1
+}
+
+const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const ink='#122f32',teal='#006d5a',red='#c23c1f',paper='#faf7ed',muted='#597669',tau=2*Math.PI;
+function svg(name,attrs,parent,text){
+ const e=document.createElementNS(ns,name);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e
+}
+const n=new Network(10101),eps=.001;
+const steps=120+Math.floor(81*rng(10101*41701)());
+for(let j=0;j<steps;j++)n.step();
+const pipes=n.live.slice(),walls=n.edges.filter(e=>!e.open);
+const total=pipes.reduce((v,e)=>v+e.d,0),raised=pipes.reduce((v,e)=>v+max(.02,e.d),0);
+for(const e of pipes)e.d=max(.02,e.d)*total/raised;
+n.solve();
+const base=bfs(n),original=n.edges.map(e=>e.q),busyIDs=pipes.filter(e=>abs(abs(e.q)-1)<1e-9).map(e=>e.id);
+const pairs=[],catalog=[],single={},pairkey=ids=>ids.slice().sort((i,j)=>i-j).join(',');
+const dict=new Map();
+function calibrate(list){
+ for(const e of list){e.open=true;e.d=.11}
+ n.prepare();
+ const door=list.map(e=>e.id),len=bfs(n),short=len<base;
+ const rec={door,len,short,flow:n.edges.map(e=>e.q)};
+ catalog.push(rec);dict.set(pairkey(door),rec);
+ if(list.length===1)single[door[0]]=short;
+ if(short&&list.length===2&&door.every(i=>!single[i]))pairs.push(door);
+ for(const e of list){e.open=false;e.d=0;e.q=0}
+}
+calibrate([]);
+for(const e of walls)calibrate([e]);
+for(const group of n.adj){
+ const w=group.filter(e=>!e.open);
+ for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++)calibrate([w[i],w[j]])
+}
+const neutral=catalog.filter(x=>!x.short),fast=[126,123];
+const ideal=[231,277];
+// Use the same model outputs as the numerical benchmark, with no state-dependent sensor selection.
+function classify(ids,reading){
+ const fits=catalog.filter(c=>ids.every((id,j)=>abs(c.flow[id]-reading[j])<=eps+1e-9));
+ const yes=fits.filter(c=>c.short).length;
+ return {fits,verdict:yes===0?'no':yes===fits.length?'yes':'maybe'}
+}
+function robust(ids){return pairs.filter(pair=>{
+ const t=dict.get(pairkey(pair));return neutral.every(v=>ids.some(id=>abs(t.flow[id]-v.flow[id])>2*eps+1e-9))
+}).length}
+let combos=0,wins=0;
+for(let k=0;k<busyIDs.length;k++)for(let j=k+1;j<busyIDs.length;j++){combos++;if(robust([busyIDs[k],busyIDs[j]])===5)wins++}
+if(!fast.every(i=>busyIDs.includes(i))||wins!==6||combos!==210||catalog.length!==321||neutral.length!==268||pairs.length!==5||pipes.length!==195||robust(ideal)!==5)throw Error('calibration error');
+const map=$('network'),X=i=>32+64*(i%W),Y=i=>32+64*Math.floor(i/W);
+const pipeGroup=svg('g',{'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},map);
+const wallGroup=svg('g',{'stroke-linecap':'square',stroke:ink,'stroke-width':4.7},map);
+const traceGroup=svg('g',{fill:'none','pointer-events':'none'},map);
+const traceBackground=svg('path',{stroke:paper,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},traceGroup);
+const traceLine=svg('path',{stroke:red,'stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':'3 11'},traceGroup);
+let traced=null;
+function showRoute(){
+ const active=traced??(mask===3);
+ $('trace').setAttribute('aria-pressed',String(active));
+ traceGroup.style.display=active?'':'none';
+ if(!active)return;
+ const ids=new Set(datum.door),prev=new Int16Array(N);prev.fill(-1);prev[A]=A;
+ const bfsQueue=[A];
+ for(let i=0;i<bfsQueue.length;i++){
+  let u=bfsQueue[i];if(u===B)break;
+  for(const e of n.adj[u])if(e.initial||ids.has(e.id)){
+   const v=e.a+e.b-u;if(prev[v]>=0)continue;
+   prev[v]=u;bfsQueue.push(v)
+  }
+ }
+ const route=[B];while(route[route.length-1]!==A){if(route.length>N)throw Error('route');route.push(prev[route[route.length-1]])}
+ if(route.length-1!==datum.len)throw Error('route mismatch');
+ const d=route.reverse().map((i,j)=>(j?'L':'M')+X(i)+','+Y(i)).join(' ');
+ traceBackground.setAttribute('d',d);traceLine.setAttribute('d',d)
+}
+const flagGroup=svg('g',{},map),gaugeGroup=svg('g',{},map),doorGroup=svg('g',{},map);
+const visual=[],r=rng(32012);
+svg('rect',{x:0,y:0,width:1088,height:704,fill:'none','stroke-width':6},wallGroup);
+for(const e of n.edges){
+ let x=X(e.a),y=Y(e.a),u=X(e.b),v=Y(e.b),cx=(x+u)/2,cy=(y+v)/2,dx=+(u>x),dy=1-dx;
+ let path='M'+x+','+y,off=(r()-.5)*16,phase=r()*tau;
+ for(let j=1;j<=16;j++){
+  let d=(off+Math.sin(phase+j*.6)*3+(r()-.5)*3.5)*Math.sin(j*Math.PI/16);
+  path+='L'+(x+j*4*dx+d*dy).toFixed(1)+','+(y+j*4*dy-d*dx).toFixed(1)
+ }
+ const tube=svg('path',{d:path},pipeGroup);
+ const glow=svg('path',{d:path,stroke:'#fff7cb','stroke-width':3.8,'stroke-dasharray':'3 36'},pipeGroup);
+ const wall=!e.initial?svg('line',{x1:cx-dy*32,y1:cy-dx*32,x2:cx+dy*32,y2:cy+dx*32},wallGroup):null;
+ visual.push({e,cx,cy,dx,dy,tube,glow,wall,phase:30*r()})
+}
+for(const i of [A,B]){
+ svg('circle',{cx:X(i),cy:Y(i),r:21,fill:paper},flagGroup);
+ svg('circle',{cx:X(i),cy:Y(i),r:17,fill:ink},flagGroup);
+ svg('path',{d:'M'+(X(i)-8)+' '+Y(i)+'h16m-6 -6l6 6-6 6',fill:'none',stroke:paper,'stroke-width':3.7,'stroke-linecap':'round','stroke-linejoin':'round'},flagGroup)
+}
+const keys=['A','B'],needles=[],dots=[];
+for(let i=0;i<321;i++)dots.push(svg('circle',{cx:3+(i%54)*9.95,cy:3+Math.floor(i/54)*10.5,r:3,fill:'#d6d9ce'},$('dots')));
+function gauge(key){
+ const d=$('dial'+key),point=(a,r)=>[125-r*Math.cos(a),127-r*Math.sin(a)];
+ svg('path',{d:'M15 127 A110 110 0 0 1 235 127',stroke:ink,'stroke-width':2.2,fill:'none'},d);
+ for(let j=0;j<=40;j++){
+  const angle=Math.PI*j/40,[x,y]=point(angle,109),[u,v]=point(angle,j%10===0?94:j%2?104:100);
+  svg('line',{x1:x,y1:y,x2:u,y2:v,stroke:ink,'stroke-width':j%10===0?2.5:1.25},d);
+  if(j%10===0){
+   const [a,b]=point(angle,77);
+   svg('text',{x:a,y:b+(j===0||j===40?20:5),'text-anchor':'middle'},d,80+j/2)
+  }
+ }
+ const p=svg('g',{},d);
+ svg('path',{d:'M23 127L126 124.4L143 125.2L143 128.8L126 129.6Z',fill:red},p);
+ svg('circle',{cx:125,cy:127,r:8.1,fill:ink},d);
+ svg('circle',{cx:125,cy:127,r:3.5,fill:paper},d);
+ needles.push(p);
+ for(const id of busyIDs){const o=document.createElement('option');o.value=id;o.textContent='Pipe '+id;$('g'+key).append(o)}
+}
+keys.forEach(gauge);
+let index=0,mask=0,mode='optimal',sensors=ideal.slice(),custom=ideal.slice(),answer,datum=catalog[0],before=datum,transition=0;
+let selected=[1,1],former=[1,1],lasttime=0,clock=0;
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let film=null;
+function clamp01(v){return max(0,min(1,v))}
+function decorate(){
+ gaugeGroup.replaceChildren();
+ sensors.forEach((id,k)=>{
+  const {cx,cy}=visual[id],g=svg('g',{transform:'translate('+cx+' '+cy+')'},gaugeGroup);
+  svg('circle',{r:21,stroke:paper,'stroke-width':4,fill:teal},g);
+  svg('text',{x:0,y:8,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:paper},g,keys[k]);
+  svg('title',{},g,'Gauge '+keys[k]+' · Pipe '+id)
+ });
+ doorGroup.replaceChildren();
+ pairs[index].forEach((id,k)=>{
+  const v=visual[id],{cx,cy}=v,opened=!!(mask&(1<<k));
+  const g=svg('g',{class:'tap',role:'button',tabindex:0,transform:'translate('+cx+' '+cy+')','aria-pressed':opened,'aria-label':'Toggle wall '+(k+1)},doorGroup);
+  svg('circle',{r:25,fill:paper,opacity:.95},g);
+  svg('circle',{r:20,class:'cap',fill:opened?paper:red,stroke:red,'stroke-width':opened?3.7:1},g);
+  svg('text',{y:8.5,'text-anchor':'middle','font-family':'Georgia,serif','font-size':26,'font-weight':700,fill:opened?red:paper},g,k+1);
+  if(opened)svg('path',{d:'M-6 14h12',stroke:red,'stroke-width':3},g);
+  const act=()=>change(index,mask^(1<<k),mode);
+  g.addEventListener('click',act);
+  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();act();doorGroup.children[k].focus()}})
+ })
+}
+function setValue(k,v){
+ const percent=100*abs(v);
+ needles[k].setAttribute('transform','rotate('+(180*clamp01((percent-80)/20))+' 125 127)');
+ const text=percent.toFixed(2)+'%';if($('read'+keys[k]).textContent!==text)$('read'+keys[k]).textContent=text
+}
+function render(time,blend){
+ const q=1-Math.pow(1-blend,3);
+ for(const v of visual){
+  const i=v.e.id,f=datum.flow[i]*q+before.flow[i]*(1-q),z=Math.sqrt(abs(f)),open=v.e.initial||datum.door.includes(i);
+  if(v.wall)v.wall.style.display=open?'none':'';
+  v.tube.style.display=open?'':'none';
+  if(open){
+   const alpha=clamp01(z*1.55);
+   v.tube.setAttribute('stroke',z>.03?teal:'#8da9a0');
+   v.tube.setAttribute('stroke-opacity',.26+.74*alpha);
+   v.tube.setAttribute('stroke-width',2.7+11.7*z)
+  }
+  v.glow.style.display=open&&z>.13?'':'none';
+  if(open&&z>.13){
+   v.glow.setAttribute('stroke-width',max(1.5,z*3.7));
+   v.glow.setAttribute('stroke-dashoffset',(v.phase-Math.sign(f)*(44+34*z)*time).toFixed(2))
+  }
+ }
+ for(let k=0;k<2;k++)setValue(k,former[k]*(1-q)+selected[k]*q)
+}
+function sync(){
+ $('scenario').textContent='Pair '+(index+1)+' / 5';
+ $('truth').innerHTML=datum.len===base?base+' steps':base+' → <b>'+datum.len+'</b> steps';
+ $('both').textContent=mask===3?'Close both walls':'Open both walls';
+ ['first','second'].forEach((id,k)=>$(id).setAttribute('aria-pressed',String(Boolean(mask&(1<<k)))));
+ for(const k of ['optimal','busy','custom'])$(k).setAttribute('aria-pressed',String(k===mode));
+ $('choose').hidden=mode!=='custom';
+ keys.forEach((key,k)=>{
+  const menu=$('g'+key);menu.value=sensors[k];
+  for(const option of menu.options)option.disabled=+option.value===sensors[1-k];
+  $('name'+key).textContent='Pipe '+sensors[k]
+ });
+ const potential=new Set(answer.fits);
+ const status=mask===0?'Waiting for a change.':answer.verdict==='yes'?'Shortcut detected.':answer.verdict==='no'?'No shortcut.':'Still ambiguous.';
+ $('status').textContent=status;$('status').className=mask===0?'':answer.verdict;
+ const count=potential.size;
+ $('fits').textContent=count===1?'Only 1 of 321 layouts fits these readings.':count+' of 321 layouts fit these readings.';
+ for(let j=0;j<dots.length;j++)dots[j].setAttribute('fill',potential.has(catalog[j])?(mask&&answer.verdict==='yes'?teal:ink):'#d8dacd');
+ let score=robust(sensors);$('score').textContent=score+' / 5';$('score').className=score<5?'warn':'';
+ decorate();showRoute()
+}
+function change(i,m,style,animate=true){
+ document.body.classList.toggle('freeze',!animate);
+ film=null;index=i;mask=m;mode=style;before=datum;
+ datum=dict.get(pairkey(pairs[index].filter((_,k)=>mask&(1<<k))));
+ sensors=(mode==='optimal'?ideal:mode==='busy'?fast:custom).slice();
+ former=selected;selected=sensors.map(j=>abs(datum.flow[j]));
+ answer=classify(sensors,sensors.map(id=>datum.flow[id]));
+ transition=animate&&!motion.matches?performance.now():-1000;
+ sync();render(clock,transition<0?1:0)
+}
+function tick(t){
+ if(film===null&&!motion.matches&&t-lasttime>=28){
+  clock=t/1000;lasttime=t;
+  const f=clamp01((t-transition)/700);
+  if(f<1||transition>=0){render(clock,f);if(f===1)transition=-1000}
+  else for(const v of visual)if(v.glow.style.display!=='none'){
+   const z=datum.flow[v.e.id];v.glow.setAttribute('stroke-dashoffset',(v.phase-Math.sign(z)*(44+34*Math.sqrt(abs(z)))*clock).toFixed(2))
+  }
+ }
+ if(film===null&&motion.matches&&transition>=0){render(clock,1);transition=-1000}
+ requestAnimationFrame(tick)
+}
+$('both').onclick=()=>change(index,mask===3?0:3,mode);
+$('next').onclick=()=>change((index+1)%5,mask,mode);
+$('first').onclick=()=>change(index,mask^1,mode);
+$('second').onclick=()=>change(index,mask^2,mode);
+$('trace').onclick=()=>{traced=$('trace').getAttribute('aria-pressed')!=='true';showRoute()};
+$('reset').onclick=()=>{traced=null;custom=ideal.slice();change(0,0,'optimal')};
+$('optimal').onclick=()=>change(index,mask,'optimal');
+$('busy').onclick=()=>change(index,mask,'busy');
+$('custom').onclick=()=>{if(mode!=='custom')custom=sensors.slice();change(index,mask,'custom')};
+keys.forEach((k,i)=>$('g'+k).onchange=()=>{custom[i]=+$('g'+k).value;change(index,mask,'custom')});
+$('help').onclick=()=>$('notes').showModal();
+window.seekFilm=seconds=>{
+ traced=null;
+ const t=max(0,min(8,seconds));
+ const timeline=[[0,0,'optimal'],[.9,1,'optimal'],[2.1,3,'optimal'],[4.2,3,'busy'],[6.1,3,'optimal']];
+ let s=timeline.findLastIndex(([u])=>u<=t);
+ change(0,...timeline[max(0,s-1)].slice(1),false);
+ change(0,...timeline[s].slice(1),false);
+ film=t;render(t,clamp01((t-timeline[s][0])/.7));
+ return {time:t,mode,index,mask,sensors,flow:sensors.map(id=>datum.flow[id]),steps:datum.len,compatible:answer.fits.length,status:answer.verdict}
+};
+change(0,0,'optimal',false);
+requestAnimationFrame(tick)
+</script>
+</html>
